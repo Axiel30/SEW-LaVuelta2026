@@ -4,8 +4,8 @@
 /* ***************************************/
 /*    DATOS ESTUDIANTE                   */
 /* --------------------------------------*/
-/*  Nombre y Apellidos:                  */
-/*  Correo electrónico (uniovi):         */
+/*  Nombre y Apellidos: Axiel Almeda Tomas*/
+/*  Correo electrónico (uniovi): uo306090@uniovi.es*/
 /*  Grupo de laboratorio:                */
 /* ***************************************/
 
@@ -53,19 +53,18 @@ section:has(article) h3 {
     grid-column: 1 / -1;
 }
 
-/* Especificidad: 002 */
+/* Especificidad: 003 */
 section:has(article) article {
     border: 3px solid #000000;
     width: 90%;
 }
 
+/* Especificidad: 001 */
 body {
     margin: 0;
     min-height: 100vh;
     display: grid;
-    
     grid-template-rows: auto auto 1fr auto; 
-    
     grid-template-areas: 
         "cabecera"
         "migas"
@@ -76,6 +75,20 @@ body {
 /* Especificidad: 001 */
 header {
     grid-area: cabecera;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5em 1em;
+}
+
+/* Especificidad: 002 */
+header h1 {
+    margin: 0;
+}
+
+/* Especificidad: 003 */
+header nav a {
+    padding: 0.5em;
 }
 
 /* Especificidad: 002 */
@@ -91,4 +104,103 @@ main {
 /* Especificidad: 001 */
 footer {
     grid-area: pie;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5em 0;
+}
+
+/* Especificidad: 002 */
+footer p {
+    margin: 0.25em 0;
+}
+
+/* Especificidad: 002 */
+footer address {
+    margin: 0.25em 0;
+}
+
+/* Especificidad: 001 */
+form {
+    width: 90%;
+    max-width: 35em;
+    margin: 1em auto;
+}
+
+/* Especificidad: 002 */
+form > fieldset {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8em;
+}
+
+/* Especificidad: 003 */
+form > fieldset > fieldset {
+    border: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3em;
+}
+
+/* Especificidad: 003 */
+form > fieldset > button {
+    align-self: center;
+    width: fit-content;
+    padding: 0.5em 1.5em;
+}
+
+/* Especificidad: 001,001,001 */
+input, select, textarea {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+@media (max-width: 1024px) {
+    /* Especificidad: 002 */
+    header + nav {
+        display: none;
+    }
+
+    /* Especificidad: 001 */
+    header {
+        /*ADVERTENCIA: redefinición de la propiedad con valor original row */
+        flex-direction: column;
+    }
+
+    /* Especificidad: 002 */
+    header nav {
+        display: flex;
+        justify-content: space-around;
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    /* Especificidad: 002 */
+    section:has(article) {
+        /*ADVERTENCIA: redefinición de la propiedad con valor original repeat(4, 1fr) */
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Especificidad: 001,001 */
+    video, audio {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Especificidad: 002 */
+    header nav {
+        /*ADVERTENCIA: redefinición de la propiedad con valor original row */
+        flex-direction: column;
+        align-items: center;
+    }
+
+    /* Especificidad: 002 */
+    section:has(article) {
+        /*ADVERTENCIA: redefinición de la propiedad con valor original repeat(4, 1fr) */
+        grid-template-columns: 1fr;
+    }
 }

@@ -44,44 +44,78 @@ header, footer {
 /* Especificidad: 002,002 */
 header a, footer a {
     color: var(--color-blanco);
-    /*ADVERTENCIA: Color de fondo heredado de header y footer --color-principal*/
+    /*ADVERTENCIA: color de fondo heredado de header y footer --color-principal */
     text-decoration: none;
 }
 
 /* Especificidad: 001 */
 h2, h3, h4, h5, h6 {
     color: var(--color-negro);
+    /*ADVERTENCIA: color de fondo heredado de body --color-blanco */
 }
 
+/* Especificidad: 012 */
 nav a[aria-current="page"] {
     font-weight: bold;
     text-decoration: underline;
 }
 
+/* Especificidad: 003 */
 header + nav > ol {
     list-style: none;
     font-size: 0.8em;
 }
 
-
+/* Especificidad: 004 */
 header + nav > ol > li {
     display: inline;
 }
 
+/* Especificidad: 014 */
 header + nav > ol > li:last-child {
     font-weight: bold;
 }
 
+/* Especificidad: 014 */
 section:has(picture) ul li:first-child {
     font-size: 1.5em;
     font-weight: bold;
 }
 
+/* Especificidad: 014 */
 section:has(picture) ul li:nth-child(3) {
     font-size: 1.5em;
 }
 
+/* Especificidad: 014 */
 section:has(picture) ul li:nth-child(4) {
     font-weight: bold;
 }
 
+/* Especificidad: 001 */
+table {
+    border-collapse: collapse;
+    width: 100%;
+    max-width: 400px;
+    margin: 1em 0;
+}
+
+/* Especificidad: 001 */
+caption {
+    font-weight: bold;
+    margin-bottom: 0.5em;
+    text-align: left;
+}
+
+/* Especificidad: 001,001 */
+th, td {
+    border: 1px solid var(--color-principal);
+    padding: 0.5em;
+    text-align: left;
+}
+
+/* Especificidad: 001 */
+th {
+    background-color: var(--color-secundario);
+    color: var(--color-negro);
+}
