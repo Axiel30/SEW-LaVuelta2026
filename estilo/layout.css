@@ -55,7 +55,7 @@ section:has(article) h3 {
 
 /* Especificidad: 003 */
 section:has(article) article {
-    border: 3px solid #000000;
+    border: 3px solid var(--color-negro);
     width: 90%;
 }
 
