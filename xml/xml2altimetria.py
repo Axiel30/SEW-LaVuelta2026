@@ -15,9 +15,10 @@ class GeneradorAltimetria:
         
         # Configuraciones de las dimensiones del lienzo SVG
         self.ancho_svg = 1200
-        self.alto_svg = 500
+        self.alto_svg = 750
         self.margen_x = 100
-        self.margen_y = 100
+        self.margen_sup = 60
+        self.margen_inf = 340
 
     def extraer_datos_xpath(self):
         """
@@ -94,12 +95,12 @@ class GeneradorAltimetria:
         altitud_max = max(p[1] for p in self.puntos)
 
         ancho_dibujo = self.ancho_svg - 2 * self.margen_x
-        alto_dibujo = self.alto_svg - 2 * self.margen_y
+        alto_dibujo = self.alto_svg - self.margen_sup - self.margen_inf
 
         coordenadas = []
         
         # Iniciar en la esquina inferior izquierda para el efecto "suelo"
-        y_suelo = self.alto_svg - self.margen_y
+        y_suelo = self.alto_svg - self.margen_inf
         coordenadas.append(f"{self.margen_x},{y_suelo}")
 
         # Añadir todos los vértices mapeando distancias a X y altitudes a Y
@@ -125,8 +126,8 @@ class GeneradorAltimetria:
         altitud_max = max(p[1] for p in self.puntos)
 
         ancho_dibujo = self.ancho_svg - 2 * self.margen_x
-        alto_dibujo = self.alto_svg - 2 * self.margen_y
-        y_suelo = self.alto_svg - self.margen_y
+        alto_dibujo = self.alto_svg - self.margen_sup - self.margen_inf
+        y_suelo = self.alto_svg - self.margen_inf
 
         # Dibujar la línea de base (distancia 0 a Max)
         x_inicio = self.margen_x

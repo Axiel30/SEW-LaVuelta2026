@@ -336,10 +336,10 @@
 
     <!-- Galería de fotografías de la etapa -->
     <galeria_fotografias>
-        <fotografia>../multimedia/Salida.jpg</fotografia>
-        <fotografia>../multimedia/Peloton.jpg</fotografia>
-        <fotografia>../multimedia/Meta.jpg</fotografia>
-        <fotografia>../multimedia/Podio.jpg</fotografia>
+        <fotografia>Salida.jpg</fotografia>
+        <fotografia>Peloton.jpg</fotografia>
+        <fotografia>Meta.jpg</fotografia>
+        <fotografia>Podio.jpg</fotografia>
     </galeria_fotografias>
 
     <!-- Galería de vídeos de la etapa -->
@@ -350,7 +350,5 @@
     <!-- Galería de sonidos (podcasts) de la etapa -->
     <galeria_sonidos>
         <sonido>Entrevista_Ganador.mp3</sonido>
-        <sonido>Atmosfera_Huelva.mp3</sonido>
-        <sonido>Guia_Audio_Monasterio_La_Rabida.mp3</sonido>
     </galeria_sonidos>
 </trabajo_etapa_vuelta>

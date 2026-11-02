@@ -1,26 +1,26 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<svg xmlns="http://www.w3.org/2000/svg" version="2.0" width="1200" height="500">
+<svg xmlns="http://www.w3.org/2000/svg" version="2.0" width="1200" height="750">
   <rect width="100%" height="100%" fill="#ffffff"/>
   <!-- Perfil altimetrico de la etapa -->
-  <polyline points="100,400 100.0,152.7027027027027 138.65267807840974,185.13513513513513 188.3489784649365,124.32432432432432 222.5842076200994,100.0 254.61071231363889,116.2162162162162 284.9806736609608,132.43243243243245 320.87244616234125,177.02702702702703 359.525124240751,270.27027027027026 392.65599116510214,177.02702702702703 420.2650469353948,245.94594594594597 450.63500828271674,233.78378378378378 475.48315847598013,278.3783783783784 508.61402540033134,318.9189189189189 530.7012700165654,258.1081081081081 569.3539480949752,351.35135135135135 608.0066261733848,270.27027027027026 652.1811154058531,355.4054054054054 679.7901711761458,367.56756756756755 732.2473771397018,371.6216216216216 762.6173384870237,379.72972972972974 806.791827719492,393.9189189189189 884.0971838763114,395.94594594594594 944.8371065709554,393.9189189189189 1011.0988404196577,385.81081081081084 1066.316951960243,395.94594594594594 1082.8823854224186,391.8918918918919 1100.0,395.13513513513516 1100,400" 
+  <polyline points="100,410 100.0,121.48648648648646 138.65267807840974,159.32432432432432 188.3489784649365,88.37837837837839 222.5842076200994,60.0 254.61071231363889,78.9189189189189 284.9806736609608,97.83783783783787 320.87244616234125,149.8648648648649 359.525124240751,258.64864864864865 392.65599116510214,149.8648648648649 420.2650469353948,230.2702702702703 450.63500828271674,216.08108108108107 475.48315847598013,268.1081081081081 508.61402540033134,315.4054054054054 530.7012700165654,244.45945945945945 569.3539480949752,353.2432432432432 608.0066261733848,258.64864864864865 652.1811154058531,357.97297297297297 679.7901711761458,372.1621621621622 732.2473771397018,376.8918918918919 762.6173384870237,386.35135135135135 806.791827719492,402.9054054054054 884.0971838763114,405.27027027027026 944.8371065709554,402.9054054054054 1011.0988404196577,393.44594594594594 1066.316951960243,405.27027027027026 1082.8823854224186,400.5405405405405 1100.0,404.3243243243243 1100,410" 
             style="fill:#e04631; stroke:#a11c0f; stroke-width:3" />
-  <line x1="100" y1="400" x2="1100" y2="400" style="stroke:black; stroke-width:2" />
-  <line x1="100.0" y1="400" x2="100.0" y2="152.7027027027027" style="stroke:#555555; stroke-width:1; stroke-dasharray:4" />
-  <text x="100.0" y="415" transform="rotate(90, 100.0, 415)" font-family="Arial" font-size="14" fill="#333333">Cortegana / 0.0 km</text>
-  <text x="100.0" y="142.7027027027027" font-family="Arial" font-size="12" font-weight="bold" fill="black" text-anchor="middle">610.0 m</text>
-  <line x1="222.5842076200994" y1="400" x2="222.5842076200994" y2="100.0" style="stroke:#555555; stroke-width:1; stroke-dasharray:4" />
-  <text x="222.5842076200994" y="415" transform="rotate(90, 222.5842076200994, 415)" font-family="Arial" font-size="14" fill="#333333">Puerto de Fuenteheridos (2ª categoría) / 22.2 km</text>
-  <text x="222.5842076200994" y="90.0" font-family="Arial" font-size="12" font-weight="bold" fill="black" text-anchor="middle">740.0 m</text>
-  <line x1="284.9806736609608" y1="400" x2="284.9806736609608" y2="132.43243243243245" style="stroke:#555555; stroke-width:1; stroke-dasharray:4" />
-  <text x="284.9806736609608" y="415" transform="rotate(90, 284.9806736609608, 415)" font-family="Arial" font-size="14" fill="#333333">Alto de Aracena (3ª categoría) / 33.5 km</text>
-  <text x="284.9806736609608" y="122.43243243243245" font-family="Arial" font-size="12" font-weight="bold" fill="black" text-anchor="middle">660.0 m</text>
-  <line x1="450.63500828271674" y1="400" x2="450.63500828271674" y2="233.78378378378378" style="stroke:#555555; stroke-width:1; stroke-dasharray:4" />
-  <text x="450.63500828271674" y="415" transform="rotate(90, 450.63500828271674, 415)" font-family="Arial" font-size="14" fill="#333333">Alto de Minas de Riotinto (4ª categoría) / 63.5 km</text>
-  <text x="450.63500828271674" y="223.78378378378378" font-family="Arial" font-size="12" font-weight="bold" fill="black" text-anchor="middle">410.0 m</text>
-  <line x1="732.2473771397018" y1="400" x2="732.2473771397018" y2="371.6216216216216" style="stroke:#555555; stroke-width:1; stroke-dasharray:4" />
-  <text x="732.2473771397018" y="415" transform="rotate(90, 732.2473771397018, 415)" font-family="Arial" font-size="14" fill="#333333">Sprint intermedio bonificado (Villarrasa) / 114.5 km</text>
-  <text x="732.2473771397018" y="361.6216216216216" font-family="Arial" font-size="12" font-weight="bold" fill="black" text-anchor="middle">70.0 m</text>
-  <line x1="1100.0" y1="400" x2="1100.0" y2="395.13513513513516" style="stroke:#555555; stroke-width:1; stroke-dasharray:4" />
-  <text x="1100.0" y="415" transform="rotate(90, 1100.0, 415)" font-family="Arial" font-size="14" fill="#333333">La Rábida. Palos de la Frontera / 181.1 km</text>
-  <text x="1100.0" y="385.13513513513516" font-family="Arial" font-size="12" font-weight="bold" fill="black" text-anchor="middle">12.0 m</text>
+  <line x1="100" y1="410" x2="1100" y2="410" style="stroke:black; stroke-width:2" />
+  <line x1="100.0" y1="410" x2="100.0" y2="121.48648648648646" style="stroke:#555555; stroke-width:1; stroke-dasharray:4" />
+  <text x="100.0" y="425" transform="rotate(90, 100.0, 425)" font-family="Arial" font-size="14" fill="#333333">Cortegana / 0.0 km</text>
+  <text x="100.0" y="111.48648648648646" font-family="Arial" font-size="12" font-weight="bold" fill="black" text-anchor="middle">610.0 m</text>
+  <line x1="222.5842076200994" y1="410" x2="222.5842076200994" y2="60.0" style="stroke:#555555; stroke-width:1; stroke-dasharray:4" />
+  <text x="222.5842076200994" y="425" transform="rotate(90, 222.5842076200994, 425)" font-family="Arial" font-size="14" fill="#333333">Puerto de Fuenteheridos (2ª categoría) / 22.2 km</text>
+  <text x="222.5842076200994" y="50.0" font-family="Arial" font-size="12" font-weight="bold" fill="black" text-anchor="middle">740.0 m</text>
+  <line x1="284.9806736609608" y1="410" x2="284.9806736609608" y2="97.83783783783787" style="stroke:#555555; stroke-width:1; stroke-dasharray:4" />
+  <text x="284.9806736609608" y="425" transform="rotate(90, 284.9806736609608, 425)" font-family="Arial" font-size="14" fill="#333333">Alto de Aracena (3ª categoría) / 33.5 km</text>
+  <text x="284.9806736609608" y="87.83783783783787" font-family="Arial" font-size="12" font-weight="bold" fill="black" text-anchor="middle">660.0 m</text>
+  <line x1="450.63500828271674" y1="410" x2="450.63500828271674" y2="216.08108108108107" style="stroke:#555555; stroke-width:1; stroke-dasharray:4" />
+  <text x="450.63500828271674" y="425" transform="rotate(90, 450.63500828271674, 425)" font-family="Arial" font-size="14" fill="#333333">Alto de Minas de Riotinto (4ª categoría) / 63.5 km</text>
+  <text x="450.63500828271674" y="206.08108108108107" font-family="Arial" font-size="12" font-weight="bold" fill="black" text-anchor="middle">410.0 m</text>
+  <line x1="732.2473771397018" y1="410" x2="732.2473771397018" y2="376.8918918918919" style="stroke:#555555; stroke-width:1; stroke-dasharray:4" />
+  <text x="732.2473771397018" y="425" transform="rotate(90, 732.2473771397018, 425)" font-family="Arial" font-size="14" fill="#333333">Sprint intermedio bonificado (Villarrasa) / 114.5 km</text>
+  <text x="732.2473771397018" y="366.8918918918919" font-family="Arial" font-size="12" font-weight="bold" fill="black" text-anchor="middle">70.0 m</text>
+  <line x1="1100.0" y1="410" x2="1100.0" y2="404.3243243243243" style="stroke:#555555; stroke-width:1; stroke-dasharray:4" />
+  <text x="1100.0" y="425" transform="rotate(90, 1100.0, 425)" font-family="Arial" font-size="14" fill="#333333">La Rábida. Palos de la Frontera / 181.1 km</text>
+  <text x="1100.0" y="394.3243243243243" font-family="Arial" font-size="12" font-weight="bold" fill="black" text-anchor="middle">12.0 m</text>
 </svg>
