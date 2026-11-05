@@ -58,9 +58,21 @@
         </section>
 
         <section>
-            <h3>Equipo</h3>
-            <p>Presenta la plantilla completa del equipo SOUDAL QUICK-STEP, organizada mediante tarjetas individuales
-                que detallan el nombre, dorsal, fecha de nacimiento y nacionalidad de cada corredor.</p>
+            <h3>Página de Equipo (equipo.html)</h3>
+            <p>
+                Esta página muestra la información detallada del equipo ciclista asignado.
+                Recientemente se ha actualizado para generar parte de su contenido de forma dinámica mediante JavaScript
+                (ECMAScript 6).
+            </p>
+            <ul>
+                <li>Se utiliza el script <code>js/equipo.js</code> cargado de forma diferida (atributo
+                    <code>defer</code>).
+                </li>
+                <li>Los datos principales del equipo (nombre, código UCI, país, director, categoría y página web
+                    oficial) se gestionan mediante una clase <code>Equipo</code>.</li>
+                <li>La información se inyecta en el DOM de la página en tiempo de ejecución, creando una nueva sección
+                    justo antes del listado de corredores.</li>
+            </ul>
         </section>
 
         <section>
@@ -72,7 +84,16 @@
         <section>
             <h3>Meteorología</h3>
             <p>Página enfocada en mostrar la previsión y condiciones meteorológicas esperadas para el correcto
-                desarrollo de la carrera.</p>
+                desarrollo de la carrera. Recientemente se ha actualizado para incluir de forma dinámica la información
+                sobre la ciudad de salida mediante JavaScript (ECMAScript 6).</p>
+            <ul>
+                <li>Se utiliza el script <code>js/ciudad.js</code> cargado de forma diferida (atributo
+                    <code>defer</code>).</li>
+                <li>Los datos de la ciudad (nombre, país, gentilicio, población y coordenadas) se gestionan mediante la
+                    clase <code>Ciudad</code>.</li>
+                <li>Esta información se inyecta en el DOM de la página en tiempo de ejecución, creando una nueva sección
+                    estructurada.</li>
+            </ul>
         </section>
 
         <section>
