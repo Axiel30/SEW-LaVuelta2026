@@ -10,7 +10,7 @@
 /* ***************************************/
 
 /* Gama cromática
-Color principal (#684F41)
+Color principal (#684B41)
  - Contraste de 7.54:1 con color blanco
  - Contraste de 6.76:1 con color secundario
 Color secundario (#F9F0F5)
@@ -26,7 +26,7 @@ Color Negro (#000000)
 
 /* Especificidad: 010 */
 :root {
-    --color-principal: #684F41;
+    --color-principal: #684B41;;
     --color-secundario: #F9F0F5;
     --color-blanco: #FFFFFF;
     --color-negro: #000000;
@@ -50,6 +50,11 @@ header a, footer a {
     color: var(--color-blanco);
     /*ADVERTENCIA: color de fondo heredado de header y footer --color-principal */
     text-decoration: none;
+}
+
+/* Especificidad: 001,001,001,001,001,001 */
+h1, h2, h3, h4, h5, h6 {
+    color: var(--color-principal);
 }
 
 /* Especificidad: 012 */
