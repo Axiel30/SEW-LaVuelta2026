@@ -85,11 +85,14 @@ for (let h2 of encabezadosH2) {
 if (h2Meteorologia) {
     h2Meteorologia.insertAdjacentElement("afterend", nuevaSeccion);
 } else {
-    // Fallback por si no existe el h2 con ese texto exacto, se inserta en el body
-    document.body.appendChild(nuevaSeccion);
+     // Fallback por si no existe el h2 con ese texto exacto, se inserta en el main
+    const main = document.querySelector("main");
+    if (main) {
+        main.appendChild(nuevaSeccion);
+    }
 }
 
 // 8. Invocar al método para añadir las coordenadas
-// Como la nueva sección ahora existe en el DOM (y asumiendo que es la primera), 
-// document.querySelector('section') dentro del método la encontrará.
+// La nueva sección insertada tras el h2 es la primera <section> del documento,
+// por lo que document.querySelector('section') dentro del método la encontrará.
 ciudadSalida.escribeCoordenadas();

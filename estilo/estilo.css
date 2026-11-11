@@ -26,7 +26,7 @@ Color Negro (#000000)
 
 /* Especificidad: 010 */
 :root {
-    --color-principal: #684B41;;
+    --color-principal: #684B41;
     --color-secundario: #F9F0F5;
     --color-blanco: #FFFFFF;
     --color-negro: #000000;
@@ -52,9 +52,16 @@ header a, footer a {
     text-decoration: none;
 }
 
-/* Especificidad: 001,001,001,001,001,001 */
-h1, h2, h3, h4, h5, h6 {
+/* Especificidad: 001 */
+h1 {
+    color: var(--color-blanco);
+    /*ADVERTENCIA: color de fondo heredado de header --color-principal */
+}
+
+/* Especificidad: 001,001,001,001,001 */
+h2, h3, h4, h5, h6 {
     color: var(--color-principal);
+    /*ADVERTENCIA: color de fondo heredado de body --color-blanco */
 }
 
 /* Especificidad: 012 */
