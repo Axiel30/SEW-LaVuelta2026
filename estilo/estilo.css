@@ -70,19 +70,22 @@ nav a[aria-current="page"] {
     text-decoration: underline;
 }
 
-/* Especificidad: 003 */
-header + nav > ol {
+/* Especificidad: 003,012 */
+search + nav > ol,
+nav[aria-label="migas"] > ol {
     list-style: none;
     font-size: 0.8em;
 }
 
-/* Especificidad: 004 */
-header + nav > ol > li {
+/* Especificidad: 004,013 */
+search + nav > ol > li,
+nav[aria-label="migas"] > ol > li {
     display: inline;
 }
 
-/* Especificidad: 014 */
-header + nav > ol > li:last-child {
+/* Especificidad: 014,023 */
+search + nav > ol > li:last-child,
+nav[aria-label="migas"] > ol > li:last-child {
     font-weight: bold;
 }
 
@@ -128,4 +131,14 @@ th, td {
 th {
     background-color: var(--color-secundario);
     color: var(--color-negro);
+}
+
+/* Especificidad: 011 */
+input[type="search"] {
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--color-negro);
+    /*ADVERTENCIA: color de fondo transparente, color de texto --color-negro */
+    font-size: 1em;
 }

@@ -64,9 +64,10 @@ body {
     margin: 0;
     min-height: 100vh;
     display: grid;
-    grid-template-rows: auto auto 1fr auto; 
+    grid-template-rows: auto auto auto 1fr auto; 
     grid-template-areas: 
         "cabecera"
+        "buscador"
         "migas"
         "contenido"
         "pie";
@@ -86,13 +87,50 @@ header h1 {
     margin: 0;
 }
 
+/* Especificidad: 002 */
+header > button {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--color-blanco);
+    /*ADVERTENCIA: color de fondo heredado de header --color-principal */
+    font-size: 1.5em;
+    cursor: pointer;
+}
+
 /* Especificidad: 003 */
 header nav a {
     padding: 0.5em;
 }
 
+/* Especificidad: 001 */
+search {
+    grid-area: buscador;
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    padding: 0.3em 0.5em;
+    margin: 0.5em 1em 0.5em 0;
+    border: 2px solid var(--color-principal);
+}
+
 /* Especificidad: 002 */
-header + nav {
+search label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+/* Especificidad: 003 */
+search label img {
+    width: 1.2em;
+    height: 1.2em;
+    margin-right: 0.3em;
+}
+
+/* Especificidad: 002,011 */
+search + nav,
+nav[aria-label="migas"] {
     grid-area: migas;
 }
 
@@ -159,8 +197,9 @@ input, select, textarea {
 }
 
 @media (max-width: 1024px) {
-    /* Especificidad: 002 */
-    header + nav {
+    /* Especificidad: 002,011 */
+    search + nav,
+    nav[aria-label="migas"] {
         display: none;
     }
 
@@ -171,11 +210,25 @@ input, select, textarea {
     }
 
     /* Especificidad: 002 */
+    header > button {
+        /*ADVERTENCIA: redefinición de la propiedad con valor original none */
+        display: block;
+        margin-bottom: 0.5em;
+    }
+
+    /* Especificidad: 002 */
     header nav {
+        /*ADVERTENCIA: redefinición de la propiedad con valor original flex */
+        display: none;
+    }
+
+    /* Especificidad: 012 */
+    header nav.abierto {
         display: flex;
-        justify-content: space-around;
+        flex-direction: column;
+        gap: 0.5em;
         width: 100%;
-        flex-wrap: wrap;
+        align-items: center;
     }
 
     /* Especificidad: 002 */
@@ -192,15 +245,13 @@ input, select, textarea {
 
 @media (max-width: 768px) {
     /* Especificidad: 002 */
-    header nav {
-        /*ADVERTENCIA: redefinición de la propiedad con valor original row */
-        flex-direction: column;
-        align-items: center;
+    section:has(article) {
+        /*ADVERTENCIA: redefinición de la propiedad con valor original repeat(2, 1fr) */
+        grid-template-columns: 1fr;
     }
 
-    /* Especificidad: 002 */
-    section:has(article) {
-        /*ADVERTENCIA: redefinición de la propiedad con valor original repeat(4, 1fr) */
-        grid-template-columns: 1fr;
+    /* Especificidad: 003 */
+    article h2 + img {
+        width: 100%;
     }
 }

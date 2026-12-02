@@ -17,12 +17,15 @@
     <link rel="stylesheet" type="text/css" href="estilo/layout.css" />
     <link rel="icon" href="multimedia/favicon.ico" />
 
+    <script src="js/menu.js" defer></script>
+    <script src="js/buscador.js" defer></script>
     <script src="js/equipo.js" defer></script>
 </head>
 
 <body>
     <header>
         <h1><a href="index.html" title="Página principal de inicio">LaVuelta2026</a></h1>
+        <button type="button" aria-label="Abrir menú de navegación" aria-expanded="false">☰</button>
         <nav>
             <a href="index.html" title="Página principal de inicio">Inicio</a>
             <a href="ciclista.html" title="Información sobre los ciclistas">Ciclista</a>
@@ -34,6 +37,11 @@
             <a href="ayuda.html" title="Página de ayuda y soporte">Ayuda</a>
         </nav>
     </header>
+
+    <search aria-label="Buscador">
+        <label for="busqueda"><img src="multimedia/buscador.png" alt="icono lupa" /></label>
+        <input type="search" id="busqueda" aria-label="Buscar" placeholder="Buscar…" />
+    </search>
 
     <nav aria-label="migas">
         <ol>
@@ -48,62 +56,6 @@
 
         <section>
             <h3>Alineación de corredores</h3>
-
-            <article>
-                <h4>NOMBRE - APELLIDOS</h4>
-                <img src="multimedia/icono-ciclista.png" width="128" height="128" alt="Icono de ciclista genérico" />
-                <p>DORSAL</p>
-                <p>XX/XX/XXXX - NACIONALIDAD</p>
-            </article>
-
-            <article>
-                <h4>NOMBRE - APELLIDOS</h4>
-                <img src="multimedia/icono-ciclista.png" width="128" height="128" alt="Icono de ciclista genérico" />
-                <p>DORSAL</p>
-                <p>XX/XX/XXXX - NACIONALIDAD</p>
-            </article>
-
-            <article>
-                <h4>NOMBRE - APELLIDOS</h4>
-                <img src="multimedia/icono-ciclista.png" width="128" height="128" alt="Icono de ciclista genérico" />
-                <p>DORSAL</p>
-                <p>XX/XX/XXXX - NACIONALIDAD</p>
-            </article>
-
-            <article>
-                <h4>NOMBRE - APELLIDOS</h4>
-                <img src="multimedia/icono-ciclista.png" width="128" height="128" alt="Icono de ciclista genérico" />
-                <p>DORSAL</p>
-                <p>XX/XX/XXXX - NACIONALIDAD</p>
-            </article>
-
-            <article>
-                <h4>NOMBRE - APELLIDOS</h4>
-                <img src="multimedia/icono-ciclista.png" width="128" height="128" alt="Icono de ciclista genérico" />
-                <p>DORSAL</p>
-                <p>XX/XX/XXXX - NACIONALIDAD</p>
-            </article>
-
-            <article>
-                <h4>NOMBRE - APELLIDOS</h4>
-                <img src="multimedia/icono-ciclista.png" width="128" height="128" alt="Icono de ciclista genérico" />
-                <p>DORSAL</p>
-                <p>XX/XX/XXXX - NACIONALIDAD</p>
-            </article>
-
-            <article>
-                <h4>NOMBRE - APELLIDOS</h4>
-                <img src="multimedia/icono-ciclista.png" width="128" height="128" alt="Icono de ciclista genérico" />
-                <p>DORSAL</p>
-                <p>XX/XX/XXXX - NACIONALIDAD</p>
-            </article>
-
-            <article>
-                <h4>NOMBRE - APELLIDOS</h4>
-                <img src="multimedia/icono-ciclista.png" width="128" height="128" alt="Icono de ciclista genérico" />
-                <p>DORSAL</p>
-                <p>XX/XX/XXXX - NACIONALIDAD</p>
-            </article>
         </section>
     </main>
 

@@ -16,11 +16,16 @@
     <link rel="stylesheet" type="text/css" href="estilo/estilo.css" />
     <link rel="stylesheet" type="text/css" href="estilo/layout.css" />
     <link rel="icon" href="multimedia/favicon.ico" />
+
+    <script src="js/menu.js" defer></script>
+    <script src="js/buscador.js" defer></script>
+    <script src="js/formulario.js" defer></script>
 </head>
 
 <body>
     <header>
         <h1><a href="index.html" title="Página principal de inicio">LaVuelta2026</a></h1>
+        <button type="button" aria-label="Abrir menú de navegación" aria-expanded="false">☰</button>
         <nav>
             <a href="index.html" title="Página principal de inicio">Inicio</a>
             <a href="ciclista.html" title="Información sobre los ciclistas">Ciclista</a>
@@ -32,6 +37,11 @@
             <a href="ayuda.html" title="Página de ayuda y soporte">Ayuda</a>
         </nav>
     </header>
+
+    <search aria-label="Buscador">
+        <label for="busqueda"><img src="multimedia/buscador.png" alt="icono lupa" /></label>
+        <input type="search" id="busqueda" aria-label="Buscar" placeholder="Buscar…" />
+    </search>
 
     <nav aria-label="migas">
         <ol>
@@ -55,15 +65,15 @@
                 <!-- Tarea 8.3: Número de la etapa -->
                 <label for="numeroEtapa">¿Cuál es el número de la etapa sobre la que has desarrollado el documento
                     XML?</label>
-                <input type="number" id="numeroEtapa" min="1" max="21" />
+                <input type="number" id="numeroEtapa" name="numero-etapa" min="1" max="21" />
 
                 <!-- Tarea 8.4: Fecha de la etapa -->
                 <label for="fechaEtapa">Fecha de celebración de la etapa:</label>
-                <input type="date" id="fechaEtapa" min="2026-08-01" max="2026-09-30" />
+                <input type="date" id="fechaEtapa" name="fecha-etapa" min="2026-08-01" max="2026-09-30" />
 
                 <!-- Tarea 8.5: Lugar de salida -->
                 <label for="lugarSalida">Selecciona la ciudad o lugar de salida de la etapa:</label>
-                <select id="lugarSalida">
+                <select id="lugarSalida" name="salida">
                     <option value="">Seleccione una opción</option>
                     <option value="madrid">Madrid</option>
                     <option value="barcelona">Barcelona</option>
@@ -90,7 +100,7 @@
 
                 <!-- Tarea 8.5: Lugar de llegada -->
                 <label for="lugarLlegada">Selecciona la ciudad o lugar de llegada de la etapa:</label>
-                <select id="lugarLlegada">
+                <select id="lugarLlegada" name="llegada">
                     <option value="">Seleccione una opción</option>
                     <option value="madrid">Madrid</option>
                     <option value="santiago">Santiago de Compostela</option>
@@ -119,6 +129,7 @@
                 <fieldset>
                     <legend>Selecciona el tipo de etapa:</legend>
                     <label for="tipoLlana"><input type="radio" id="tipoLlana" name="tipoEtapa" value="Llana" /> Llana</label>
+                    <label for="tipoOndulada"><input type="radio" id="tipoOndulada" name="tipoEtapa" value="Ondulada" /> Ondulada</label>
                     <label for="tipoMediaMontana"><input type="radio" id="tipoMediaMontana" name="tipoEtapa" value="Media montaña" /> Media montaña</label>
                     <label for="tipoMontana"><input type="radio" id="tipoMontana" name="tipoEtapa" value="Montaña" /> Montaña</label>
                     <label for="tipoCRI"><input type="radio" id="tipoCRI" name="tipoEtapa" value="Contrarreloj individual" /> Contrarreloj individual</label>
@@ -137,23 +148,23 @@
 
                 <!-- Tarea 8.8: Valoración de la dureza -->
                 <label for="dificultadEtapa">Valora la dureza de la etapa (1 al 10):</label>
-                <input type="range" id="dificultadEtapa" min="1" max="10" />
+                <input type="range" id="dificultadEtapa" name="dureza" min="1" max="10" />
 
                 <!-- Tarea 8.9: Longitud de la etapa -->
                 <label for="longitudEtapa">Introduce la longitud de la etapa (en kilómetros):</label>
-                <input type="number" id="longitudEtapa" min="0" step="any" />
+                <input type="number" id="longitudEtapa" name="longitud" min="0" step="any" />
 
                 <!-- Tarea 8.10: Desnivel de la etapa -->
                 <label for="desnivelEtapa">Introduce el desnivel acumulado de la etapa (en metros):</label>
-                <input type="number" id="desnivelEtapa" min="0" step="1" />
+                <input type="number" id="desnivelEtapa" name="desnivel" min="0" step="1" />
 
                 <!-- Tarea 8.11: Pregunta de respuesta libre (Descripción de la etapa) -->
                 <label for="descripcionEtapa">Describe brevemente la etapa:</label>
-                <textarea id="descripcionEtapa" rows="4" cols="50"></textarea>
+                <textarea id="descripcionEtapa" name="descripcion" rows="4" cols="50"></textarea>
 
                 <!-- Tarea 8.12: Pregunta de respuesta corta (Nombre del participante) -->
                 <label for="nombreParticipante">Introduce el nombre del participante:</label>
-                <input type="text" id="nombreParticipante" />
+                <input type="text" id="nombreParticipante" name="usuario" />
 
                 <!-- Tarea 8.13: Botón de envío -->
                 <button type="submit">Enviar respuestas</button>

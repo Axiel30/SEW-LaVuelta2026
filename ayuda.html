@@ -16,11 +16,15 @@
     <link rel="stylesheet" type="text/css" href="estilo/estilo.css" />
     <link rel="stylesheet" type="text/css" href="estilo/layout.css" />
     <link rel="icon" href="multimedia/favicon.ico" />
+
+    <script src="js/menu.js" defer></script>
+    <script src="js/buscador.js" defer></script>
 </head>
 
 <body>
     <header>
         <h1><a href="index.html" title="Página principal de inicio">LaVuelta2026</a></h1>
+        <button type="button" aria-label="Abrir menú de navegación" aria-expanded="false">☰</button>
         <nav>
             <a href="index.html" title="Página principal de inicio">Inicio</a>
             <a href="ciclista.html" title="Información sobre los ciclistas">Ciclista</a>
@@ -32,6 +36,11 @@
             <a href="ayuda.html" title="Página de ayuda y soporte" aria-current="page">Ayuda</a>
         </nav>
     </header>
+
+    <search aria-label="Buscador">
+        <label for="busqueda"><img src="multimedia/buscador.png" alt="icono lupa" /></label>
+        <input type="search" id="busqueda" aria-label="Buscar" placeholder="Buscar…" />
+    </search>
 
     <nav aria-label="migas">
         <ol>
@@ -46,8 +55,24 @@
 
         <section>
             <h3>Inicio</h3>
-            <p>Página principal del proyecto LaVuelta2026, donde encontrarás el acceso a las distintas secciones de la
-                aplicación.</p>
+            <p>Página principal del proyecto LaVuelta2026, donde encontrarás el acceso a las distintas secciones de la aplicación.</p>
+            <p>Incorpora un carrusel dinámico de fotografías obtenidas del servicio web de Flickr mediante jQuery:</p>
+            <ul>
+                <li>Se enlaza en la cabecera la biblioteca jQuery Core 3.7.1 y el archivo <code>js/carrusel.js</code>.</li>
+                <li>La clase <code>Carrusel</code> gestiona la obtención y rotación de imágenes relacionadas con La Vuelta Ciclista a España 2026.</li>
+                <li>Mediante una llamada AJAX con jQuery al API de Flickr se obtienen fotografías públicas en formato JSON a tamaño mediano (640 píxeles en su borde más grande, sufijo <code>_z.jpg</code>).</li>
+                <li>Se procesa la respuesta JSON para extraer 5 fotografías que se muestran en un elemento <code>article</code> con un encabezado <code>h2</code> con el título &quot;Instantáneas de LaVuelta&quot;.</li>
+                <li>Se programa la alternancia automática de las 5 fotos cada 3 segundos utilizando un temporizador (<code>setInterval</code>) asegurando el contexto con <code>bind</code>.</li>
+                <li>El carrusel es completamente adaptable a dispositivos móviles mediante el selector <code>article h2 + img</code> en <code>layout.css</code>.</li>
+            </ul>
+            <p>Integra además una sección de noticias de actualidad sobre La Vuelta 2026 y el equipo asignado (Soudal Quick-Step) mediante la API TheNewsApi:</p>
+            <ul>
+                <li>Se incluye el script <code>js/noticias.js</code> en la cabecera cargado con el atributo <code>defer</code>.</li>
+                <li>La clase <code>Noticias</code> inicializa los atributos de búsqueda y la URL fija del servicio TheNewsApi.</li>
+                <li>Mediante el método asíncrono <code>buscar()</code>, consume la API utilizando la función nativa <code>fetch()</code> retornando un objeto Promise del que se procesan los datos en formato JSON.</li>
+                <li>El método <code>procesarInformacion()</code> extrae los artículos obtenidos y crea dinámicamente con jQuery una sección con el encabezado <code>&lt;h3&gt;Noticias&lt;/h3&gt;</code> a continuación del carrusel.</li>
+                <li>Cada noticia se representa en un artículo independiente con su titular (<code>&lt;h4&gt;</code>), entradilla o resumen (<code>&lt;p&gt;</code>) y un enlace a la fuente original (<code>&lt;a&gt;</code> con <code>target=&quot;_blank&quot;</code>).</li>
+            </ul>
         </section>
 
         <section>
@@ -61,17 +86,17 @@
             <h3>Equipo</h3>
             <p>
                 Esta página muestra la información detallada del equipo ciclista asignado.
-                Recientemente se ha actualizado para generar parte de su contenido de forma dinámica mediante JavaScript
-                (ECMAScript 6).
+                Se genera de forma dinámica mediante JavaScript (ECMAScript 6).
             </p>
             <ul>
                 <li>Se utiliza el script <code>js/equipo.js</code> cargado de forma diferida (atributo
                     <code>defer</code>).
                 </li>
                 <li>Los datos principales del equipo (nombre, código UCI, país, director, categoría y página web
-                    oficial) se gestionan mediante una clase <code>Equipo</code>.</li>
-                <li>La información se inyecta en el DOM de la página en tiempo de ejecución, creando una nueva sección
-                    justo antes del listado de corredores.</li>
+                    oficial) se gestionan mediante la clase <code>Equipo</code>.</li>
+                <li>La información básica se inyecta en el DOM de la página en tiempo de ejecución tras el encabezado del equipo.</li>
+                <li>Mediante la función asíncrona <code>fetch()</code> se lee el archivo <code>lavuelta.json</code>, filtrando por el código UCI del equipo para instanciar la clase <code>Ciclista</code> por cada corredor.</li>
+                <li>La alineación real se inyecta en el DOM de forma ordenada ascendentemente según el dorsal de los ciclistas.</li>
             </ul>
         </section>
 
@@ -83,16 +108,13 @@
 
         <section>
             <h3>Meteorología</h3>
-            <p>Página enfocada en mostrar la previsión y condiciones meteorológicas esperadas para el correcto
-                desarrollo de la carrera. Recientemente se ha actualizado para incluir de forma dinámica la información
-                sobre la ciudad de salida mediante JavaScript (ECMAScript 6).</p>
+            <p>Página enfocada en mostrar la previsión y condiciones meteorológicas esperadas para el correcto desarrollo de la carrera. Muestra la información de la localidad de salida y el tiempo meteorológico en tiempo real mediante el consumo de servicios web:</p>
             <ul>
-                <li>Se utiliza el script <code>js/ciudad.js</code> cargado de forma diferida (atributo
-                    <code>defer</code>).</li>
-                <li>Los datos de la ciudad (nombre, país, gentilicio, población y coordenadas) se gestionan mediante la
-                    clase <code>Ciudad</code>.</li>
-                <li>Esta información se inyecta en el DOM de la página en tiempo de ejecución, creando una nueva sección
-                    estructurada.</li>
+                <li>Se incluye en la cabecera la biblioteca jQuery Core 3.7.1 y el script <code>js/ciudad.js</code> cargado con el atributo <code>defer</code>.</li>
+                <li>Los datos de la ciudad de salida (Cortegana) se gestionan mediante la clase <code>Ciudad</code>, insertando en el DOM una sección con sus datos y coordenadas geográficas.</li>
+                <li>Mediante el método <code>getMeteorologia()</code> de la clase <code>Ciudad</code>, se realiza una llamada AJAX con jQuery al servicio OpenWeatherMap solicitando la información en formato XML (<code>mode=xml</code>, <code>units=metric</code>, <code>lang=es</code>).</li>
+                <li>El método <code>procesarXML()</code> extrae del documento XML los parámetros meteorológicos: temperatura actual, sensación térmica, humedad, presión atmosférica, velocidad y dirección del viento, horas de salida y puesta del sol, así como el icono ambiental.</li>
+                <li>Se genera dinámicamente una nueva sección con el encabezado <code>&lt;h3&gt;El tiempo meteorológico hoy (dd/MM/YYYY)&lt;/h3&gt;</code>, el icono representativo del tiempo y una lista no ordenada con todos los parámetros meteorológicos.</li>
             </ul>
         </section>
 
@@ -104,15 +126,24 @@
 
         <section>
             <h3>Juegos</h3>
-            <p>Incluye un formulario interactivo diseñado para poner a prueba tus conocimientos sobre los aspectos
+            <p>Incluye un formulario interactivo diseñado para poner a prueba los conocimientos sobre los aspectos
                 técnicos y geográficos de la Etapa 16 de La Vuelta.</p>
+            <ul>
+                <li>Se utiliza el script <code>js/formulario.js</code> cargado con el atributo <code>defer</code>.</li>
+                <li>La clase <code>Formulario</code> gestiona el evento de envío del formulario (botón submit) para analizar las respuestas introducidas.</li>
+                <li>Se evalúan las respuestas correctas sumando la puntuación obtenida y se extraen los valores de dureza, descripción y usuario.</li>
+                <li>Se genera dinámicamente un párrafo explicativo debajo del formulario con la calificación final y comentarios aportados.</li>
+            </ul>
         </section>
 
         <section>
             <h3>Ayuda</h3>
             <p>Este documento proporciona información de soporte y guía sobre el contenido y funcionamiento de cada una
-                de las opciones del menú de navegación del proyecto LaVuelta2026. Aquí podrás consultar la finalidad de
-                cada sección para facilitar tu experiencia y uso de la aplicación web.</p>
+                de las opciones del menú de navegación del proyecto LaVuelta2026. Además, la aplicación web cuenta con dos funcionalidades transversales implementadas con JavaScript:</p>
+            <ul>
+                <li><strong>Menú móvil responsive:</strong> En pantallas estrechas, el menú de navegación se oculta y se habilita un botón (☰ / x) que permite desplegarlo y replegarlo de forma accesible (mediante la clase <code>Menu</code> en <code>js/menu.js</code>).</li>
+                <li><strong>Buscador web integrado:</strong> Disponible en todas las páginas mediante el elemento semántico <code>search</code> y la clase <code>Buscador</code> (<code>js/buscador.js</code>), permitiendo localizar términos en el texto de la página, resaltándolos visualmente con etiquetas <code>mark</code> y limpiando búsquedas anteriores.</li>
+            </ul>
         </section>
     </main>
     <footer>
