@@ -335,19 +335,19 @@
 
     <!-- Galería de fotografías de la etapa -->
     <galeria_fotografias>
-        <fotografia>Salida.jpg</fotografia>
-        <fotografia>Peloton.jpg</fotografia>
-        <fotografia>Meta.jpg</fotografia>
-        <fotografia>Podio.jpg</fotografia>
+        <fotografia>multimedia/Salida.jpg</fotografia>
+        <fotografia>multimedia/Peloton.jpg</fotografia>
+        <fotografia>multimedia/Meta.jpg</fotografia>
+        <fotografia>multimedia/Podio.jpg</fotografia>
     </galeria_fotografias>
 
     <!-- Galería de vídeos de la etapa -->
     <galeria_videos>
-        <video>VideoResumen.mp4</video>
+        <video>multimedia/VideoResumen.mp4</video>
     </galeria_videos>
 
     <!-- Galería de sonidos (podcasts) de la etapa -->
     <galeria_sonidos>
-        <sonido>Entrevista_Ganador.mp3</sonido>
+        <sonido>multimedia/Entrevista_Ganador.mp3</sonido>
     </galeria_sonidos>
 </trabajo_etapa_vuelta>

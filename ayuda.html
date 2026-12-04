@@ -31,16 +31,22 @@
             <a href="equipo.html" title="Información de los equipos participantes">Equipo</a>
             <a href="etapa.html" title="Detalles del recorrido y etapas">Etapa</a>
             <a href="meteorologia.html" title="Previsión meteorológica de la carrera">Meteorología</a>
-            <a href="clasificaciones.html" title="Clasificaciones generales y por etapas">Clasificaciones</a>
+            <a href="clasificaciones.php" title="Clasificaciones generales y por etapas">Clasificaciones</a>
             <a href="juegos.html" title="Sección de juegos interactivos">Juegos</a>
             <a href="ayuda.html" title="Página de ayuda y soporte" aria-current="page">Ayuda</a>
         </nav>
     </header>
 
-    <search aria-label="Buscador">
-        <label for="busqueda"><img src="multimedia/buscador.png" alt="icono lupa" /></label>
-        <input type="search" id="busqueda" aria-label="Buscar" placeholder="Buscar…" />
-    </search>
+    <!-- Herramientas -->
+    <div>
+        <search aria-label="Buscador">
+            <label for="busqueda"><img src="multimedia/buscador.png" alt="icono lupa" width="16" height="16" /></label>
+            <input type="search" id="busqueda" aria-label="Buscar" placeholder="Buscar…" />
+        </search>
+        <a href="php/admin.php" title="Zona privada de administración">
+            <img src="multimedia/admin.png" alt="icono admin" width="16" height="16" /> Admin
+        </a>
+    </div>
 
     <nav aria-label="migas">
         <ol>
@@ -102,8 +108,14 @@
 
         <section>
             <h3>Etapa</h3>
-            <p>Sección destinada a recopilar los detalles del recorrido, el perfil de altimetría y la información
-                geográfica de la etapa seleccionada de la Vuelta a España.</p>
+            <p>Sección destinada a cargar y visualizar los detalles del recorrido, clasificaciones, recursos multimedia, perfil de altimetría y mapa dinámico de la etapa asignada (Etapa 16: Cortegana - La Rábida. Palos de la Frontera):</p>
+            <ul>
+                <li>Incluye la biblioteca jQuery Core 3.7.1, la librería de cartografía Leaflet (versión estable 1.9.4) y el script <code>js/etapa.js</code> cargado de forma diferida (<code>defer</code>).</li>
+                <li>Mediante el selector de archivos y el API File de HTML5 (<code>FileReader</code>), la clase <code>Etapa</code> lee localmente el archivo <code>xml/etapaEsquema.xml</code> y actualiza dinámicamente el título y las secciones de Datos, Referencias, Clasificaciones, Multimedia (imágenes, vídeo y audio adaptados a un máximo de 640x480) y Altimetría (<code>xml/altimetria.svg</code> con <code>viewBox</code> proporcional).</li>
+                <li>Una vez procesado el XML, se invoca a la clase <code>CargadorKML</code>, que obtiene mediante <code>fetch()</code> el archivo <code>xml/etapa.kml</code>, extrae sus coordenadas con <code>DOMParser</code> y genera un mapa dinámico con Leaflet dentro de un elemento <code>div</code> mostrando el marcador de salida y la línea del recorrido completo.</li>
+                <li>Tras cargar la etapa, el método <code>limpiarSelector()</code> elimina del DOM los controles de selección del archivo XML.</li>
+                <li>Nota de validación: los elementos internos inyectados dinámicamente por el proveedor de cartografía externo (Leaflet / OpenStreetMap) pueden generar advertencias o errores de marcado en la validación dinámica que no son modificables al proceder de una librería externa.</li>
+            </ul>
         </section>
 
         <section>
@@ -120,8 +132,20 @@
 
         <section>
             <h3>Clasificaciones</h3>
-            <p>Contiene la tabla de posiciones y tiempos de las distintas clasificaciones (general, por puntos, montaña
-                y jóvenes) actualizadas.</p>
+            <p>Muestra dinámicamente mediante PHP y arquitectura Modelo-Vista-Controlador (MVC) las clasificaciones oficiales almacenadas en la base de datos MySQL <code>lavuelta2026</code> hasta la última etapa cargada (Etapa 16):</p>
+            <ul>
+                <li>La vista <code>clasificaciones.php</code> delega en la clase <code>ControladorClasificaciones</code> (<code>php/controladorClasificaciones.php</code>) y esta en <code>GestorBaseDatos</code> (<code>php/gestorBaseDatos.php</code>).</li>
+                <li>Mediante consultas SQL preparadas se muestran tres clasificaciones alineadas en tablas de texto preformateadas: clasificación individual de la etapa, clasificación general individual acumulada (teniendo en cuenta bonificaciones, penalizaciones y abandonos) y clasificación general por equipos (sumatorio de los 3 mejores tiempos por etapa y equipo).</li>
+            </ul>
+        </section>
+
+        <section>
+            <h3>Admin (Herramientas)</h3>
+            <p>Desde el apartado transversal de <strong>Herramientas</strong> (disponible en todas las páginas junto al buscador) se accede a la zona privada de administración en <code>php/admin.php</code>:</p>
+            <ul>
+                <li>Protegida por contraseña mediante sesiones de PHP y la clase <code>Autenticacion</code> (<code>php/autenticacion.php</code>) con verificación mediante hash (<code>password_verify</code>).</li>
+                <li>La clase <code>ControladorAdmin</code> (<code>php/controladorAdmin.php</code>) aplica el patrón Post/Redirect/Get para gestionar la base de datos desde <code>GestorBaseDatos</code>: crear, borrar y reinicializar la BD; importar etapas (<code>etapas.csv</code>), equipos y corredores (<code>lavuelta.json</code>) y abandonos (<code>abandonos.xml</code>); y extraer las clasificaciones de las etapas mediante <code>ScraperVuelta</code> (<code>php/scraper.php</code>) y <code>etapa21.csv</code>.</li>
+            </ul>
         </section>
 
         <section>
@@ -139,10 +163,10 @@
         <section>
             <h3>Ayuda</h3>
             <p>Este documento proporciona información de soporte y guía sobre el contenido y funcionamiento de cada una
-                de las opciones del menú de navegación del proyecto LaVuelta2026. Además, la aplicación web cuenta con dos funcionalidades transversales implementadas con JavaScript:</p>
+                de las opciones del menú de navegación del proyecto LaVuelta2026. Además, la aplicación web cuenta con funcionalidades transversales comunes a todas las páginas:</p>
             <ul>
                 <li><strong>Menú móvil responsive:</strong> En pantallas estrechas, el menú de navegación se oculta y se habilita un botón (☰ / x) que permite desplegarlo y replegarlo de forma accesible (mediante la clase <code>Menu</code> en <code>js/menu.js</code>).</li>
-                <li><strong>Buscador web integrado:</strong> Disponible en todas las páginas mediante el elemento semántico <code>search</code> y la clase <code>Buscador</code> (<code>js/buscador.js</code>), permitiendo localizar términos en el texto de la página, resaltándolos visualmente con etiquetas <code>mark</code> y limpiando búsquedas anteriores.</li>
+                <li><strong>Área de Herramientas (Buscador y Admin):</strong> Agrupada en un bloque con Flexbox y adaptable en tablet y móvil, incluye el buscador web integrado (<code>search</code> y clase <code>Buscador</code> en <code>js/buscador.js</code> para resaltar coincidencias con <code>mark</code>) y el acceso directo a la zona privada de administración (<code>php/admin.php</code>).</li>
             </ul>
         </section>
     </main>

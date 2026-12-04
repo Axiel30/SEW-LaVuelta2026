@@ -22,7 +22,7 @@ class Noticias {
      * Devuelve un objeto Promise del que se obtiene la información en formato JSON.
      */
     buscar() {
-        const queryURL = `${this.url}?api_token=${this.apiKey}&search=${encodeURIComponent(this.busqueda)}&language=es&limit=5`;
+        const queryURL = `${this.url}?api_token=${this.apiKey}&search=${encodeURIComponent(this.busqueda)}&language=es&limit=3`;
 
         return fetch(queryURL)
             .then((response) => {

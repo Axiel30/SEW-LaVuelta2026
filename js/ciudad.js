@@ -134,8 +134,13 @@ class Ciudad {
 
         const salidaSolRaw = $xml.find("sun").attr("rise") ?? "";
         const puestaSolRaw = $xml.find("sun").attr("set") ?? "";
-        const horaSalida = salidaSolRaw ? new Date(salidaSolRaw).toLocaleTimeString("es-ES") : "N/D";
-        const horaPuesta = puestaSolRaw ? new Date(puestaSolRaw).toLocaleTimeString("es-ES") : "N/D";
+        const formatearHoraUTC = (raw) => {
+            if (!raw) return "N/D";
+            const iso = (raw.includes("T") && !raw.endsWith("Z") && !/[+-]\d{2}:\d{2}$/.test(raw)) ? `${raw}Z` : raw;
+            return new Date(iso).toLocaleTimeString("es-ES");
+        };
+        const horaSalida = formatearHoraUTC(salidaSolRaw);
+        const horaPuesta = formatearHoraUTC(puestaSolRaw);
 
         const $weather = $xml.find("weather");
         const iconoCodigo = $weather.attr("icon") ?? "01d";

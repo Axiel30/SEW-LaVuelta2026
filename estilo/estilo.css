@@ -64,27 +64,28 @@ h2, h3, h4, h5, h6 {
     /*ADVERTENCIA: color de fondo heredado de body --color-blanco */
 }
 
-/* Especificidad: 012 */
-nav a[aria-current="page"] {
+/* Especificidad: 012,022 */
+nav a[aria-current="page"],
+div:has(search) > a[aria-current="page"] {
     font-weight: bold;
     text-decoration: underline;
 }
 
-/* Especificidad: 003,012 */
-search + nav > ol,
+/* Especificidad: 013,012 */
+div:has(search) + nav > ol,
 nav[aria-label="migas"] > ol {
     list-style: none;
     font-size: 0.8em;
 }
 
-/* Especificidad: 004,013 */
-search + nav > ol > li,
+/* Especificidad: 014,013 */
+div:has(search) + nav > ol > li,
 nav[aria-label="migas"] > ol > li {
     display: inline;
 }
 
-/* Especificidad: 014,023 */
-search + nav > ol > li:last-child,
+/* Especificidad: 024,023 */
+div:has(search) + nav > ol > li:last-child,
 nav[aria-label="migas"] > ol > li:last-child {
     font-weight: bold;
 }
