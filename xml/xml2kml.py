@@ -75,27 +75,33 @@ class GeneradorKML:
         # 2. HITOS ETAPA (Color: Verde o Azul según el tipo)
         hitos = self.raiz.findall('.//uo:hitos_etapa/uo:hito', self.espacio_nombres)
         for hito in hitos:
-            tipo = hito.get('tipo', '').lower()
+            tipo_original = hito.get('tipo', 'Hito')
+            tipo = tipo_original.lower()
+            nom_el = hito.find('uo:nombre', self.espacio_nombres)
+            nombre_hito = nom_el.text.strip() if nom_el is not None and nom_el.text else tipo_original
             coords = self._obtener_coordenadas(hito)
             dist_str = hito.find('uo:distancia_salida', self.espacio_nombres).text
             distancia = float(dist_str) if dist_str else 0.0
             
             if 'puerto' in tipo or 'alto' in tipo or 'categoría' in tipo or 'categoria' in tipo:
-                self._crear_placemark(tipo.title(), "Puerto de Montaña", coords, "#verde")
+                self._crear_placemark(nombre_hito, tipo_original, coords, "#verde")
             elif 'sprint' in tipo:
-                self._crear_placemark(tipo.title(), "Sprint Intermedio", coords, "#azul")
+                self._crear_placemark(nombre_hito, tipo_original, coords, "#azul")
+            else:
+                self._crear_placemark(nombre_hito, tipo_original, coords, "#verde")
             
             puntos_ruta.append((distancia, coords))
 
-        # 3. PUNTOS ANÓNIMOS (Color: Amarillo)
+        # 3. PUNTOS ANÓNIMOS (Color: Amarillo; pueden tener <nombre> opcional)
         anonimos = self.raiz.findall('.//uo:puntos_trayecto_anonimos/uo:punto_anonimo', self.espacio_nombres)
         for i, punto in enumerate(anonimos):
             coords = self._obtener_coordenadas(punto)
             dist_str = punto.find('uo:distancia_salida', self.espacio_nombres).text
             distancia = float(dist_str) if dist_str else 0.0
+            nom_el = punto.find('uo:nombre', self.espacio_nombres)
+            nombre_punto = nom_el.text.strip() if nom_el is not None and nom_el.text else ""
             
-            # Pasamos una cadena vacía "" para que no genere la etiqueta <name>
-            self._crear_placemark("", "Trayecto de etapa", coords, "#amarillo")
+            self._crear_placemark(nombre_punto, "Trayecto de etapa", coords, "#amarillo")
             puntos_ruta.append((distancia, coords))
 
         # 4. META (Color: Rojo)
@@ -106,7 +112,7 @@ class GeneradorKML:
             self._crear_placemark(nombre, "Meta de la etapa", coords, "#rojo")
             
             # Obtener longitud de la etapa para calcular su distancia real final
-            longitud = self.raiz.find('.//uo:datos_etapa/uo:longitud', self.espacio_nombres)
+            longitud = self.raiz.find('.//uo:datos_etapa/uo:longitud_etapa', self.espacio_nombres)
             if longitud is not None:
                 puntos_ruta.append((float(longitud.text), coords))
             else:

@@ -15,7 +15,7 @@
 	<xs:simpleType name="tipoLongitud">
 		<xs:restriction base="xs:float">
 			<xs:minInclusive value="-180.0"/>
-			<xs:maxInclusive value="500.0"/>
+			<xs:maxInclusive value="180.0"/>
 		</xs:restriction>
 	</xs:simpleType>
 
@@ -49,6 +49,19 @@
 		</xs:restriction>
 	</xs:simpleType>
 
+	<xs:simpleType name="tipoHito">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="1ª categoría"/>
+			<xs:enumeration value="2ª categoría"/>
+			<xs:enumeration value="3ª categoría"/>
+			<xs:enumeration value="Categoría especial"/>
+			<xs:enumeration value="Puerto bonificado"/>
+			<xs:enumeration value="Sprint intermedio"/>
+			<xs:enumeration value="Sprint bonificado"/>
+			<xs:enumeration value="Sprint intermedio bonificado"/>
+		</xs:restriction>
+	</xs:simpleType>
+
 	<!-- Raíz -->
 	<xs:element name="trabajo_etapa_vuelta">
 		<xs:complexType>
@@ -78,7 +91,7 @@
 	<xs:element name="datos_etapa">
 		<xs:complexType>
 			<xs:sequence>
-				<xs:element ref="longitud" />
+				<xs:element ref="longitud_etapa" />
 				<xs:element ref="tiempo_ganador" />
 				<xs:element ref="velocidad_media" />
 				<xs:element ref="desnivel_acumulado" />
@@ -88,6 +101,16 @@
 	</xs:element>
 	
 	<!-- Elementos con valores numéricos y atributos de unidad -->
+	<xs:element name="longitud_etapa">
+		<xs:complexType>
+			<xs:simpleContent>
+				<xs:extension base="xs:float">
+					<xs:attribute name="unidades" type="tipoOpcionesUnidades" use="required" />
+				</xs:extension>
+			</xs:simpleContent>
+		</xs:complexType>
+	</xs:element>
+
 	<xs:element name="longitud">
 		<xs:complexType>
 			<xs:simpleContent>
@@ -193,10 +216,11 @@
 	<xs:element name="hito">
 		<xs:complexType>
 			<xs:sequence>
+				<xs:element ref="nombre" />
 				<xs:element ref="georreferenciacion" />
 				<xs:element ref="distancia_salida" />
 			</xs:sequence>
-			<xs:attribute name="tipo" type="xs:string" use="required" />
+			<xs:attribute name="tipo" type="tipoHito" use="required" />
 		</xs:complexType>
 	</xs:element>
 	
@@ -221,6 +245,7 @@
 	<xs:element name="punto_anonimo">
 		<xs:complexType>
 			<xs:sequence>
+				<xs:element minOccurs="0" maxOccurs="1" ref="nombre" />
 				<xs:element ref="georreferenciacion" />
 				<xs:element ref="distancia_salida" />
 			</xs:sequence>

@@ -5,12 +5,12 @@
 
     <!-- Identificación general de la etapa -->
     <numero_etapa>16</numero_etapa>
-    <nombre_etapa>Cortegana-La Rábida.Palos de la Frontera</nombre_etapa>
+    <nombre_etapa>Cortegana a La Rábida-Palos de la Frontera</nombre_etapa>
     <fecha_etapa>2026-09-08</fecha_etapa>
 
     <!-- Detalles de la etapa -->
     <datos_etapa>
-        <longitud unidades="km">181.1</longitud>
+        <longitud_etapa unidades="km">181.1</longitud_etapa>
         <tiempo_ganador>PT3H56M33S</tiempo_ganador>
         <velocidad_media unidades="km/h">45.935</velocidad_media>
         <desnivel_acumulado unidades="m">2256</desnivel_acumulado>
@@ -24,7 +24,7 @@
             <georreferenciacion>
                 <longitud unidades="grados decimales">-6.837</longitud>
                 <latitud unidades="grados decimales">37.915</latitud>
-                <altitud unidades="metros">610.0</altitud>
+                <altitud unidades="metros">612.0</altitud>
             </georreferenciacion>
         </lugar_salida>
         <lugar_meta>
@@ -32,49 +32,90 @@
             <georreferenciacion>
                 <longitud unidades="grados decimales">-6.903</longitud>
                 <latitud unidades="grados decimales">37.195</latitud>
-                <altitud unidades="metros">12.0</altitud>
+                <altitud unidades="metros">8.0</altitud>
             </georreferenciacion>
         </lugar_meta>
     </recorrido>
 
-    <!-- Hitos importantes de la etapa (Puertos, Sprints) -->
+    <!-- Hitos importantes de la etapa -->
     <hitos_etapa>
-        <hito tipo="Puerto de Fuenteheridos (2ª categoría)">
+        <hito tipo="Sprint intermedio bonificado">
+            <nombre>Villarrasa</nombre>
             <georreferenciacion>
-                <longitud unidades="grados decimales">-6.700</longitud>
-                <latitud unidades="grados decimales">37.900</latitud>
-                <altitud unidades="metros">740.0</altitud>
-            </georreferenciacion>
-            <distancia_salida unidades="km">22.2</distancia_salida>
-        </hito>
-        <hito tipo="Alto de Aracena (3ª categoría)">
-            <georreferenciacion>
-                <longitud unidades="grados decimales">-6.560</longitud>
-                <latitud unidades="grados decimales">37.890</latitud>
-                <altitud unidades="metros">660.0</altitud>
-            </georreferenciacion>
-            <distancia_salida unidades="km">33.5</distancia_salida>
-        </hito>
-        <hito tipo="Alto de Minas de Riotinto (4ª categoría)">
-            <georreferenciacion>
-                <longitud unidades="grados decimales">-6.590</longitud>
-                <latitud unidades="grados decimales">37.690</latitud>
-                <altitud unidades="metros">410.0</altitud>
-            </georreferenciacion>
-            <distancia_salida unidades="km">63.5</distancia_salida>
-        </hito>
-        <hito tipo="Sprint intermedio bonificado (Villarrasa)">
-            <georreferenciacion>
-                <longitud unidades="grados decimales">-6.879</longitud>
-                <latitud unidades="grados decimales">37.458</latitud>
-                <altitud unidades="metros">70.0</altitud>
+                <longitud unidades="grados decimales">-6.606</longitud>
+                <latitud unidades="grados decimales">37.388</latitud>
+                <altitud unidades="metros">73.0</altitud>
             </georreferenciacion>
             <distancia_salida unidades="km">114.5</distancia_salida>
         </hito>
     </hitos_etapa>
 
-    <!-- Puntos anónimos para mejorar la precisión del trayecto -->
+    <!-- Puntos anónimos para mejorar la precisión del trayecto (incluyendo localidades de paso con nombre) -->
     <puntos_trayecto_anonimos>
+        <!-- Localidades de paso con nombre -->
+        <punto_anonimo>
+            <nombre>Fuenteheridos</nombre>
+            <georreferenciacion>
+                <longitud unidades="grados decimales">-6.662</longitud>
+                <latitud unidades="grados decimales">37.904</latitud>
+                <altitud unidades="metros">733.0</altitud>
+            </georreferenciacion>
+            <distancia_salida unidades="km">21.9</distancia_salida>
+        </punto_anonimo>
+        <punto_anonimo>
+            <nombre>Aracena</nombre>
+            <georreferenciacion>
+                <longitud unidades="grados decimales">-6.561</longitud>
+                <latitud unidades="grados decimales">37.891</latitud>
+                <altitud unidades="metros">714.0</altitud>
+            </georreferenciacion>
+            <distancia_salida unidades="km">31.4</distancia_salida>
+        </punto_anonimo>
+        <punto_anonimo>
+            <nombre>Minas de Riotinto</nombre>
+            <georreferenciacion>
+                <longitud unidades="grados decimales">-6.594</longitud>
+                <latitud unidades="grados decimales">37.694</latitud>
+                <altitud unidades="metros">422.0</altitud>
+            </georreferenciacion>
+            <distancia_salida unidades="km">63.1</distancia_salida>
+        </punto_anonimo>
+        <punto_anonimo>
+            <nombre>La Palma del Condado</nombre>
+            <georreferenciacion>
+                <longitud unidades="grados decimales">-6.552</longitud>
+                <latitud unidades="grados decimales">37.386</latitud>
+                <altitud unidades="metros">81.0</altitud>
+            </georreferenciacion>
+            <distancia_salida unidades="km">111.0</distancia_salida>
+        </punto_anonimo>
+        <punto_anonimo>
+            <nombre>Lucena del Puerto</nombre>
+            <georreferenciacion>
+                <longitud unidades="grados decimales">-6.729</longitud>
+                <latitud unidades="grados decimales">37.304</latitud>
+                <altitud unidades="metros">89.0</altitud>
+            </georreferenciacion>
+            <distancia_salida unidades="km">136.0</distancia_salida>
+        </punto_anonimo>
+        <punto_anonimo>
+            <nombre>Moguer</nombre>
+            <georreferenciacion>
+                <longitud unidades="grados decimales">-6.838</longitud>
+                <latitud unidades="grados decimales">37.274</latitud>
+                <altitud unidades="metros">56.0</altitud>
+            </georreferenciacion>
+            <distancia_salida unidades="km">147.2</distancia_salida>
+        </punto_anonimo>
+        <punto_anonimo>
+            <nombre>Palos de la Frontera</nombre>
+            <georreferenciacion>
+                <longitud unidades="grados decimales">-6.893</longitud>
+                <latitud unidades="grados decimales">37.228</latitud>
+                <altitud unidades="metros">10.0</altitud>
+            </georreferenciacion>
+            <distancia_salida unidades="km">155.4</distancia_salida>
+        </punto_anonimo>
         <!-- Tramo hasta Fuenteheridos -->
         <punto_anonimo>
             <georreferenciacion>
@@ -86,11 +127,11 @@
         </punto_anonimo>
         <punto_anonimo>
             <georreferenciacion>
-                <longitud unidades="grados decimales">-6.750</longitud>
-                <latitud unidades="grados decimales">37.905</latitud>
-                <altitud unidades="metros">680.0</altitud>
+                <longitud unidades="grados decimales">-6.705</longitud>
+                <latitud unidades="grados decimales">37.904</latitud>
+                <altitud unidades="metros">800.0</altitud>
             </georreferenciacion>
-            <distancia_salida unidades="km">16.0</distancia_salida>
+            <distancia_salida unidades="km">19.0</distancia_salida>
         </punto_anonimo>
 
         <!-- Tramo Aracena y Minas de Riotinto -->
@@ -196,17 +237,17 @@
         <!-- Tramos llanos y repechos finales hacia la meta -->
         <punto_anonimo>
             <georreferenciacion>
-                <longitud unidades="grados decimales">-6.850</longitud>
-                <latitud unidades="grados decimales">37.400</latitud>
+                <longitud unidades="grados decimales">-6.645</longitud>
+                <latitud unidades="grados decimales">37.365</latitud>
                 <altitud unidades="metros">50.0</altitud>
             </georreferenciacion>
             <distancia_salida unidades="km">120.0</distancia_salida>
         </punto_anonimo>
         <punto_anonimo>
             <georreferenciacion>
-                <longitud unidades="grados decimales">-6.800</longitud>
-                <latitud unidades="grados decimales">37.350</latitud>
-                <altitud unidades="metros">15.0</altitud>
+                <longitud unidades="grados decimales">-6.695</longitud>
+                <latitud unidades="grados decimales">37.328</latitud>
+                <altitud unidades="metros">125.0</altitud>
             </georreferenciacion>
             <distancia_salida unidades="km">128.0</distancia_salida>
         </punto_anonimo>
@@ -270,8 +311,8 @@
             <ciclista posicion="3">
                 <nombre>Vito Braet</nombre>
                 <equipo>LOTTO INTERMARCHE</equipo>
-                <tiempo_etapa>PT3H57M02S</tiempo_etapa>
-                <diferencia>PT0H0M29S</diferencia>
+                <tiempo_etapa>PT3H56M33S</tiempo_etapa>
+                <diferencia>PT0H0M0S</diferencia>
             </ciclista>
         </clasificacion_individual_etapa>
 

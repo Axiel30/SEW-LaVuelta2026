@@ -268,7 +268,7 @@ class Etapa {
      */
     generarInformacionGeneral() {
         const datosEtapa = this.docXML.getElementsByTagName("datos_etapa")[0];
-        const longitudElem = datosEtapa?.getElementsByTagName("longitud")[0];
+        const longitudElem = datosEtapa?.getElementsByTagName("longitud_etapa")[0];
         const desnivelElem = datosEtapa?.getElementsByTagName("desnivel_acumulado")[0];
         const tiempoGanador = this.formatearDuracion(this.obtenerTexto(datosEtapa, "tiempo_ganador"));
 

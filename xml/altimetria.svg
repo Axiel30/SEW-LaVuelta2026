@@ -1,26 +1,56 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<svg xmlns="http://www.w3.org/2000/svg" version="2.0" viewBox="0 0 1200 750" width="640" height="400">
+<svg xmlns="http://www.w3.org/2000/svg" version="2.0" width="1200" height="560">
   <rect width="100%" height="100%" fill="#ffffff"/>
   <!-- Perfil altimetrico de la etapa -->
-  <polyline points="100,410 100.0,121.48648648648646 138.65267807840974,159.32432432432432 188.3489784649365,88.37837837837839 222.5842076200994,60.0 254.61071231363889,78.9189189189189 284.9806736609608,97.83783783783787 320.87244616234125,149.8648648648649 359.525124240751,258.64864864864865 392.65599116510214,149.8648648648649 420.2650469353948,230.2702702702703 450.63500828271674,216.08108108108107 475.48315847598013,268.1081081081081 508.61402540033134,315.4054054054054 530.7012700165654,244.45945945945945 569.3539480949752,353.2432432432432 608.0066261733848,258.64864864864865 652.1811154058531,357.97297297297297 679.7901711761458,372.1621621621622 732.2473771397018,376.8918918918919 762.6173384870237,386.35135135135135 806.791827719492,402.9054054054054 884.0971838763114,405.27027027027026 944.8371065709554,402.9054054054054 1011.0988404196577,393.44594594594594 1066.316951960243,405.27027027027026 1082.8823854224186,400.5405405405405 1100.0,404.3243243243243 1100,410" 
-            style="fill:#e04631; stroke:#a11c0f; stroke-width:3" />
-  <line x1="100" y1="410" x2="1100" y2="410" style="stroke:black; stroke-width:2" />
-  <line x1="100.0" y1="410" x2="100.0" y2="121.48648648648646" style="stroke:#555555; stroke-width:1; stroke-dasharray:4" />
-  <text x="100.0" y="425" transform="rotate(90, 100.0, 425)" font-family="Arial" font-size="14" fill="#333333">Cortegana / 0.0 km</text>
-  <text x="100.0" y="111.48648648648646" font-family="Arial" font-size="12" font-weight="bold" fill="black" text-anchor="middle">610.0 m</text>
-  <line x1="222.5842076200994" y1="410" x2="222.5842076200994" y2="60.0" style="stroke:#555555; stroke-width:1; stroke-dasharray:4" />
-  <text x="222.5842076200994" y="425" transform="rotate(90, 222.5842076200994, 425)" font-family="Arial" font-size="14" fill="#333333">Puerto de Fuenteheridos (2ª categoría) / 22.2 km</text>
-  <text x="222.5842076200994" y="50.0" font-family="Arial" font-size="12" font-weight="bold" fill="black" text-anchor="middle">740.0 m</text>
-  <line x1="284.9806736609608" y1="410" x2="284.9806736609608" y2="97.83783783783787" style="stroke:#555555; stroke-width:1; stroke-dasharray:4" />
-  <text x="284.9806736609608" y="425" transform="rotate(90, 284.9806736609608, 425)" font-family="Arial" font-size="14" fill="#333333">Alto de Aracena (3ª categoría) / 33.5 km</text>
-  <text x="284.9806736609608" y="87.83783783783787" font-family="Arial" font-size="12" font-weight="bold" fill="black" text-anchor="middle">660.0 m</text>
-  <line x1="450.63500828271674" y1="410" x2="450.63500828271674" y2="216.08108108108107" style="stroke:#555555; stroke-width:1; stroke-dasharray:4" />
-  <text x="450.63500828271674" y="425" transform="rotate(90, 450.63500828271674, 425)" font-family="Arial" font-size="14" fill="#333333">Alto de Minas de Riotinto (4ª categoría) / 63.5 km</text>
-  <text x="450.63500828271674" y="206.08108108108107" font-family="Arial" font-size="12" font-weight="bold" fill="black" text-anchor="middle">410.0 m</text>
-  <line x1="732.2473771397018" y1="410" x2="732.2473771397018" y2="376.8918918918919" style="stroke:#555555; stroke-width:1; stroke-dasharray:4" />
-  <text x="732.2473771397018" y="425" transform="rotate(90, 732.2473771397018, 425)" font-family="Arial" font-size="14" fill="#333333">Sprint intermedio bonificado (Villarrasa) / 114.5 km</text>
-  <text x="732.2473771397018" y="366.8918918918919" font-family="Arial" font-size="12" font-weight="bold" fill="black" text-anchor="middle">70.0 m</text>
-  <line x1="1100.0" y1="410" x2="1100.0" y2="404.3243243243243" style="stroke:#555555; stroke-width:1; stroke-dasharray:4" />
-  <text x="1100.0" y="425" transform="rotate(90, 1100.0, 425)" font-family="Arial" font-size="14" fill="#333333">La Rábida. Palos de la Frontera / 181.1 km</text>
-  <text x="1100.0" y="394.3243243243243" font-family="Arial" font-size="12" font-weight="bold" fill="black" text-anchor="middle">12.0 m</text>
+  <polyline points="120,460 120.0,314.6 156.3,334.1 218.6,270.0 233.7,285.9 265.3,293.8 283.0,290.4 327.6,329.4 364.0,384.0 395.1,329.4 421.0,369.8 447.5,359.8 473.0,388.8 504.1,412.5 524.9,376.9 561.2,431.5 597.5,384.0 639.1,433.9 665.0,441.0 696.1,440.8 714.3,442.7 742.9,448.1 784.4,430.3 825.9,438.9 857.1,457.6 884.0,446.7 914.1,456.4 926.6,457.6 976.4,451.7 1028.3,457.6 1043.9,455.2 1060.0,458.1 1060,460 120,460"
+            style="fill:#df361c; stroke:#df361c; stroke-width:1" />
+  <text x="111" y="463.0" font-family="Arial, sans-serif" font-size="10" fill="#666666" text-anchor="end">0</text>
+  <line x1="115" y1="412.5" x2="1060" y2="412.5" style="stroke:#000000; stroke-opacity:0.22; stroke-width:1" />
+  <text x="111" y="415.5" font-family="Arial, sans-serif" font-size="10" fill="#666666" text-anchor="end">200</text>
+  <line x1="115" y1="365.0" x2="1060" y2="365.0" style="stroke:#000000; stroke-opacity:0.22; stroke-width:1" />
+  <text x="111" y="368.0" font-family="Arial, sans-serif" font-size="10" fill="#666666" text-anchor="end">400</text>
+  <line x1="115" y1="317.5" x2="1060" y2="317.5" style="stroke:#000000; stroke-opacity:0.22; stroke-width:1" />
+  <text x="111" y="320.5" font-family="Arial, sans-serif" font-size="10" fill="#666666" text-anchor="end">600</text>
+  <line x1="115" y1="270.0" x2="1060" y2="270.0" style="stroke:#000000; stroke-opacity:0.22; stroke-width:1" />
+  <text x="111" y="273.0" font-family="Arial, sans-serif" font-size="10" fill="#666666" text-anchor="end">800 m</text>
+  <line x1="120" y1="460" x2="1060" y2="460" style="stroke:#222222; stroke-width:1.5" />
+  <line x1="120.0" y1="466" x2="120.0" y2="245" style="stroke:#222222; stroke-width:1.2" />
+  <text x="120.0" y="482" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#222222" text-anchor="middle">0</text>
+  <circle cx="120.0" cy="231" r="14" fill="#47b3e6" />
+  <text x="120.0" y="236" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#ffffff" text-anchor="middle">S</text>
+  <text x="78.0" y="460" transform="rotate(-90, 78.0, 460)" font-family="Arial, sans-serif" font-size="15" fill="#222222"><tspan font-weight="bold">CORTEGANA</tspan><tspan fill="#555555"> / 612 m</tspan></text>
+  <line x1="233.7" y1="466" x2="233.7" y2="245" style="stroke:#222222; stroke-width:1.2" />
+  <text x="233.7" y="482" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#222222" text-anchor="middle">21,9</text>
+  <text x="237.7" y="237" transform="rotate(-90, 237.7, 237)" font-family="Arial, sans-serif" font-size="12" fill="#222222"><tspan font-weight="bold">Fuenteheridos</tspan><tspan fill="#666666"> / 733 m</tspan></text>
+  <line x1="283.0" y1="466" x2="283.0" y2="245" style="stroke:#222222; stroke-width:1.2" />
+  <text x="283.0" y="482" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#222222" text-anchor="middle">31,4</text>
+  <text x="287.0" y="237" transform="rotate(-90, 287.0, 237)" font-family="Arial, sans-serif" font-size="12" fill="#222222"><tspan font-weight="bold">Aracena</tspan><tspan fill="#666666"> / 714 m</tspan></text>
+  <line x1="447.5" y1="466" x2="447.5" y2="245" style="stroke:#222222; stroke-width:1.2" />
+  <text x="447.5" y="482" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#222222" text-anchor="middle">63,1</text>
+  <text x="451.5" y="237" transform="rotate(-90, 451.5, 237)" font-family="Arial, sans-serif" font-size="12" fill="#222222"><tspan font-weight="bold">Minas de Riotinto</tspan><tspan fill="#666666"> / 422 m</tspan></text>
+  <polyline points="696.1,466 696.1,273 674.1,245" style="fill:none; stroke:#222222; stroke-width:1.2" />
+  <text x="686.1" y="482" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#222222" text-anchor="middle">111</text>
+  <text x="678.1" y="237" transform="rotate(-90, 678.1, 237)" font-family="Arial, sans-serif" font-size="12" fill="#222222"><tspan font-weight="bold">La Palma del Condado</tspan><tspan fill="#666666"> / 81 m</tspan></text>
+  <line x1="714.3" y1="466" x2="714.3" y2="245" style="stroke:#222222; stroke-width:1.2" />
+  <text x="714.3" y="482" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#222222" text-anchor="middle">114,5</text>
+  <rect x="701.3" y="217" width="26" height="22" rx="6" fill="#d8df7c" />
+  <text x="714.3" y="232" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#111111" text-anchor="middle">SP</text>
+  <rect x="701.3" y="189" width="26" height="22" rx="6" fill="#9ab55c" />
+  <text x="714.3" y="204" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">B</text>
+  <text x="718.3" y="181" transform="rotate(-90, 718.3, 181)" font-family="Arial, sans-serif" font-size="12" fill="#222222"><tspan font-weight="bold">Villarrasa</tspan><tspan fill="#666666"> / 73 m</tspan></text>
+  <line x1="825.9" y1="466" x2="825.9" y2="245" style="stroke:#222222; stroke-width:1.2" />
+  <text x="825.9" y="482" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#222222" text-anchor="middle">136</text>
+  <text x="829.9" y="237" transform="rotate(-90, 829.9, 237)" font-family="Arial, sans-serif" font-size="12" fill="#222222"><tspan font-weight="bold">Lucena del Puerto</tspan><tspan fill="#666666"> / 89 m</tspan></text>
+  <line x1="884.0" y1="466" x2="884.0" y2="245" style="stroke:#222222; stroke-width:1.2" />
+  <text x="884.0" y="482" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#222222" text-anchor="middle">147,2</text>
+  <text x="888.0" y="237" transform="rotate(-90, 888.0, 237)" font-family="Arial, sans-serif" font-size="12" fill="#222222"><tspan font-weight="bold">Moguer</tspan><tspan fill="#666666"> / 56 m</tspan></text>
+  <line x1="926.6" y1="466" x2="926.6" y2="245" style="stroke:#222222; stroke-width:1.2" />
+  <text x="926.6" y="482" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#222222" text-anchor="middle">155,4</text>
+  <text x="930.6" y="237" transform="rotate(-90, 930.6, 237)" font-family="Arial, sans-serif" font-size="12" fill="#222222"><tspan font-weight="bold">Palos de la Frontera</tspan><tspan fill="#666666"> / 10 m</tspan></text>
+  <line x1="1060.0" y1="466" x2="1060.0" y2="245" style="stroke:#222222; stroke-width:1.2" />
+  <text x="1060.0" y="482" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#222222" text-anchor="middle">181,1 km</text>
+  <circle cx="1060.0" cy="231" r="14" fill="#df361c" />
+  <text x="1060.0" y="236" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#ffffff" text-anchor="middle">M</text>
+  <text x="1088.0" y="460" transform="rotate(-90, 1088.0, 460)" font-family="Arial, sans-serif" font-size="14" fill="#222222"><tspan font-weight="bold">LA RÁBIDA. PALOS DE LA FRONTERA</tspan><tspan fill="#555555"> / 8 m</tspan></text>
+  <text x="600.0" y="535" font-family="Arial, sans-serif" font-size="18" fill="#111111" text-anchor="middle"><tspan font-weight="bold">Desnivel positivo:</tspan> 2.256 m</text>
 </svg>

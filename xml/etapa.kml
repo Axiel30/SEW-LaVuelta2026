@@ -12,39 +12,71 @@
     <description>Salida de la etapa</description>
     <styleUrl>#rojo</styleUrl>
     <Point>
-      <coordinates>-6.837,37.915,610.0</coordinates>
+      <coordinates>-6.837,37.915,612.0</coordinates>
     </Point>
   </Placemark>
   <Placemark>
-    <name>Puerto De Fuenteheridos (2ª Categoría)</name>
-    <description>Puerto de Montaña</description>
-    <styleUrl>#verde</styleUrl>
-    <Point>
-      <coordinates>-6.700,37.900,740.0</coordinates>
-    </Point>
-  </Placemark>
-  <Placemark>
-    <name>Alto De Aracena (3ª Categoría)</name>
-    <description>Puerto de Montaña</description>
-    <styleUrl>#verde</styleUrl>
-    <Point>
-      <coordinates>-6.560,37.890,660.0</coordinates>
-    </Point>
-  </Placemark>
-  <Placemark>
-    <name>Alto De Minas De Riotinto (4ª Categoría)</name>
-    <description>Puerto de Montaña</description>
-    <styleUrl>#verde</styleUrl>
-    <Point>
-      <coordinates>-6.590,37.690,410.0</coordinates>
-    </Point>
-  </Placemark>
-  <Placemark>
-    <name>Sprint Intermedio Bonificado (Villarrasa)</name>
-    <description>Sprint Intermedio</description>
+    <name>Villarrasa</name>
+    <description>Sprint intermedio bonificado</description>
     <styleUrl>#azul</styleUrl>
     <Point>
-      <coordinates>-6.879,37.458,70.0</coordinates>
+      <coordinates>-6.606,37.388,73.0</coordinates>
+    </Point>
+  </Placemark>
+  <Placemark>
+    <name>Fuenteheridos</name>
+    <description>Trayecto de etapa</description>
+    <styleUrl>#amarillo</styleUrl>
+    <Point>
+      <coordinates>-6.662,37.904,733.0</coordinates>
+    </Point>
+  </Placemark>
+  <Placemark>
+    <name>Aracena</name>
+    <description>Trayecto de etapa</description>
+    <styleUrl>#amarillo</styleUrl>
+    <Point>
+      <coordinates>-6.561,37.891,714.0</coordinates>
+    </Point>
+  </Placemark>
+  <Placemark>
+    <name>Minas de Riotinto</name>
+    <description>Trayecto de etapa</description>
+    <styleUrl>#amarillo</styleUrl>
+    <Point>
+      <coordinates>-6.594,37.694,422.0</coordinates>
+    </Point>
+  </Placemark>
+  <Placemark>
+    <name>La Palma del Condado</name>
+    <description>Trayecto de etapa</description>
+    <styleUrl>#amarillo</styleUrl>
+    <Point>
+      <coordinates>-6.552,37.386,81.0</coordinates>
+    </Point>
+  </Placemark>
+  <Placemark>
+    <name>Lucena del Puerto</name>
+    <description>Trayecto de etapa</description>
+    <styleUrl>#amarillo</styleUrl>
+    <Point>
+      <coordinates>-6.729,37.304,89.0</coordinates>
+    </Point>
+  </Placemark>
+  <Placemark>
+    <name>Moguer</name>
+    <description>Trayecto de etapa</description>
+    <styleUrl>#amarillo</styleUrl>
+    <Point>
+      <coordinates>-6.838,37.274,56.0</coordinates>
+    </Point>
+  </Placemark>
+  <Placemark>
+    <name>Palos de la Frontera</name>
+    <description>Trayecto de etapa</description>
+    <styleUrl>#amarillo</styleUrl>
+    <Point>
+      <coordinates>-6.893,37.228,10.0</coordinates>
     </Point>
   </Placemark>
   <Placemark>
@@ -58,7 +90,7 @@
     <description>Trayecto de etapa</description>
     <styleUrl>#amarillo</styleUrl>
     <Point>
-      <coordinates>-6.750,37.905,680.0</coordinates>
+      <coordinates>-6.705,37.904,800.0</coordinates>
     </Point>
   </Placemark>
   <Placemark>
@@ -149,14 +181,14 @@
     <description>Trayecto de etapa</description>
     <styleUrl>#amarillo</styleUrl>
     <Point>
-      <coordinates>-6.850,37.400,50.0</coordinates>
+      <coordinates>-6.645,37.365,50.0</coordinates>
     </Point>
   </Placemark>
   <Placemark>
     <description>Trayecto de etapa</description>
     <styleUrl>#amarillo</styleUrl>
     <Point>
-      <coordinates>-6.800,37.350,15.0</coordinates>
+      <coordinates>-6.695,37.328,125.0</coordinates>
     </Point>
   </Placemark>
   <Placemark>
@@ -199,7 +231,7 @@
     <description>Meta de la etapa</description>
     <styleUrl>#rojo</styleUrl>
     <Point>
-      <coordinates>-6.903,37.195,12.0</coordinates>
+      <coordinates>-6.903,37.195,8.0</coordinates>
     </Point>
   </Placemark>
   <Placemark>
@@ -207,7 +239,7 @@
     <styleUrl>#linea</styleUrl>
     <LineString>
       <tessellate>1</tessellate>
-      <coordinates>-6.837,37.915,610.0 -6.800,37.910,530.0 -6.750,37.905,680.0 -6.700,37.900,740.0 -6.650,37.895,700.0 -6.560,37.890,660.0 -6.500,37.850,550.0 -6.480,37.820,320.0 -6.520,37.780,550.0 -6.550,37.750,380.0 -6.590,37.690,410.0 -6.600,37.650,300.0 -6.610,37.600,200.0 -6.620,37.550,350.0 -6.600,37.500,120.0 -6.580,37.450,320.0 -6.560,37.420,110.0 -6.555,37.400,80.0 -6.879,37.458,70.0 -6.850,37.400,50.0 -6.800,37.350,15.0 -6.780,37.300,10.0 -6.860,37.250,15.0 -6.900,37.210,35.0 -6.901,37.205,10.0 -6.902,37.200,20.0 -6.903,37.195,12.0</coordinates>
+      <coordinates>-6.837,37.915,612.0 -6.800,37.910,530.0 -6.705,37.904,800.0 -6.662,37.904,733.0 -6.650,37.895,700.0 -6.561,37.891,714.0 -6.500,37.850,550.0 -6.480,37.820,320.0 -6.520,37.780,550.0 -6.550,37.750,380.0 -6.594,37.694,422.0 -6.600,37.650,300.0 -6.610,37.600,200.0 -6.620,37.550,350.0 -6.600,37.500,120.0 -6.580,37.450,320.0 -6.560,37.420,110.0 -6.555,37.400,80.0 -6.552,37.386,81.0 -6.606,37.388,73.0 -6.645,37.365,50.0 -6.695,37.328,125.0 -6.729,37.304,89.0 -6.780,37.300,10.0 -6.838,37.274,56.0 -6.860,37.250,15.0 -6.893,37.228,10.0 -6.900,37.210,35.0 -6.901,37.205,10.0 -6.902,37.200,20.0 -6.903,37.195,8.0</coordinates>
     </LineString>
   </Placemark>
 </Document>

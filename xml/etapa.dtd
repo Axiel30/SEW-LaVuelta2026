@@ -9,9 +9,9 @@
 <!ELEMENT fecha_etapa (#PCDATA)>
 
 <!-- 2. DETALLES DE LA ETAPA (Unidades como atributos) -->
-<!ELEMENT datos_etapa (longitud, tiempo_ganador, velocidad_media, desnivel_acumulado, tipo_etapa)>
-<!ELEMENT longitud (#PCDATA)>
-<!ATTLIST longitud unidades CDATA #REQUIRED>
+<!ELEMENT datos_etapa (longitud_etapa, tiempo_ganador, velocidad_media, desnivel_acumulado, tipo_etapa)>
+<!ELEMENT longitud_etapa (#PCDATA)>
+<!ATTLIST longitud_etapa unidades CDATA #REQUIRED>
 
 <!ELEMENT tiempo_ganador (#PCDATA)>
 
@@ -31,7 +31,8 @@
 
 <!-- GEORREFERENCIACIÓN (Reutilizable para salida, meta, hitos y puntos anónimos) -->
 <!ELEMENT georreferenciacion (longitud, latitud, altitud)>
-<!-- Nota: 'longitud' ya está definido arriba con su atributo 'unidades', se reutiliza -->
+<!ELEMENT longitud (#PCDATA)>
+<!ATTLIST longitud unidades CDATA #REQUIRED>
 <!ELEMENT latitud (#PCDATA)>
 <!ATTLIST latitud unidades CDATA #REQUIRED>
 <!ELEMENT altitud (#PCDATA)>
@@ -39,7 +40,7 @@
 
 <!-- 4. HITOS IMPORTANTES (Sprints, Puertos) -->
 <!ELEMENT hitos_etapa (hito+)>
-<!ELEMENT hito (georreferenciacion, distancia_salida)>
+<!ELEMENT hito (nombre, georreferenciacion, distancia_salida)>
 <!ATTLIST hito tipo CDATA #REQUIRED>
 
 <!ELEMENT distancia_salida (#PCDATA)>
@@ -47,7 +48,7 @@
 
 <!-- 5. PUNTOS ANÓNIMOS -->
 <!ELEMENT puntos_trayecto_anonimos (punto_anonimo+)>
-<!ELEMENT punto_anonimo (georreferenciacion, distancia_salida)>
+<!ELEMENT punto_anonimo (nombre?, georreferenciacion, distancia_salida)>
 
 <!-- 6. CLASIFICACIONES DE CARRERA -->
 <!ELEMENT clasificaciones_carrera (clasificacion_individual_etapa, clasificacion_general, clasificacion_equipos)>
