@@ -11,6 +11,19 @@ class Formulario {
         this.form = null;
         this.parrafoResultado = null;
 
+        const checkboxesHitos = document.querySelectorAll('form input[type="checkbox"][name="hitos"]');
+        checkboxesHitos.forEach((checkbox) => {
+            checkbox.addEventListener("change", () => {
+                if (checkbox.checked) {
+                    checkboxesHitos.forEach((otro) => {
+                        if (otro !== checkbox) {
+                            otro.checked = false;
+                        }
+                    });
+                }
+            });
+        });
+
         const botonSubmit = document.querySelector('form button[type="submit"]');
         if (botonSubmit) {
             botonSubmit.addEventListener("click", (event) => this.analizar(event));
@@ -54,7 +67,7 @@ class Formulario {
 
         const hitosChecked = Array.from(form.querySelectorAll('input[name="hitos"]:checked')).map(cb => cb.value);
         const hitosValidos = ["Puerto de montaña", "Sprint intermedio", "Sprint bonificado"];
-        if (hitosChecked.length > 0 && hitosChecked.every(h => hitosValidos.includes(h))) {
+        if (hitosChecked.length === 1 && hitosValidos.includes(hitosChecked[0])) {
             this.puntuacion++;
         }
 

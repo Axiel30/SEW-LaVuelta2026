@@ -24,6 +24,22 @@
     </Point>
   </Placemark>
   <Placemark>
+    <name>Alto De Aracena (3ª Categoría)</name>
+    <description>Puerto de Montaña</description>
+    <styleUrl>#verde</styleUrl>
+    <Point>
+      <coordinates>-6.560,37.890,660.0</coordinates>
+    </Point>
+  </Placemark>
+  <Placemark>
+    <name>Alto De Minas De Riotinto (4ª Categoría)</name>
+    <description>Puerto de Montaña</description>
+    <styleUrl>#verde</styleUrl>
+    <Point>
+      <coordinates>-6.590,37.690,410.0</coordinates>
+    </Point>
+  </Placemark>
+  <Placemark>
     <name>Sprint Intermedio Bonificado (Villarrasa)</name>
     <description>Sprint Intermedio</description>
     <styleUrl>#azul</styleUrl>

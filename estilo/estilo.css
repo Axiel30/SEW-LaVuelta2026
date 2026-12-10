@@ -42,7 +42,16 @@ body {
 /* Especificidad: 001,001 */
 header, footer {
     background-color: var(--color-principal);
-    color: var(--color-secundario);
+    color: var(--color-blanco);
+}
+
+/* Especificidad: 002 */
+header > button {
+    background-color: var(--color-principal);
+    border: none;
+    color: var(--color-blanco);
+    font-size: 1.5em;
+    cursor: pointer;
 }
 
 /* Especificidad: 002,002 */
@@ -64,27 +73,27 @@ h2, h3, h4, h5, h6 {
     /*ADVERTENCIA: color de fondo heredado de body --color-blanco */
 }
 
-/* Especificidad: 012,022 */
+/* Especificidad: 012,013 */
 nav a[aria-current="page"],
 div:has(search) > a[aria-current="page"] {
     font-weight: bold;
     text-decoration: underline;
 }
 
-/* Especificidad: 013,012 */
+/* Especificidad: 004,012 */
 div:has(search) + nav > ol,
 nav[aria-label="migas"] > ol {
     list-style: none;
     font-size: 0.8em;
 }
 
-/* Especificidad: 014,013 */
+/* Especificidad: 005,013 */
 div:has(search) + nav > ol > li,
 nav[aria-label="migas"] > ol > li {
     display: inline;
 }
 
-/* Especificidad: 024,023 */
+/* Especificidad: 015,023 */
 div:has(search) + nav > ol > li:last-child,
 nav[aria-label="migas"] > ol > li:last-child {
     font-weight: bold;
@@ -110,7 +119,7 @@ section:has(picture) ul li:nth-child(4) {
 table {
     border-collapse: collapse;
     width: 100%;
-    max-width: 400px;
+    max-width: 25em;
     margin: 1em 0;
 }
 

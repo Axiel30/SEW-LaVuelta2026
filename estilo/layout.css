@@ -91,12 +91,6 @@ header h1 {
 /* Especificidad: 002 */
 header > button {
     display: none;
-    background: none;
-    border: none;
-    color: var(--color-blanco);
-    /*ADVERTENCIA: color de fondo heredado de header --color-principal */
-    font-size: 1.5em;
-    cursor: pointer;
 }
 
 /* Especificidad: 003 */
@@ -104,7 +98,7 @@ header nav a {
     padding: 0.5em;
 }
 
-/* Especificidad: 011 */
+/* Especificidad: 002 */
 div:has(search) {
     grid-area: herramientas;
     justify-self: end;
@@ -114,7 +108,7 @@ div:has(search) {
     margin: 0.5em 1em 0.5em 0;
 }
 
-/* Especificidad: 012 */
+/* Especificidad: 003 */
 div:has(search) > a {
     display: flex;
     align-items: center;
@@ -143,7 +137,7 @@ search label img {
     margin-right: 0.3em;
 }
 
-/* Especificidad: 012,011 */
+/* Especificidad: 003,011 */
 div:has(search) + nav,
 nav[aria-label="migas"] {
     grid-area: migas;
@@ -238,13 +232,13 @@ pre {
 }
 
 @media (max-width: 1024px) {
-    /* Especificidad: 012,011 */
+    /* Especificidad: 003,011 */
     div:has(search) + nav,
     nav[aria-label="migas"] {
         display: none;
     }
 
-    /* Especificidad: 001,011 */
+    /* Especificidad: 001,002 */
     header,
     div:has(search) {
         /*ADVERTENCIA: redefinición de la propiedad con valor original row */

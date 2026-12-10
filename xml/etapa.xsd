@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
 	targetNamespace="http://www.uniovi.es"
 	xmlns="http://www.uniovi.es"
@@ -44,7 +44,8 @@
 			<xs:enumeration value="Ondulada"/>
 			<xs:enumeration value="Media Montaña"/>
 			<xs:enumeration value="Montaña"/>
-			<xs:enumeration value="Contrarreloj"/>
+			<xs:enumeration value="Contrarreloj individual"/>
+			<xs:enumeration value="Contrarreloj por equipos"/>
 		</xs:restriction>
 	</xs:simpleType>
 

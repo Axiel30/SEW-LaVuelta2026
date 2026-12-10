@@ -80,7 +80,7 @@ class GeneradorKML:
             dist_str = hito.find('uo:distancia_salida', self.espacio_nombres).text
             distancia = float(dist_str) if dist_str else 0.0
             
-            if 'puerto' in tipo:
+            if 'puerto' in tipo or 'alto' in tipo or 'categoría' in tipo or 'categoria' in tipo:
                 self._crear_placemark(tipo.title(), "Puerto de Montaña", coords, "#verde")
             elif 'sprint' in tipo:
                 self._crear_placemark(tipo.title(), "Sprint Intermedio", coords, "#azul")

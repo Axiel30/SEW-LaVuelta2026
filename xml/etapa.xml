@@ -8,9 +8,9 @@
 
     <!-- Detalles de la etapa -->
     <datos_etapa>
-        <longitud unidades="km">181,1</longitud>
+        <longitud unidades="km">181.1</longitud>
         <tiempo_ganador>3:56:33</tiempo_ganador>
-        <velocidad_media unidades="km/h">45,935</velocidad_media>
+        <velocidad_media unidades="km/h">45.935</velocidad_media>
         <desnivel_acumulado unidades="m">2256</desnivel_acumulado>
         <tipo_etapa>Ondulada</tipo_etapa>
     </datos_etapa>
@@ -28,8 +28,8 @@
         <lugar_meta>
             <nombre>La Rábida. Palos de la Frontera</nombre>
             <georreferenciacion>
-                <longitud unidades="grados decimales">-6.903000</longitud>
-                <latitud unidades="grados decimales">37.195000</latitud>
+                <longitud unidades="grados decimales">-6.903</longitud>
+                <latitud unidades="grados decimales">37.195</latitud>
                 <altitud unidades="metros">12.0</altitud>
             </georreferenciacion>
         </lugar_meta>
@@ -269,7 +269,7 @@
                 <nombre>Vito Braet</nombre>
                 <equipo>LOTTO INTERMARCHE</equipo>
                 <tiempo_etapa>3:57:02</tiempo_etapa>
-                <diferencia>+0:00:00</diferencia>
+                <diferencia>+0:00:29</diferencia>
             </ciclista>
         </clasificacion_individual_etapa>
 
@@ -303,14 +303,12 @@
             <equipo posicion="2">
                 <nombre>XDS ASTANA TEAM</nombre>
                 <tiempo_equipos>169:25:28</tiempo_equipos>
-                <diferencia>
-                +0:57:32</diferencia>
+                <diferencia>+0:57:32</diferencia>
             </equipo>
             <equipo posicion="3">
                 <nombre>BAHRAIN VICTORIOUS</nombre>
                 <tiempo_equipos>169:39:11</tiempo_equipos>
-                <diferencia>
-                +1:11:15</diferencia>
+                <diferencia>+1:11:15</diferencia>
             </equipo>
         </clasificacion_equipos>
     </clasificaciones_carrera>
@@ -318,19 +316,19 @@
     <!-- Referencias y bibliografía -->
     <referencias_bibliograficas>
         <referencia>
-            <titulo>Información sobre Cortegana y su castillo</titulo>
-            <fuente>Turismo de Huelva (Ejemplo)</fuente>
-            <enlace>https://www.turismohuelva.org/es/pueblos/cortegana/ (Ejemplo)</enlace>
+            <titulo>Información turística sobre Cortegana y su castillo</titulo>
+            <fuente>Ayuntamiento de Cortegana</fuente>
+            <enlace>https://www.cortegana.org/</enlace>
         </referencia>
         <referencia>
-            <titulo>Guía histórica de La Rábida y el Monasterio</titulo>
-            <fuente>Andalucía.org (Ejemplo)</fuente>
-            <enlace>https://www.andalucia.org/es/palos-de-la-frontera-la-rabida/ (Ejemplo)</enlace>
+            <titulo>Guía de Palos de la Frontera y el Monasterio de La Rábida</titulo>
+            <fuente>Andalucía.org - Turismo de Andalucía</fuente>
+            <enlace>https://www.andalucia.org/es/palos-de-la-frontera</enlace>
         </referencia>
         <referencia>
-            <titulo>Noticia sobre la Etapa 16 de la Vuelta</titulo>
-            <fuente>Diario Deportivo (Ejemplo)</fuente>
-            <enlace>https://www.ejemplo.com/etapa16-vuelta-resumen/ (Ejemplo)</enlace>
+            <titulo>Recorrido oficial de la Etapa 16 de La Vuelta 2026</titulo>
+            <fuente>La Vuelta - Web Oficial</fuente>
+            <enlace>https://www.lavuelta.es/es/etapa-16</enlace>
         </referencia>
     </referencias_bibliograficas>
 

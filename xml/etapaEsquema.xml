@@ -317,19 +317,19 @@
     <!-- Referencias y bibliografía -->
     <referencias_bibliograficas>
         <referencia>
-            <titulo>Información sobre Cortegana y su castillo</titulo>
-            <fuente>Turismo de Huelva (Ejemplo)</fuente>
-            <enlace>https://www.turismohuelva.org/es/pueblos/cortegana/</enlace>
+            <titulo>Información turística sobre Cortegana y su castillo</titulo>
+            <fuente>Ayuntamiento de Cortegana</fuente>
+            <enlace>https://www.cortegana.org/</enlace>
         </referencia>
         <referencia>
-            <titulo>Guía histórica de La Rábida y el Monasterio</titulo>
-            <fuente>Andalucía.org (Ejemplo)</fuente>
-            <enlace>https://www.andalucia.org/es/palos-de-la-frontera-la-rabida/</enlace>
+            <titulo>Guía de Palos de la Frontera y el Monasterio de La Rábida</titulo>
+            <fuente>Andalucía.org - Turismo de Andalucía</fuente>
+            <enlace>https://www.andalucia.org/es/palos-de-la-frontera</enlace>
         </referencia>
         <referencia>
-            <titulo>Noticia sobre la Etapa 16 de la Vuelta</titulo>
-            <fuente>Diario Deportivo (Ejemplo)</fuente>
-            <enlace>https://www.ejemplo.com/etapa16-vuelta-resumen/</enlace>
+            <titulo>Recorrido oficial de la Etapa 16 de La Vuelta 2026</titulo>
+            <fuente>La Vuelta - Web Oficial</fuente>
+            <enlace>https://www.lavuelta.es/es/etapa-16</enlace>
         </referencia>
     </referencias_bibliograficas>
 
