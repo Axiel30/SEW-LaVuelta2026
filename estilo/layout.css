@@ -4,9 +4,9 @@
 /* ***************************************/
 /*    DATOS ESTUDIANTE                   */
 /* --------------------------------------*/
-/*  Nombre y Apellidos: Axiel Almeda Tomas*/
-/*  Correo electrónico (uniovi): uo306090@uniovi.es*/
-/*  Grupo de laboratorio:                */
+/* Nombre y Apellidos: Axiel Almeda Tomas*/
+/* Correo electrónico (uniovi): uo306090@uniovi.es*/
+/* Grupo de laboratorio: 4              */
 /* ***************************************/
 
 /* Especificidad: 002 */
@@ -56,7 +56,6 @@ section:has(article) h3 {
 
 /* Especificidad: 003 */
 section:has(article) article {
-    border: 3px solid var(--color-negro);
     width: 90%;
 }
 
@@ -246,6 +245,27 @@ pre {
     }
 
     /* Especificidad: 002 */
+    header nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-around;
+        width: 100%;
+    }
+
+    /* Especificidad: 002 */
+    section:has(article) {
+        /*ADVERTENCIA: redefinición de la propiedad con valor original repeat(4, 1fr) */
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Especificidad: 001,001 */
+    video, audio {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Especificidad: 002 */
     header > button {
         /*ADVERTENCIA: redefinición de la propiedad con valor original none */
         display: block;
@@ -262,25 +282,12 @@ pre {
     header nav.abierto {
         /*ADVERTENCIA: redefinición de la propiedad con valor original none */
         display: flex;
+        /*ADVERTENCIA: redefinición de la propiedad con valor original row */
         flex-direction: column;
         gap: 0.5em;
-        width: 100%;
         align-items: center;
     }
 
-    /* Especificidad: 002 */
-    section:has(article) {
-        /*ADVERTENCIA: redefinición de la propiedad con valor original repeat(4, 1fr) */
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    /* Especificidad: 001,001 */
-    video, audio {
-        max-width: 100%;
-    }
-}
-
-@media (max-width: 768px) {
     /* Especificidad: 002 */
     section:has(article) {
         /*ADVERTENCIA: redefinición de la propiedad con valor original repeat(2, 1fr) */

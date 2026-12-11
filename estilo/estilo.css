@@ -4,24 +4,24 @@
 /* ***************************************/
 /*    DATOS ESTUDIANTE                   */
 /* --------------------------------------*/
-/*  Nombre y Apellidos: Axiel Almeda Tomas*/
-/*  Correo electrónico (uniovi): uo306090@uniovi.es*/
-/*  Grupo de laboratorio:                */
+/* Nombre y Apellidos: Axiel Almeda Tomas*/
+/* Correo electrónico (uniovi): uo306090@uniovi.es*/
+/* Grupo de laboratorio: 4              */
 /* ***************************************/
 
 /* Gama cromática
 Color principal (#684B41)
- - Contraste de 7.54:1 con color blanco
- - Contraste de 6.76:1 con color secundario
+ - Contraste de 7.86:1 con color blanco (AAA)
+ - Contraste de 7.04:1 con color secundario (AAA)
 Color secundario (#F9F0F5)
- - Contraste de 18.81:1 con color negro
- - Contraste de 6.76:1 con color principal
+ - Contraste de 18.81:1 con color negro (AAA)
+ - Contraste de 7.04:1 con color principal (AAA)
 Color Blanco (#FFFFFF)
- - Contraste de 21:1 con color negro
- - Contraste de 7.54:1 con color principal
+ - Contraste de 21:1 con color negro (AAA)
+ - Contraste de 7.86:1 con color principal (AAA)
 Color Negro (#000000)
- - Contraste de 21:1 con color blanco
- - Contraste de 18.81:1 con color secundario
+ - Contraste de 21:1 con color blanco (AAA)
+ - Contraste de 18.81:1 con color secundario (AAA)
 */
 
 /* Especificidad: 010 */
@@ -113,6 +113,11 @@ section:has(picture) ul li:nth-child(3) {
 /* Especificidad: 014 */
 section:has(picture) ul li:nth-child(4) {
     font-weight: bold;
+}
+
+/* Especificidad: 003 */
+section:has(article) article {
+    border: 3px solid var(--color-negro);
 }
 
 /* Especificidad: 001 */
