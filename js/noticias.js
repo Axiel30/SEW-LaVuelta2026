@@ -12,8 +12,8 @@ class Noticias {
     constructor(busqueda = "Soudal Quick-Step") {
         this.busqueda = busqueda;
         this.url = "https://api.thenewsapi.com/v1/news/all";
-        // Clave de API de TheNewsApi (se puede configurar con una clave personal)
-        this.apiKey = "TU_API_KEY_THENEWSAPI";
+        // Clave de API de TheNewsApi
+        this.apiKey = "iwJEHD6CKner9iW36RICsW3vXkUCW8ZRaBF60uxy";
         this.noticias = [];
     }
 

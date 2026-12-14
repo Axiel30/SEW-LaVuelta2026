@@ -10,8 +10,8 @@ class Ciudad {
         this.gentilicio = gentilicio;
         this.poblacion = 0;
         this.coordenadas = { lat: 0, lon: 0 };
-        // Clave de API para OpenWeatherMap (se puede configurar con una clave personal)
-        this.apiKey = "439d4b804bc8187953eb36d2a8c26a02";
+        // Clave de API para OpenWeatherMap
+        this.apiKey = "275614d99e838055e36a1247634fe47d";
         this.datosXML = null;
     }
 

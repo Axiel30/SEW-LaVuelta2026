@@ -245,11 +245,23 @@ pre {
     }
 
     /* Especificidad: 002 */
+    header > button {
+        /*ADVERTENCIA: redefinición de la propiedad con valor original none */
+        display: block;
+        margin-bottom: 0.5em;
+    }
+
+    /* Especificidad: 002 */
     header nav {
+        display: none;
+    }
+
+    /* Especificidad: 011 */
+    nav.abierto {
         display: flex;
-        flex-wrap: wrap;
-        justify-content: space-around;
-        width: 100%;
+        flex-direction: column;
+        gap: 0.5em;
+        align-items: center;
     }
 
     /* Especificidad: 002 */
@@ -265,29 +277,6 @@ pre {
 }
 
 @media (max-width: 768px) {
-    /* Especificidad: 002 */
-    header > button {
-        /*ADVERTENCIA: redefinición de la propiedad con valor original none */
-        display: block;
-        margin-bottom: 0.5em;
-    }
-
-    /* Especificidad: 002 */
-    header nav {
-        /*ADVERTENCIA: redefinición de la propiedad con valor original flex */
-        display: none;
-    }
-
-    /* Especificidad: 012 */
-    header nav.abierto {
-        /*ADVERTENCIA: redefinición de la propiedad con valor original none */
-        display: flex;
-        /*ADVERTENCIA: redefinición de la propiedad con valor original row */
-        flex-direction: column;
-        gap: 0.5em;
-        align-items: center;
-    }
-
     /* Especificidad: 002 */
     section:has(article) {
         /*ADVERTENCIA: redefinición de la propiedad con valor original repeat(2, 1fr) */

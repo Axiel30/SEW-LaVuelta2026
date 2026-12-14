@@ -157,3 +157,9 @@ input[type="search"] {
     /*ADVERTENCIA: color de fondo transparente, color de texto --color-negro */
     font-size: 1em;
 }
+
+/* Especificidad: 001 */
+mark {
+    background-color: #FFFF00;
+    color: var(--color-negro);
+}

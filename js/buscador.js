@@ -49,6 +49,7 @@ class Buscador {
             const dentroDeSearch = nodo.parentElement && nodo.parentElement.closest("search");
             const esScriptOEstilo = nodo.parentElement && ["SCRIPT", "STYLE"].includes(nodo.parentElement.tagName);
 
+            regex.lastIndex = 0;
             if (!dentroDeSearch && !esScriptOEstilo && regex.test(nodo.textContent)) {
                 resultados.push(nodo);
             }
