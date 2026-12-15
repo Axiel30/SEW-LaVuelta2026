@@ -66,7 +66,7 @@ class Formulario {
         }
 
         const hitosChecked = Array.from(form.querySelectorAll('input[name="hitos"]:checked')).map(cb => cb.value);
-        const hitosValidos = ["Puerto de montaña", "Sprint intermedio", "Sprint bonificado"];
+        const hitosValidos = ["Sprint intermedio", "Sprint bonificado"];
         if (hitosChecked.length === 1 && hitosValidos.includes(hitosChecked[0])) {
             this.puntuacion++;
         }

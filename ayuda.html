@@ -59,115 +59,112 @@
     <main>
         <h2>Ayuda</h2>
 
+        <p>Bienvenido a la guía de uso de <strong>LaVuelta2026</strong>. Aquí encontrarás explicaciones sencillas sobre qué información ofrece cada apartado de la web y cómo realizar las consultas más habituales paso a paso, tanto desde un ordenador como desde un teléfono móvil o una tableta.</p>
+
+        <section>
+            <h3>Cómo moverse por la web y usar el buscador</h3>
+            <ul>
+                <li><strong>Menú principal (ordenador):</strong> En la franja superior de todas las páginas tienes acceso directo a cada apartado: <strong>Inicio</strong>, <strong>Ciclista</strong>, <strong>Equipo</strong>, <strong>Etapa</strong>, <strong>Meteorología</strong>, <strong>Clasificaciones</strong>, <strong>Juegos</strong> y <strong>Ayuda</strong>. El apartado en el que te encuentras aparece subrayado.</li>
+                <li><strong>Menú en móvil o tableta:</strong> En pantallas pequeñas el menú permanece plegado para dejar más espacio de lectura. Pulsa el botón de tres líneas (<strong>☰</strong>) situado en la parte superior para desplegar la lista de apartados y pulsa la cruz (<strong>x</strong>) para cerrarla.</li>
+                <li><strong>Volver a la portada:</strong> En cualquier momento puedes regresar a la página principal pulsando sobre el título <strong>LaVuelta2026</strong> en la cabecera o sobre <strong>Inicio</strong> en la ruta situada bajo la barra superior.</li>
+                <li><strong>Buscador de palabras en la página abierta:</strong> Arriba a la derecha dispones del recuadro <strong>Buscar…</strong> acompañado del icono de una lupa. Este buscador localiza palabras, números o nombres <strong>únicamente dentro de la página que tengas abierta en ese momento</strong> (no busca en otros apartados). Para utilizarlo, entra primero en la sección deseada, escribe el texto que buscas y pulsa la tecla <strong>Intro</strong> (o toca el <strong>icono de la lupa</strong>): todas las coincidencias quedarán resaltadas en color para que las veas al instante.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h3>Guía rápida para consultas frecuentes</h3>
+            <ul>
+                <li><strong>¿Cómo consultar el desnivel positivo (desnivel acumulado), la distancia o el recorrido de la etapa?</strong> Entra en el apartado <strong>Etapa</strong> del menú superior, carga el archivo de datos siguiendo los pasos indicados más abajo en la sección <em>Etapa</em> y fíjate en el primer bloque llamado <strong>Datos</strong>: allí aparece el <strong>Desnivel acumulado</strong> (que corresponde al desnivel positivo total de la etapa, expresado en metros), junto con la longitud en kilómetros y el resto de cifras de la jornada.</li>
+                <li><strong>¿Cómo saber en qué puesto quedó un corredor concreto en la etapa o en la general?</strong> Entra en el apartado <strong>Clasificaciones</strong> del menú superior (ten en cuenta que en <em>Etapa</em> solo se muestran los 3 primeros del podio, mientras que en <strong>Clasificaciones</strong> figura la lista completa con todos los ciclistas). En la primera tabla (<em>Clasificación de la Etapa</em>), escribe el nombre o el apellido del corredor en el buscador <strong>Buscar…</strong> de arriba a la derecha y pulsa <strong>Intro</strong> o el icono de la lupa: su fila se resaltará y podrás leer su puesto en la primera columna (<strong>Pos</strong>).</li>
+                <li><strong>¿Qué diferencia hay entre Ciclista, Equipo y Clasificaciones?</strong> <strong>Ciclista</strong> está dedicado exclusivamente a la biografía de Gianmarco Garofoli; <strong>Equipo</strong> muestra los 8 integrantes del equipo Soudal Quick-Step; y <strong>Clasificaciones</strong> recoge los puestos y tiempos de todos los corredores y equipos de La Vuelta.</li>
+            </ul>
+        </section>
+
         <section>
             <h3>Inicio</h3>
-            <p>Página principal del proyecto LaVuelta2026, donde encontrarás el acceso a las distintas secciones de la aplicación.</p>
-            <p>Incorpora un carrusel dinámico de fotografías obtenidas del servicio web de Flickr mediante jQuery:</p>
+            <p>Es la portada principal de la web y ofrece un vistazo visual y actual de la carrera:</p>
             <ul>
-                <li>Se enlaza en la cabecera la biblioteca jQuery Core 3.7.1 y el archivo <code>js/carrusel.js</code>.</li>
-                <li>La clase <code>Carrusel</code> gestiona la obtención y rotación de imágenes relacionadas con La Vuelta Ciclista a España 2026.</li>
-                <li>Mediante una llamada AJAX con jQuery al API de Flickr se obtienen fotografías públicas en formato JSON a tamaño mediano (640 píxeles en su borde más grande, sufijo <code>_z.jpg</code>).</li>
-                <li>Se procesa la respuesta JSON para extraer 5 fotografías que se muestran en un elemento <code>article</code> con un encabezado <code>h2</code> con el título &quot;Instantáneas de LaVuelta&quot;.</li>
-                <li>Se programa la alternancia automática de las 5 fotos cada 3 segundos utilizando un temporizador (<code>setInterval</code>) asegurando el contexto con <code>bind</code>.</li>
-                <li>El carrusel es completamente adaptable a dispositivos móviles mediante el selector <code>article h2 + img</code> en <code>layout.css</code>.</li>
-            </ul>
-            <p>Integra además una sección de noticias de actualidad sobre La Vuelta 2026 y el equipo asignado (Soudal Quick-Step) mediante la API TheNewsApi:</p>
-            <ul>
-                <li>Se incluye el script <code>js/noticias.js</code> en la cabecera cargado con el atributo <code>defer</code>.</li>
-                <li>La clase <code>Noticias</code> inicializa los atributos de búsqueda y la URL fija del servicio TheNewsApi.</li>
-                <li>Mediante el método asíncrono <code>buscar()</code>, consume la API utilizando la función nativa <code>fetch()</code> retornando un objeto Promise del que se procesan los datos en formato JSON.</li>
-                <li>El método <code>procesarInformacion()</code> extrae los artículos obtenidos y crea dinámicamente con jQuery una sección con el encabezado <code>&lt;h3&gt;Noticias&lt;/h3&gt;</code> a continuación del carrusel.</li>
-                <li>Cada noticia se representa en un artículo independiente con su titular (<code>&lt;h4&gt;</code>), entradilla o resumen (<code>&lt;p&gt;</code>) y un enlace a la fuente original (<code>&lt;a&gt;</code> con <code>target=&quot;_blank&quot;</code>).</li>
+                <li><strong>Instantáneas de LaVuelta:</strong> Una galería fotográfica cuyas imágenes van cambiando solas cada 3 segundos para mostrar distintos momentos de la competición.</li>
+                <li><strong>Noticias:</strong> Justo debajo de las fotografías encontrarás noticias recientes relacionadas con La Vuelta 2026 y el equipo Soudal Quick-Step, con su titular y un breve resumen. Si quieres leer una noticia entera, pulsa en el enlace <em>«Leer noticia completa…»</em> para abrirla en una pestaña nueva.</li>
             </ul>
         </section>
 
         <section>
             <h3>Ciclista</h3>
-            <p>Muestra información detallada sobre el ciclista Gianmarco Garofoli, incluyendo una fotografía adaptativa
-                según el dispositivo de consulta, el historial de equipos en los que ha militado y contenido multimedia
-                (vídeo y audio) sobre la presentación de su equipo actual.</p>
+            <p>Muestra la ficha personal y deportiva del corredor italiano <strong>Gianmarco Garofoli</strong>:</p>
+            <ul>
+                <li><strong>Datos personales:</strong> Nombre completo, fecha de nacimiento, país, equipo actual (Soudal Quick-Step), número de dorsal (123) y fotografía del corredor.</li>
+                <li><strong>Datos equipos:</strong> Lista ordenada por temporadas con todos los equipos en los que ha competido.</li>
+                <li><strong>Resultados deportivos:</strong> Tabla resumen con sus podios, carreras disputadas, maillots conseguidos, número de equipos y victorias de etapa.</li>
+                <li><strong>Multimedia:</strong> Incluye un enlace a la ficha oficial de su equipo en la web de La Vuelta, además de un vídeo y una grabación de audio que puedes escuchar usando los botones de reproducción y volumen que aparecen en pantalla.</li>
+            </ul>
         </section>
 
         <section>
             <h3>Equipo</h3>
-            <p>
-                Esta página muestra la información detallada del equipo ciclista asignado.
-                Se genera de forma dinámica mediante JavaScript (ECMAScript 6).
-            </p>
+            <p>Presenta la ficha completa de la escuadra belga <strong>Soudal Quick-Step</strong> en La Vuelta 2026:</p>
             <ul>
-                <li>Se utiliza el script <code>js/equipo.js</code> cargado de forma diferida (atributo
-                    <code>defer</code>).
-                </li>
-                <li>Los datos principales del equipo (nombre, código UCI, país, director, categoría y página web
-                    oficial) se gestionan mediante la clase <code>Equipo</code>.</li>
-                <li>La información básica se inyecta en el DOM de la página en tiempo de ejecución tras el encabezado del equipo.</li>
-                <li>Mediante la función asíncrona <code>fetch()</code> se lee el archivo <code>lavuelta.json</code>, filtrando por el código UCI del equipo para instanciar la clase <code>Ciclista</code> por cada corredor.</li>
-                <li>La alineación real se inyecta en el DOM de forma ordenada ascendentemente según el dorsal de los ciclistas.</li>
+                <li><strong>Información general:</strong> Siglas oficiales del equipo (SOQ), país de origen, nombre de su director deportivo, categoría profesional y un enlace directo a su ficha oficial.</li>
+                <li><strong>Alineación de corredores:</strong> Tarjetas individuales de todos los ciclistas del equipo ordenados por su número de dorsal, indicando nombre y apellidos, dorsal, fecha de nacimiento y nacionalidad.</li>
             </ul>
         </section>
 
         <section>
             <h3>Etapa</h3>
-            <p>Sección destinada a cargar y visualizar los detalles del recorrido, clasificaciones, recursos multimedia, perfil de altimetría y mapa dinámico de la etapa asignada (Etapa 16: Cortegana - La Rábida. Palos de la Frontera):</p>
+            <p>Reúne toda la información detallada de la <strong>Etapa 16 (Cortegana - La Rábida. Palos de la Frontera)</strong>. Al abrir este apartado por primera vez es necesario seleccionar el archivo de datos de la etapa siguiendo estos pasos:</p>
+            <ol>
+                <li>Pulsa el botón para elegir archivo que aparece debajo del texto <em>«Selecciona el archivo xml de la etapa»</em>.</li>
+                <li>Se abrirá el selector de archivos de tu dispositivo. Entra en la carpeta llamada <strong>xml</strong> y selecciona el archivo <strong>etapaEsquema.xml</strong> (si utilizas un teléfono móvil o una tableta y no ves las carpetas de inmediato, toca la opción <em>Examinar</em> o <em>Archivos</em> para localizar la carpeta <strong>xml</strong>).</li>
+                <li>En cuanto lo selecciones, la página cargará automáticamente toda la información de la etapa sin necesidad de pulsar nada más.</li>
+            </ol>
+            <p>Una vez cargada la etapa, podrás consultar cinco bloques de información:</p>
             <ul>
-                <li>Incluye la biblioteca jQuery Core 3.7.1, la librería de cartografía Leaflet (versión estable 1.9.4) y el script <code>js/etapa.js</code> cargado de forma diferida (<code>defer</code>).</li>
-                <li>Mediante el selector de archivos y el API File de HTML5 (<code>FileReader</code>), la clase <code>Etapa</code> lee localmente el archivo <code>xml/etapaEsquema.xml</code> y actualiza dinámicamente el título y las secciones de Datos, Referencias, Clasificaciones, Multimedia (imágenes, vídeo y audio adaptados a un máximo de 640x480) y Altimetría (<code>xml/altimetria.svg</code> con <code>viewBox</code> proporcional).</li>
-                <li>Una vez procesado el XML, se invoca a la clase <code>CargadorKML</code>, que obtiene mediante <code>fetch()</code> el archivo <code>xml/etapa.kml</code>, extrae sus coordenadas con <code>DOMParser</code> y genera un mapa dinámico con Leaflet dentro de un elemento <code>div</code> mostrando el marcador de salida y la línea del recorrido completo.</li>
-                <li>Tras cargar la etapa, el método <code>limpiarSelector()</code> elimina del DOM los controles de selección del archivo XML.</li>
-                <li>Nota de validación: los elementos internos inyectados dinámicamente por el proveedor de cartografía externo (Leaflet / OpenStreetMap) pueden generar advertencias o errores de marcado en la validación dinámica que no son modificables al proceder de una librería externa.</li>
+                <li><strong>Datos y Referencias:</strong> Indica la longitud total en kilómetros, el <strong>desnivel acumulado</strong> en metros (desnivel positivo total que suben los ciclistas), la ubicación y altitud de la salida y la meta, el tiempo empleado por el ganador y enlaces externos con información turística y oficial del recorrido.</li>
+                <li><strong>Clasificaciones (podio):</strong> Muestra únicamente los <strong>3 primeros puestos</strong> de la etapa, de la clasificación general y por equipos. Si buscas a cualquier otro corredor que no esté entre los tres primeros, consulta el apartado <strong>Clasificaciones</strong> del menú superior.</li>
+                <li><strong>Multimedia:</strong> Fotografías de la salida, el pelotón, la meta y el podio, seguidas de un vídeo resumen y un audio con la entrevista al vencedor.</li>
+                <li><strong>Altimetría:</strong> Gráfico del perfil de la etapa donde se aprecian las subidas, bajadas y altitudes a lo largo de todo el kilometraje.</li>
+                <li><strong>Mapa dinámico:</strong> Mapa interactivo con la línea del recorrido completo. Puedes acercar o alejar la imagen con los botones <strong>+</strong> y <strong>−</strong>, arrastrar el mapa para desplazarte por la ruta y pulsar sobre el marcador azul para ver la localidad de salida.</li>
             </ul>
         </section>
 
         <section>
             <h3>Meteorología</h3>
-            <p>Página enfocada en mostrar la previsión y condiciones meteorológicas esperadas para el correcto desarrollo de la carrera. Muestra la información de la localidad de salida y el tiempo meteorológico en tiempo real mediante el consumo de servicios web:</p>
+            <p>Permite conocer las características y el estado del tiempo actual en el punto de partida de la etapa:</p>
             <ul>
-                <li>Se incluye en la cabecera la biblioteca jQuery Core 3.7.1 y el script <code>js/ciudad.js</code> cargado con el atributo <code>defer</code>.</li>
-                <li>Los datos de la ciudad de salida (Cortegana) se gestionan mediante la clase <code>Ciudad</code>, insertando en el DOM una sección con sus datos y coordenadas geográficas.</li>
-                <li>Mediante el método <code>getMeteorologia()</code> de la clase <code>Ciudad</code>, se realiza una llamada AJAX con jQuery al servicio OpenWeatherMap solicitando la información en formato XML (<code>mode=xml</code>, <code>units=metric</code>, <code>lang=es</code>).</li>
-                <li>El método <code>procesarXML()</code> extrae del documento XML los parámetros meteorológicos: temperatura actual, sensación térmica, humedad, presión atmosférica, velocidad y dirección del viento, horas de salida y puesta del sol, así como el icono ambiental.</li>
-                <li>Se genera dinámicamente una nueva sección con el encabezado <code>&lt;h3&gt;El tiempo meteorológico hoy (dd/MM/YYYY)&lt;/h3&gt;</code>, el icono representativo del tiempo y una lista no ordenada con todos los parámetros meteorológicos.</li>
+                <li><strong>Localidad de salida (Cortegana):</strong> Informa del país, el gentilicio de sus habitantes, la población total y sus coordenadas geográficas.</li>
+                <li><strong>El tiempo meteorológico hoy:</strong> Muestra un icono ilustrativo del cielo junto con los datos actualizados del día: temperatura actual, sensación térmica, porcentaje de humedad, presión atmosférica, velocidad y dirección del viento, y las horas exactas de salida y puesta del sol.</li>
             </ul>
         </section>
 
         <section>
             <h3>Clasificaciones</h3>
-            <p>Muestra dinámicamente mediante PHP y arquitectura Modelo-Vista-Controlador (MVC) las clasificaciones oficiales almacenadas en la base de datos MySQL <code>lavuelta2026</code> hasta la última etapa cargada (Etapa 16):</p>
+            <p>Ofrece las <strong>clasificaciones oficiales completas</strong> de todos los participantes hasta la última etapa disputada (Etapa 16), organizadas en tres listados:</p>
             <ul>
-                <li>La vista <code>clasificaciones.php</code> delega en la clase <code>ControladorClasificaciones</code> (<code>php/controladorClasificaciones.php</code>) y esta en <code>GestorBaseDatos</code> (<code>php/gestorBaseDatos.php</code>).</li>
-                <li>Mediante consultas SQL preparadas se muestran tres clasificaciones alineadas en tablas de texto preformateadas: clasificación individual de la etapa, clasificación general individual acumulada (teniendo en cuenta bonificaciones, penalizaciones y abandonos) y clasificación general por equipos (sumatorio de los 3 mejores tiempos por etapa y equipo).</li>
+                <li><strong>Clasificación de la Etapa:</strong> Orden de llegada en la etapa de todos los ciclistas en carrera. Sus columnas muestran el puesto obtenido (<strong>Pos</strong>), el número de <strong>Dorsal</strong>, el nombre del <strong>Ciclista</strong>, las siglas de su <strong>País</strong>, su <strong>Equipo</strong> y el <strong>Tiempo</strong> registrado.</li>
+                <li><strong>Clasificación General Individual:</strong> Orden general de la carrera sumando los tiempos acumulados de todas las etapas anteriores (incluyendo bonificaciones y sin contar los corredores que han abandonado).</li>
+                <li><strong>Clasificación General por Equipos:</strong> Puesto y tiempo total acumulado por cada uno de los equipos participantes.</li>
             </ul>
-        </section>
-
-        <section>
-            <h3>Admin (Herramientas)</h3>
-            <p>Desde el apartado transversal de <strong>Herramientas</strong> (disponible en todas las páginas junto al buscador) se accede a la zona privada de administración en <code>php/admin.php</code>:</p>
-            <ul>
-                <li>Protegida por contraseña mediante sesiones de PHP y la clase <code>Autenticacion</code> (<code>php/autenticacion.php</code>) con verificación mediante hash (<code>password_verify</code>).</li>
-                <li>La clase <code>ControladorAdmin</code> (<code>php/controladorAdmin.php</code>) aplica el patrón Post/Redirect/Get para gestionar la base de datos desde <code>GestorBaseDatos</code>: crear, borrar y reinicializar la BD; importar etapas (<code>etapas.csv</code>), equipos y corredores (<code>lavuelta.json</code>) y abandonos (<code>abandonos.xml</code>); y extraer las clasificaciones de las etapas mediante <code>ScraperVuelta</code> (<code>php/scraper.php</code>) y <code>etapa21.csv</code>.</li>
-            </ul>
+            <p><strong>Consejos de lectura:</strong> Para localizar rápidamente a cualquier corredor (por ejemplo, <em>Mikel Landa</em>) sin recorrer toda la lista, escribe su nombre o apellido en el cuadro <strong>Buscar…</strong> de la parte superior derecha y pulsa <strong>Intro</strong> o el icono de la lupa. Si consultas las tablas desde un teléfono móvil, puedes deslizarlas hacia los lados con el dedo para ver todas las columnas, y usar el enlace <em>«Volver arriba»</em> situado al pie de cada tabla para regresar al comienzo de la página.</p>
         </section>
 
         <section>
             <h3>Juegos</h3>
-            <p>Incluye un formulario interactivo diseñado para poner a prueba los conocimientos sobre los aspectos
-                técnicos y geográficos de la Etapa 16 de La Vuelta.</p>
+            <p>Contiene el juego de preguntas <strong>«¿Conoces la etapa?»</strong> para poner a prueba lo que sabes sobre la Etapa 16 (puedes revisar antes el apartado <strong>Etapa</strong> para consultar cualquier cifra):</p>
             <ul>
-                <li>Se utiliza el script <code>js/formulario.js</code> cargado con el atributo <code>defer</code>.</li>
-                <li>La clase <code>Formulario</code> gestiona el evento de envío del formulario (botón submit) para analizar las respuestas introducidas.</li>
-                <li>Se evalúan las respuestas correctas sumando la puntuación obtenida y se extraen los valores de dureza, descripción y usuario.</li>
-                <li>Se genera dinámicamente un párrafo explicativo debajo del formulario con la calificación final y comentarios aportados.</li>
+                <li><strong>Cómo rellenar el cuestionario:</strong> Escribe el número de etapa, selecciona la fecha en el calendario, elige las poblaciones de salida y de llegada en las listas desplegables, marca el tipo de etapa y el hito del recorrido, mueve el control deslizante del 1 al 10 para valorar su dureza, introduce los kilómetros de longitud y los metros de desnivel acumulado, y añade una breve descripción personal junto con tu nombre.</li>
+                <li><strong>Cómo ver tu resultado:</strong> Pulsa el botón <strong>«Enviar respuestas»</strong> al final del formulario. Debajo aparecerá un mensaje indicando cuántos puntos has acertado (hasta un máximo de 8 puntos), la dureza que elegiste y tu descripción. Puedes cambiar cualquier respuesta y volver a enviarlo cuantas veces desees.</li>
             </ul>
         </section>
 
         <section>
-            <h3>Ayuda</h3>
-            <p>Este documento proporciona información de soporte y guía sobre el contenido y funcionamiento de cada una
-                de las opciones del menú de navegación del proyecto LaVuelta2026. Además, la aplicación web cuenta con funcionalidades transversales comunes a todas las páginas:</p>
-            <ul>
-                <li><strong>Menú móvil responsive:</strong> En pantallas estrechas, el menú de navegación se oculta y se habilita un botón (☰ / x) que permite desplegarlo y replegarlo de forma accesible (mediante la clase <code>Menu</code> en <code>js/menu.js</code>).</li>
-                <li><strong>Área de Herramientas (Buscador y Admin):</strong> Agrupada en un bloque con Flexbox y adaptable en tablet y móvil, incluye el buscador web integrado (<code>search</code> y clase <code>Buscador</code> en <code>js/buscador.js</code> para resaltar coincidencias con <code>mark</code>) y el acceso directo a la zona privada de administración (<code>php/admin.php</code>).</li>
-            </ul>
+            <h3>Admin (Zona privada)</h3>
+            <p>El acceso <strong>Admin</strong> situado arriba a la derecha (junto al buscador) es un panel privado protegido con usuario y contraseña, destinado únicamente a que la persona administradora del sitio gestione y actualice los resultados oficiales de la carrera.</p>
+            <p><strong>Nota para los usuarios:</strong> No es necesario entrar ni registrarse en <strong>Admin</strong> para utilizar la web, consultar datos o clasificaciones, ni participar en los juegos.</p>
+        </section>
+
+        <section>
+            <h3>Ayuda y contacto</h3>
+            <p>Esta sección de <strong>Ayuda</strong> está siempre disponible en el menú principal para resolver cualquier duda mientras navegas por la aplicación. Si necesitas realizar alguna consulta adicional, en la franja inferior de todas las páginas encontrarás el enlace de correo electrónico de contacto del autor.</p>
         </section>
     </main>
     <footer>
