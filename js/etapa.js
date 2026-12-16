@@ -1,22 +1,30 @@
+"use strict";
+
 /**
  * Clase CargadorKML
  * Carga un archivo KML mediante fetch(), procesa sus coordenadas y lo representa en un mapa dinámico con Leaflet.
  */
 class CargadorKML {
+    #ruta_kml;
+    #xml;
+    #puntos_kml;
+    #salida;
+    #mapa;
+
     constructor(ruta_kml = "xml/etapa.kml") {
-        this.ruta_kml = ruta_kml;
-        this.xml = null;
-        this.puntos_kml = [];
-        this.salida = null;
-        this.mapa = null;
+        this.#ruta_kml = ruta_kml;
+        this.#xml = null;
+        this.#puntos_kml = [];
+        this.#salida = null;
+        this.#mapa = null;
     }
 
     /**
      * Lee el archivo KML desde el servidor/máquina cliente utilizando fetch().
-     * Almacena el contenido en el atributo xml e invoca procesarArchivoKML() e insertarCapaKML().
+     * Almacena el contenido en el atributo privado #xml e invoca procesarArchivoKML() e insertarCapaKML().
      */
     leerArchivoKML() {
-        return fetch(this.ruta_kml)
+        return fetch(this.#ruta_kml)
             .then((response) => {
                 if (!response.ok) {
                     throw new Error(`Error al cargar el archivo KML: ${response.status} ${response.statusText}`);
@@ -24,29 +32,48 @@ class CargadorKML {
                 return response.text();
             })
             .then((contenidoXML) => {
-                this.xml = contenidoXML;
+                this.#xml = contenidoXML;
                 this.procesarArchivoKML();
                 this.insertarCapaKML();
             })
             .catch((error) => {
                 console.error("Error al leer el archivo KML:", error);
+                this.mostrarErrorMapa("No se pudo cargar el archivo KML del recorrido en este momento.");
             });
     }
 
     /**
+     * Muestra un mensaje de error en la sección del mapa dinámico.
+     */
+    mostrarErrorMapa(mensaje) {
+        $("main > section:has(h3:contains('Mapa dinámico'))").remove();
+        const $seccionMapa = $("<section></section>");
+        const $h3 = $("<h3></h3>").text("Mapa dinámico");
+        const $p = $("<p></p>").text(mensaje);
+        $seccionMapa.append($h3, $p);
+        $("main").append($seccionMapa);
+    }
+
+    /**
      * Procesa el contenido XML del archivo KML utilizando DOMParser.
-     * Almacena todos los puntos en puntos_kml y el punto de salida en salida.
+     * Almacena todos los puntos en #puntos_kml y el punto de salida en #salida.
      */
     procesarArchivoKML() {
-        if (!this.xml) {
+        if (!this.#xml) {
             return;
         }
 
         const parser = new DOMParser();
-        const kmlDoc = parser.parseFromString(this.xml, "application/xml");
+        const kmlDoc = parser.parseFromString(this.#xml, "application/xml");
 
-        this.puntos_kml = [];
-        this.salida = null;
+        this.#puntos_kml = [];
+        this.#salida = null;
+
+        if (kmlDoc.querySelector("parsererror")) {
+            console.error("Error al analizar el archivo KML.");
+            this.mostrarErrorMapa("El archivo KML contiene errores de formato y no se puede representar.");
+            return;
+        }
 
         // Extraer el punto de salida del primer Placemark con Point
         const placemarks = kmlDoc.getElementsByTagName("Placemark");
@@ -60,7 +87,7 @@ class CargadorKML {
                     const lat = parseFloat(partes[1]);
                     if (!Number.isNaN(lat) && !Number.isNaN(lon)) {
                         const nombreElem = placemarks[i].getElementsByTagName("name")[0];
-                        this.salida = {
+                        this.#salida = {
                             lat: lat,
                             lon: lon,
                             nombre: nombreElem ? nombreElem.textContent.trim() : "Salida de la etapa"
@@ -80,7 +107,7 @@ class CargadorKML {
                 const lon = parseFloat(partes[0]);
                 const lat = parseFloat(partes[1]);
                 if (!Number.isNaN(lat) && !Number.isNaN(lon)) {
-                    this.puntos_kml.push([lat, lon]);
+                    this.#puntos_kml.push([lat, lon]);
                 }
             });
         } else {
@@ -90,15 +117,15 @@ class CargadorKML {
                 const lon = parseFloat(partes[0]);
                 const lat = parseFloat(partes[1]);
                 if (!Number.isNaN(lat) && !Number.isNaN(lon)) {
-                    this.puntos_kml.push([lat, lon]);
+                    this.#puntos_kml.push([lat, lon]);
                 }
             });
         }
 
-        if (!this.salida && this.puntos_kml.length > 0) {
-            this.salida = {
-                lat: this.puntos_kml[0][0],
-                lon: this.puntos_kml[0][1],
+        if (!this.#salida && this.#puntos_kml.length > 0) {
+            this.#salida = {
+                lat: this.#puntos_kml[0][0],
+                lon: this.#puntos_kml[0][1],
                 nombre: "Salida de la etapa"
             };
         }
@@ -109,7 +136,13 @@ class CargadorKML {
      * y dibuja sobre Leaflet el marcador de salida y la línea con el recorrido completo.
      */
     insertarCapaKML() {
-        if (!this.salida || this.puntos_kml.length === 0) {
+        if (!this.#salida || this.#puntos_kml.length === 0) {
+            return;
+        }
+
+        if (typeof L === "undefined") {
+            console.error("La librería Leaflet no está disponible.");
+            this.mostrarErrorMapa("No se pudo cargar el mapa dinámico porque la librería cartográfica no está disponible.");
             return;
         }
 
@@ -126,22 +159,24 @@ class CargadorKML {
         $("main").append($seccionMapa);
 
         // Inicializar mapa centrado en el punto de salida con zoom adecuado para ver el recorrido
-        const mapa = L.map(contenedorMapa).setView([this.salida.lat, this.salida.lon], 8);
-        this.mapa = mapa;
+        const mapa = L.map(contenedorMapa).setView([this.#salida.lat, this.#salida.lon], 8);
+        this.#mapa = mapa;
 
         L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
             maxZoom: 19,
             attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
         }).addTo(mapa);
 
-        // Marcador del punto de salida
-        L.marker([this.salida.lat, this.salida.lon])
+        // Marcador del punto de salida (contenido DOM seguro frente a inyección HTML)
+        const popupContenido = document.createElement("span");
+        popupContenido.textContent = `${this.#salida.nombre} (Salida)`;
+        L.marker([this.#salida.lat, this.#salida.lon])
             .addTo(mapa)
-            .bindPopup(`${this.salida.nombre} (Salida)`);
+            .bindPopup(popupContenido);
 
         // Línea visible conectando todos los puntos del archivo KML
-        L.polyline(this.puntos_kml, {
-            color: "#684B41",
+        L.polyline(this.#puntos_kml, {
+            color: "#8A151B",
             weight: 4
         }).addTo(mapa);
     }
@@ -152,9 +187,12 @@ class CargadorKML {
  * Lee el archivo XML local de la etapa mediante el API File de HTML5 y construye su representación en el DOM.
  */
 class Etapa {
+    #xml;
+    #docXML;
+
     constructor() {
-        this.xml = "";
-        this.docXML = null;
+        this.#xml = "";
+        this.#docXML = null;
 
         const inputArchivo = document.getElementById("archivoXML");
         if (inputArchivo) {
@@ -174,32 +212,61 @@ class Etapa {
         const tipoValido = archivo.name.toLowerCase().endsWith(".xml") || archivo.type === "text/xml" || archivo.type === "application/xml";
         if (!tipoValido) {
             console.error("El archivo seleccionado no tiene formato XML.");
+            this.mostrarError("El archivo seleccionado no tiene formato XML. Selecciona un archivo .xml válido (por ejemplo, xml/etapaEsquema.xml).");
             return;
         }
 
         const lector = new FileReader();
         lector.onload = (e) => {
-            this.xml = e.target.result;
+            this.#xml = e.target.result;
             this.procesarXML();
         };
+        lector.onerror = () => {
+            console.error("Error al leer el archivo XML seleccionado.");
+            this.mostrarError("No se pudo leer el archivo seleccionado.");
+        };
         lector.readAsText(archivo, "UTF-8");
+    }
+
+    /**
+     * Muestra un mensaje de error visible bajo el selector de archivo XML.
+     */
+    mostrarError(mensaje) {
+        this.limpiarError();
+        const $p = $("<p></p>").attr("role", "alert").text(mensaje);
+        const $input = $("main > input#archivoXML");
+        if ($input.length > 0) {
+            $input.after($p);
+        } else {
+            $("main").append($p);
+        }
+    }
+
+    /**
+     * Elimina el mensaje de error previo si existiera.
+     */
+    limpiarError() {
+        $("main > p[role='alert']").remove();
     }
 
     /**
      * Procesa el contenido XML almacenado y actualiza el DOM de etapa.html.
      */
     procesarXML() {
-        if (!this.xml) {
+        if (!this.#xml) {
             return;
         }
 
         const parser = new DOMParser();
-        this.docXML = parser.parseFromString(this.xml, "application/xml");
+        this.#docXML = parser.parseFromString(this.#xml, "application/xml");
 
-        if (this.docXML.querySelector("parsererror")) {
+        if (this.#docXML.querySelector("parsererror")) {
             console.error("Error al analizar el documento XML.");
+            this.mostrarError("El documento XML seleccionado contiene errores de formato y no se pudo procesar.");
             return;
         }
+
+        this.limpiarError();
 
         this.actualizarTitulo();
         this.generarInformacionGeneral();
@@ -253,12 +320,12 @@ class Etapa {
      * Actualiza el encabezado <h2> con: "Etapa <num_etapa>: <salida_etapa> a <meta_etapa> (<fecha_etapa>)".
      */
     actualizarTitulo() {
-        const numEtapa = this.obtenerTexto(this.docXML, "numero_etapa");
-        const salidaElem = this.docXML.getElementsByTagName("lugar_salida")[0];
-        const metaElem = this.docXML.getElementsByTagName("lugar_meta")[0];
+        const numEtapa = this.obtenerTexto(this.#docXML, "numero_etapa");
+        const salidaElem = this.#docXML.getElementsByTagName("lugar_salida")[0];
+        const metaElem = this.#docXML.getElementsByTagName("lugar_meta")[0];
         const salidaEtapa = this.obtenerTexto(salidaElem, "nombre");
         const metaEtapa = this.obtenerTexto(metaElem, "nombre");
-        const fechaEtapa = this.formatearFecha(this.obtenerTexto(this.docXML, "fecha_etapa"));
+        const fechaEtapa = this.formatearFecha(this.obtenerTexto(this.#docXML, "fecha_etapa"));
 
         $("main > h2").first().text(`Etapa ${numEtapa}: ${salidaEtapa} a ${metaEtapa} (${fechaEtapa})`);
     }
@@ -267,7 +334,7 @@ class Etapa {
      * Crea la sección "Datos" con la información general de la etapa y el apartado "Referencias".
      */
     generarInformacionGeneral() {
-        const datosEtapa = this.docXML.getElementsByTagName("datos_etapa")[0];
+        const datosEtapa = this.#docXML.getElementsByTagName("datos_etapa")[0];
         const longitudElem = datosEtapa?.getElementsByTagName("longitud_etapa")[0];
         const desnivelElem = datosEtapa?.getElementsByTagName("desnivel_acumulado")[0];
         const tiempoGanador = this.formatearDuracion(this.obtenerTexto(datosEtapa, "tiempo_ganador"));
@@ -279,8 +346,8 @@ class Etapa {
             ? `${desnivelElem.textContent.trim()} ${desnivelElem.getAttribute("unidades") || "m"}`
             : "N/D";
 
-        const salidaGeo = this.docXML.getElementsByTagName("lugar_salida")[0]?.getElementsByTagName("georreferenciacion")[0];
-        const metaGeo = this.docXML.getElementsByTagName("lugar_meta")[0]?.getElementsByTagName("georreferenciacion")[0];
+        const salidaGeo = this.#docXML.getElementsByTagName("lugar_salida")[0]?.getElementsByTagName("georreferenciacion")[0];
+        const metaGeo = this.#docXML.getElementsByTagName("lugar_meta")[0]?.getElementsByTagName("georreferenciacion")[0];
 
         const coordSalida = salidaGeo
             ? `Latitud ${this.obtenerTexto(salidaGeo, "latitud")}, Longitud ${this.obtenerTexto(salidaGeo, "longitud")}, Altitud ${this.obtenerTexto(salidaGeo, "altitud")} m`
@@ -300,7 +367,7 @@ class Etapa {
 
         const $h4Refs = $("<h4></h4>").text("Referencias");
         const $ulRefs = $("<ul></ul>");
-        const referencias = this.docXML.getElementsByTagName("referencia");
+        const referencias = this.#docXML.getElementsByTagName("referencia");
 
         for (let i = 0; i < referencias.length; i++) {
             const titulo = this.obtenerTexto(referencias[i], "titulo");
@@ -330,7 +397,7 @@ class Etapa {
         $seccion.append($h3);
 
         // Clasificación de la etapa
-        const clasifEtapa = this.docXML.getElementsByTagName("clasificacion_individual_etapa")[0];
+        const clasifEtapa = this.#docXML.getElementsByTagName("clasificacion_individual_etapa")[0];
         if (clasifEtapa) {
             $seccion.append($("<h4></h4>").text("Clasificación de la etapa"));
             const $olEtapa = $("<ol></ol>");
@@ -347,7 +414,7 @@ class Etapa {
         }
 
         // Clasificación general
-        const clasifGeneral = this.docXML.getElementsByTagName("clasificacion_general")[0];
+        const clasifGeneral = this.#docXML.getElementsByTagName("clasificacion_general")[0];
         if (clasifGeneral) {
             $seccion.append($("<h4></h4>").text("Clasificación general"));
             const $olGeneral = $("<ol></ol>");
@@ -364,7 +431,7 @@ class Etapa {
         }
 
         // Clasificación general por equipos
-        const clasifEquipos = this.docXML.getElementsByTagName("clasificacion_equipos")[0];
+        const clasifEquipos = this.#docXML.getElementsByTagName("clasificacion_equipos")[0];
         if (clasifEquipos) {
             $seccion.append($("<h4></h4>").text("Clasificación general por equipos"));
             const $olEquipos = $("<ol></ol>");
@@ -391,7 +458,7 @@ class Etapa {
         $seccion.append($h3);
 
         // Fotografías
-        const fotografias = this.docXML.getElementsByTagName("fotografia");
+        const fotografias = this.#docXML.getElementsByTagName("fotografia");
         for (let i = 0; i < fotografias.length; i++) {
             const ruta = fotografias[i].textContent.trim();
             const nombreArchivo = ruta.split("/").pop().replace(/\.[^.]+$/, "");
@@ -402,7 +469,7 @@ class Etapa {
         }
 
         // Vídeos
-        const videos = this.docXML.getElementsByTagName("video");
+        const videos = this.#docXML.getElementsByTagName("video");
         for (let i = 0; i < videos.length; i++) {
             const ruta = videos[i].textContent.trim();
             const ext = ruta.split(".").pop().toLowerCase();
@@ -416,7 +483,7 @@ class Etapa {
         }
 
         // Audios
-        const sonidos = this.docXML.getElementsByTagName("sonido");
+        const sonidos = this.#docXML.getElementsByTagName("sonido");
         for (let i = 0; i < sonidos.length; i++) {
             const ruta = sonidos[i].textContent.trim();
             const ext = ruta.split(".").pop().toLowerCase();
@@ -440,7 +507,9 @@ class Etapa {
         const $h3 = $("<h3></h3>").text("Altimetría");
         const $img = $("<img>")
             .attr("src", "xml/altimetria.svg")
-            .attr("alt", "Gráfico del perfil de altimetría de la etapa");
+            .attr("alt", "Gráfico del perfil de altimetría de la etapa")
+            .attr("width", "640")
+            .attr("height", "299");
 
         $seccion.append($h3, $img);
         $("main").append($seccion);

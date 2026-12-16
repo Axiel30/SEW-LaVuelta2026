@@ -1,5 +1,7 @@
 import math
+import sys
 import xml.etree.ElementTree as ET
+from xml.sax.saxutils import escape
 
 class GeneradorAltimetria:
     """
@@ -72,9 +74,11 @@ class GeneradorAltimetria:
 
             # Ordenar la lista secuencialmente por la distancia recorrida
             self.puntos.sort(key=lambda x: x[0])
+            return True
 
         except Exception as e:
-            print(f"Error al procesar el archivo XML mediante XPath: {e}")
+            print(f"Error al procesar el archivo XML mediante XPath: {e}", file=sys.stderr)
+            return False
 
     def _obtener_escala(self):
         distancia_max = max(p[0] for p in self.puntos)
@@ -91,19 +95,30 @@ class GeneradorAltimetria:
         Orquesta la escritura del archivo final SVG usando los métodos específicos de clase.
         """
         if not self.puntos:
-            print("No hay datos extraídos para generar el gráfico.")
-            return
+            print("No hay datos extraídos para generar el gráfico.", file=sys.stderr)
+            return False
 
-        with open(self.archivo_svg, 'w', encoding='utf-8') as archivo:
-            self.escribir_cabecera_svg(archivo)
-            self.escribir_polilinea(archivo)
-            self.escribir_ejes_y_textos(archivo)
-            self.escribir_cierre_svg(archivo)
+        try:
+            with open(self.archivo_svg, 'w', encoding='utf-8') as archivo:
+                self.escribir_cabecera_svg(archivo)
+                self.escribir_polilinea(archivo)
+                self.escribir_ejes_y_textos(archivo)
+                self.escribir_cierre_svg(archivo)
+            return True
+        except OSError as error:
+            print(f"Error al escribir '{self.archivo_svg}': {error}", file=sys.stderr)
+            return False
 
     def escribir_cabecera_svg(self, archivo):
-        """Genera las etiquetas de encabezamiento del SVG."""
+        """Genera las etiquetas de encabezamiento del SVG con viewBox y dimensiones proporcionales (640 px de ancho)."""
+        ancho_vista = 640
+        alto_vista = round(self.alto_svg / (self.ancho_svg / ancho_vista))
         archivo.write('<?xml version="1.0" encoding="UTF-8" ?>\n')
-        archivo.write(f'<svg xmlns="http://www.w3.org/2000/svg" version="2.0" width="{self.ancho_svg}" height="{self.alto_svg}">\n')
+        archivo.write(
+            f'<svg xmlns="http://www.w3.org/2000/svg" version="2.0" '
+            f'viewBox="0 0 {self.ancho_svg} {self.alto_svg}" '
+            f'width="{ancho_vista}" height="{alto_vista}">\n'
+        )
         archivo.write('  <rect width="100%" height="100%" fill="#ffffff"/>\n')
         archivo.write('  <!-- Perfil altimetrico de la etapa -->\n')
 
@@ -208,8 +223,8 @@ class GeneradorAltimetria:
                 archivo.write(
                     f'  <text x="{tx:.1f}" y="{ty}" transform="rotate(-90, {tx:.1f}, {ty})" '
                     f'font-family="Arial, sans-serif" font-size="15" fill="#222222">'
-                    f'<tspan font-weight="bold">{nombre.upper()}</tspan>'
-                    f'<tspan fill="#555555"> / {alt_txt}</tspan></text>\n'
+                    f'<tspan font-weight="bold">{escape(nombre.upper())}</tspan>'
+                    f'<tspan fill="#555555"> / {escape(alt_txt)}</tspan></text>\n'
                 )
 
             elif categoria == 'meta':
@@ -225,8 +240,8 @@ class GeneradorAltimetria:
                 archivo.write(
                     f'  <text x="{tx:.1f}" y="{ty}" transform="rotate(-90, {tx:.1f}, {ty})" '
                     f'font-family="Arial, sans-serif" font-size="14" fill="#222222">'
-                    f'<tspan font-weight="bold">{nombre.upper()}</tspan>'
-                    f'<tspan fill="#555555"> / {alt_txt}</tspan></text>\n'
+                    f'<tspan font-weight="bold">{escape(nombre.upper())}</tspan>'
+                    f'<tspan fill="#555555"> / {escape(alt_txt)}</tspan></text>\n'
                 )
 
             else:
@@ -258,8 +273,8 @@ class GeneradorAltimetria:
                 archivo.write(
                     f'  <text x="{tx:.1f}" y="{ty}" transform="rotate(-90, {tx:.1f}, {ty})" '
                     f'font-family="Arial, sans-serif" font-size="12" fill="#222222">'
-                    f'<tspan font-weight="bold">{nombre}</tspan>'
-                    f'<tspan fill="#666666"> / {alt_txt}</tspan></text>\n'
+                    f'<tspan font-weight="bold">{escape(nombre)}</tspan>'
+                    f'<tspan fill="#666666"> / {escape(alt_txt)}</tspan></text>\n'
                 )
 
         # Desnivel positivo centrado en la parte inferior
@@ -271,7 +286,7 @@ class GeneradorAltimetria:
             archivo.write(
                 f'  <text x="{self.ancho_svg / 2:.1f}" y="{self.alto_svg - 25}" '
                 f'font-family="Arial, sans-serif" font-size="18" fill="#111111" text-anchor="middle">'
-                f'<tspan font-weight="bold">Desnivel positivo:</tspan> {desnivel_fmt} m</text>\n'
+                f'<tspan font-weight="bold">Desnivel positivo:</tspan> {escape(desnivel_fmt)} m</text>\n'
             )
 
     def escribir_cierre_svg(self, archivo):
@@ -288,10 +303,8 @@ if __name__ == "__main__":
     # 1. Instanciar la clase de altimetría
     perfil = GeneradorAltimetria(archivo_entrada, archivo_salida)
     
-    # 2. Parsear el XML mediante métodos XPath
-    perfil.extraer_datos_xpath()
-    
-    # 3. Generar el archivo resultante
-    perfil.generar_svg()
-    
-    print(f"Éxito: Archivo '{archivo_salida}' generado correctamente a partir de '{archivo_entrada}'.")
+    # 2. Parsear el XML mediante métodos XPath y generar el SVG solo si no hubo errores
+    if perfil.extraer_datos_xpath() and perfil.generar_svg():
+        print(f"Éxito: Archivo '{archivo_salida}' generado correctamente a partir de '{archivo_entrada}'.")
+    else:
+        sys.exit(1)

@@ -1,3 +1,5 @@
+"use strict";
+
 /**
  * Clase Buscador
  * Permite buscar texto en el documento actual y resaltar las coincidencias en pantalla.
@@ -40,32 +42,40 @@ class Buscador {
             return;
         }
 
-        const regex = new RegExp(texto_buscar, "gi");
+        const texto_escapado = texto_buscar.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const regex = new RegExp(texto_escapado, "gi");
         const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
         const resultados = [];
 
         let nodo = walker.nextNode();
         while (nodo) {
-            const dentroDeSearch = nodo.parentElement && nodo.parentElement.closest("search");
-            const esScriptOEstilo = nodo.parentElement && ["SCRIPT", "STYLE"].includes(nodo.parentElement.tagName);
+            const padre = nodo.parentElement;
+            const dentroDeSearchOSvg = padre && (padre.closest("search") || padre.closest("svg"));
+            const esElementoNoValido = padre && ["SCRIPT", "STYLE", "OPTION", "TEXTAREA", "NOSCRIPT", "TEMPLATE", "TITLE"].includes(padre.tagName);
 
             regex.lastIndex = 0;
-            if (!dentroDeSearch && !esScriptOEstilo && regex.test(nodo.textContent)) {
+            if (!dentroDeSearchOSvg && !esElementoNoValido && regex.test(nodo.textContent)) {
                 resultados.push(nodo);
             }
             nodo = walker.nextNode();
         }
 
         resultados.forEach((node) => {
-            const partes = node.textContent.split(new RegExp(`(${texto_buscar})`, "gi"));
-            node.replaceWith(...partes.map((parte, indice) => {
-                if (indice % 2 === 0) {
-                    return document.createTextNode(parte);
+            const partes = node.textContent.split(new RegExp(`(${texto_escapado})`, "gi"));
+            const nodosNuevos = [];
+            partes.forEach((parte, indice) => {
+                if (parte === "") {
+                    return;
                 }
-                const marca = document.createElement("mark");
-                marca.textContent = parte;
-                return marca;
-            }));
+                if (indice % 2 === 0) {
+                    nodosNuevos.push(document.createTextNode(parte));
+                } else {
+                    const marca = document.createElement("mark");
+                    marca.textContent = parte;
+                    nodosNuevos.push(marca);
+                }
+            });
+            node.replaceWith(...nodosNuevos);
         });
     }
 }

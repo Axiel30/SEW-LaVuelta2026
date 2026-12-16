@@ -1,6 +1,8 @@
+"use strict";
+
 /**
  * Clase Menu
- * Gestiona la apertura y cierre del menú de navegación en dispositivos móviles.
+ * Gestiona la apertura y cierre del menú de navegación en dispositivos móviles y tabletas.
  */
 class Menu {
     constructor() {
@@ -13,13 +15,12 @@ class Menu {
     }
 
     desplegar() {
-        const nav = document.querySelector("nav");
+        const nav = this.menu || document.querySelector("nav");
         if (!nav || !this.boton) {
             return;
         }
 
-        nav.classList.toggle("abierto");
-        const estaAbierto = nav.classList.contains("abierto");
+        const estaAbierto = nav.classList.toggle("abierto");
 
         this.boton.textContent = estaAbierto ? "x" : "☰";
         this.boton.setAttribute("aria-expanded", estaAbierto ? "true" : "false");

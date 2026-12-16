@@ -1,3 +1,5 @@
+"use strict";
+
 /**
  * Clase Ciudad
  * Representa la información de la ciudad de salida de una etapa de La Vuelta 2026
@@ -55,7 +57,12 @@ class Ciudad {
      */
     getMeteorologia() {
         const codigoPais = this.pais === "España" ? "ES" : this.pais;
-        const url = `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(this.nombre)},${codigoPais}&mode=xml&units=metric&lang=es&appid=${this.apiKey}`;
+        const tieneCoordenadas = Number.isFinite(this.coordenadas?.lat) && Number.isFinite(this.coordenadas?.lon)
+            && (this.coordenadas.lat !== 0 || this.coordenadas.lon !== 0);
+        const consultaUbicacion = tieneCoordenadas
+            ? `lat=${encodeURIComponent(this.coordenadas.lat)}&lon=${encodeURIComponent(this.coordenadas.lon)}`
+            : `q=${encodeURIComponent(this.nombre)},${encodeURIComponent(codigoPais)}`;
+        const url = `https://api.openweathermap.org/data/2.5/weather?${consultaUbicacion}&mode=xml&units=metric&lang=es&appid=${this.apiKey}`;
 
         return $.ajax({
             dataType: "xml",
@@ -111,17 +118,23 @@ class Ciudad {
         const $xml = $(xml);
 
         // Extracción de datos del XML
-        const tempValor = $xml.find("temperature").attr("value") ?? "N/D";
-        const tempUnidad = $xml.find("temperature").attr("unit") === "celsius" ? "°C" : ($xml.find("temperature").attr("unit") ?? "°C");
+        const $temp = $xml.find("temperature");
+        const tempValor = $temp.attr("value") ?? "N/D";
+        const tempUnidadAttr = $temp.attr("unit");
+        const tempUnidad = tempUnidadAttr === "celsius" ? "°C" : (tempUnidadAttr ?? "°C");
 
-        const sensacionValor = $xml.find("feels_like").attr("value") ?? "N/D";
-        const sensacionUnidad = $xml.find("feels_like").attr("unit") === "celsius" ? "°C" : ($xml.find("feels_like").attr("unit") ?? "°C");
+        const $feels = $xml.find("feels_like");
+        const sensacionValor = $feels.attr("value") ?? "N/D";
+        const sensacionUnidadAttr = $feels.attr("unit");
+        const sensacionUnidad = sensacionUnidadAttr === "celsius" ? "°C" : (sensacionUnidadAttr ?? "°C");
 
-        const humedadValor = $xml.find("humidity").attr("value") ?? "N/D";
-        const humedadUnidad = $xml.find("humidity").attr("unit") ?? "%";
+        const $hum = $xml.find("humidity");
+        const humedadValor = $hum.attr("value") ?? "N/D";
+        const humedadUnidad = $hum.attr("unit") ?? "%";
 
-        const presionValor = $xml.find("pressure").attr("value") ?? "N/D";
-        const presionUnidad = $xml.find("pressure").attr("unit") ?? "hPa";
+        const $pres = $xml.find("pressure");
+        const presionValor = $pres.attr("value") ?? "N/D";
+        const presionUnidad = $pres.attr("unit") ?? "hPa";
 
         const $speed = $xml.find("wind speed, speed");
         const vientoVelocidad = $speed.attr("value") ?? "N/D";
@@ -132,8 +145,9 @@ class Ciudad {
         const vientoCodigo = $dir.attr("code") ?? "";
         const vientoNombre = $dir.attr("name") ?? "";
 
-        const salidaSolRaw = $xml.find("sun").attr("rise") ?? "";
-        const puestaSolRaw = $xml.find("sun").attr("set") ?? "";
+        const $sun = $xml.find("sun");
+        const salidaSolRaw = $sun.attr("rise") ?? "";
+        const puestaSolRaw = $sun.attr("set") ?? "";
         const formatearHoraUTC = (raw) => {
             if (!raw) return "N/D";
             const iso = (raw.includes("T") && !raw.endsWith("Z") && !/[+-]\d{2}:\d{2}$/.test(raw)) ? `${raw}Z` : raw;
@@ -159,7 +173,9 @@ class Ciudad {
         const $h3 = $("<h3></h3>").text(`El tiempo meteorológico hoy (${fechaTexto})`);
         const $imgIcono = $("<img>")
             .attr("src", iconoURL)
-            .attr("alt", descripcionTiempo);
+            .attr("alt", descripcionTiempo)
+            .attr("width", "100")
+            .attr("height", "100");
 
         const $ul = $("<ul></ul>");
         $ul.append($("<li></li>").text(`Temperatura actual: ${tempValor} ${tempUnidad}`));
@@ -168,7 +184,12 @@ class Ciudad {
         $ul.append($("<li></li>").text(`Presión atmosférica: ${presionValor} ${presionUnidad}`));
         $ul.append($("<li></li>").text(`Velocidad del viento: ${vientoVelocidad} ${vientoVelocidadUnidad}`));
 
-        const dirTexto = vientoCodigo ? `${vientoDireccion}° (${vientoCodigo})` : (vientoNombre ? `${vientoDireccion}° (${vientoNombre})` : `${vientoDireccion}°`);
+        let dirTexto = "N/D";
+        if (vientoDireccion !== "N/D") {
+            dirTexto = vientoCodigo
+                ? `${vientoDireccion}° (${vientoCodigo})`
+                : (vientoNombre ? `${vientoDireccion}° (${vientoNombre})` : `${vientoDireccion}°`);
+        }
         $ul.append($("<li></li>").text(`Dirección del viento: ${dirTexto}`));
 
         $ul.append($("<li></li>").text(`Hora de salida del sol: ${horaSalida}`));

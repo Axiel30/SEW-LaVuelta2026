@@ -1,3 +1,5 @@
+"use strict";
+
 /**
  * Clase Ciclista
  * Representa la información de un corredor perteneciente a un equipo de La Vuelta 2026.
@@ -38,6 +40,7 @@ class Equipo {
         this.categoria = "";
         this.paginaWeb = "";
         this.alineacion = [];
+        this.errorCarga = null;
     }
 
     rellenarAtributos(director, categoria, paginaWeb) {
@@ -77,11 +80,9 @@ class Equipo {
     }
 
     async leerEquipo() {
+        this.errorCarga = null;
         try {
-            let respuesta = await fetch("js/lavuelta.json");
-            if (!respuesta.ok) {
-                respuesta = await fetch("js/recursos/lavuelta.json");
-            }
+            const respuesta = await fetch("js/lavuelta.json");
             if (!respuesta.ok) {
                 throw new Error(`Error al leer el fichero JSON: ${respuesta.status}`);
             }
@@ -92,9 +93,13 @@ class Equipo {
             if (equipoEncontrado) {
                 this.alinearCiclistas(equipoEncontrado);
             } else {
-                console.error(`No se encontró ningún equipo con el código UCI ${this.codigoUCI}.`);
+                this.alineacion = [];
+                this.errorCarga = `No se encontró ningún equipo con el código UCI ${this.codigoUCI}.`;
+                console.error(this.errorCarga);
             }
         } catch (error) {
+            this.alineacion = [];
+            this.errorCarga = "No se pudo cargar la alineación de corredores en este momento.";
             console.error("Error al leer la información del equipo:", error);
         }
     }
@@ -123,6 +128,16 @@ class Equipo {
 
         if (!seccionAlineacion) {
             console.error("No se encontró la sección de alineación en el HTML.");
+            return;
+        }
+
+        // Limpiar contenido previo (conservando el encabezado <h3>) para evitar duplicados
+        seccionAlineacion.querySelectorAll("article, p").forEach((el) => el.remove());
+
+        if (this.errorCarga || this.alineacion.length === 0) {
+            const aviso = document.createElement("p");
+            aviso.textContent = this.errorCarga || "No hay corredores disponibles para este equipo.";
+            seccionAlineacion.appendChild(aviso);
             return;
         }
 
@@ -183,7 +198,10 @@ if (encabezadoH2) {
     encabezadoH2.insertAdjacentElement("afterend", nuevaSeccion);
 } else {
     // Fallback: si no hay h2, lo metemos al principio del main
-    document.querySelector("main").prepend(nuevaSeccion);
+    const main = document.querySelector("main");
+    if (main) {
+        main.prepend(nuevaSeccion);
+    }
 }
 
 // 7. Invocar al método para añadir la página web.

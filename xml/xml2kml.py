@@ -1,4 +1,6 @@
+import sys
 import xml.etree.ElementTree as ET
+from xml.sax.saxutils import escape
 
 class GeneradorKML:
     """
@@ -9,9 +11,14 @@ class GeneradorKML:
         self.archivo_xml = archivo_xml
         # Espacio de nombres (namespace) obligatorio definido en el esquema y XML
         self.espacio_nombres = {'uo': 'http://www.uniovi.es'}
-        self.arbol = ET.parse(self.archivo_xml)
-        self.raiz = self.arbol.getroot()
+        self.arbol = None
+        self.raiz = None
         self.kml_contenido = []
+        try:
+            self.arbol = ET.parse(self.archivo_xml)
+            self.raiz = self.arbol.getroot()
+        except (OSError, ET.ParseError) as error:
+            print(f"Error al cargar o analizar '{self.archivo_xml}': {error}", file=sys.stderr)
 
     def escribir_prologo(self):
         """Genera las etiquetas de encabezado del archivo KML y los estilos de colores."""
@@ -37,14 +44,22 @@ class GeneradorKML:
         self.kml_contenido.append('</Document>')
         self.kml_contenido.append('</kml>')
 
+    def _obtener_texto(self, elemento, ruta, defecto=""):
+        """Obtiene de forma segura el texto de un subelemento XPath."""
+        nodo = elemento.find(ruta, self.espacio_nombres) if elemento is not None else None
+        if nodo is not None and nodo.text is not None:
+            return nodo.text.strip()
+        return defecto
+
     def _obtener_coordenadas(self, elemento):
         """Método auxiliar para extraer la longitud, latitud y altitud usando XPath."""
         geo = elemento.find('.//uo:georreferenciacion', self.espacio_nombres)
         if geo is not None:
-            lon = geo.find('uo:longitud', self.espacio_nombres).text
-            lat = geo.find('uo:latitud', self.espacio_nombres).text
-            alt = geo.find('uo:altitud', self.espacio_nombres).text
-            return f"{lon},{lat},{alt}"
+            lon = self._obtener_texto(geo, 'uo:longitud')
+            lat = self._obtener_texto(geo, 'uo:latitud')
+            alt = self._obtener_texto(geo, 'uo:altitud')
+            if lon and lat and alt:
+                return f"{lon},{lat},{alt}"
         return ""
 
     def _crear_placemark(self, nombre, descripcion, coordenadas, estilo):
@@ -52,11 +67,12 @@ class GeneradorKML:
         self.kml_contenido.append('  <Placemark>')
         # Solo creamos la etiqueta name si hay un nombre asignado
         if nombre:
-            self.kml_contenido.append(f'    <name>{nombre}</name>')
-        self.kml_contenido.append(f'    <description>{descripcion}</description>')
-        self.kml_contenido.append(f'    <styleUrl>{estilo}</styleUrl>')
+            self.kml_contenido.append(f'    <name>{escape(nombre)}</name>')
+        self.kml_contenido.append(f'    <description>{escape(descripcion)}</description>')
+        self.kml_contenido.append(f'    <styleUrl>{escape(estilo)}</styleUrl>')
         self.kml_contenido.append('    <Point>')
-        self.kml_contenido.append(f'      <coordinates>{coordenadas}</coordinates>')
+        self.kml_contenido.append('      <altitudeMode>clampToGround</altitudeMode>')
+        self.kml_contenido.append(f'      <coordinates>{escape(coordenadas)}</coordinates>')
         self.kml_contenido.append('    </Point>')
         self.kml_contenido.append('  </Placemark>')
 
@@ -67,7 +83,7 @@ class GeneradorKML:
         # 1. SALIDA (Color: Rojo)
         salida = self.raiz.find('.//uo:lugar_salida', self.espacio_nombres)
         if salida is not None:
-            nombre = salida.find('uo:nombre', self.espacio_nombres).text
+            nombre = self._obtener_texto(salida, 'uo:nombre')
             coords = self._obtener_coordenadas(salida)
             self._crear_placemark(nombre, "Salida de la etapa", coords, "#rojo")
             puntos_ruta.append((0.0, coords)) # Distancia de salida es 0
@@ -77,10 +93,9 @@ class GeneradorKML:
         for hito in hitos:
             tipo_original = hito.get('tipo', 'Hito')
             tipo = tipo_original.lower()
-            nom_el = hito.find('uo:nombre', self.espacio_nombres)
-            nombre_hito = nom_el.text.strip() if nom_el is not None and nom_el.text else tipo_original
+            nombre_hito = self._obtener_texto(hito, 'uo:nombre', tipo_original)
             coords = self._obtener_coordenadas(hito)
-            dist_str = hito.find('uo:distancia_salida', self.espacio_nombres).text
+            dist_str = self._obtener_texto(hito, 'uo:distancia_salida')
             distancia = float(dist_str) if dist_str else 0.0
             
             if 'puerto' in tipo or 'alto' in tipo or 'categoría' in tipo or 'categoria' in tipo:
@@ -96,10 +111,9 @@ class GeneradorKML:
         anonimos = self.raiz.findall('.//uo:puntos_trayecto_anonimos/uo:punto_anonimo', self.espacio_nombres)
         for i, punto in enumerate(anonimos):
             coords = self._obtener_coordenadas(punto)
-            dist_str = punto.find('uo:distancia_salida', self.espacio_nombres).text
+            dist_str = self._obtener_texto(punto, 'uo:distancia_salida')
             distancia = float(dist_str) if dist_str else 0.0
-            nom_el = punto.find('uo:nombre', self.espacio_nombres)
-            nombre_punto = nom_el.text.strip() if nom_el is not None and nom_el.text else ""
+            nombre_punto = self._obtener_texto(punto, 'uo:nombre')
             
             self._crear_placemark(nombre_punto, "Trayecto de etapa", coords, "#amarillo")
             puntos_ruta.append((distancia, coords))
@@ -107,14 +121,14 @@ class GeneradorKML:
         # 4. META (Color: Rojo)
         meta = self.raiz.find('.//uo:lugar_meta', self.espacio_nombres)
         if meta is not None:
-            nombre = meta.find('uo:nombre', self.espacio_nombres).text
+            nombre = self._obtener_texto(meta, 'uo:nombre')
             coords = self._obtener_coordenadas(meta)
             self._crear_placemark(nombre, "Meta de la etapa", coords, "#rojo")
             
             # Obtener longitud de la etapa para calcular su distancia real final
-            longitud = self.raiz.find('.//uo:datos_etapa/uo:longitud_etapa', self.espacio_nombres)
-            if longitud is not None:
-                puntos_ruta.append((float(longitud.text), coords))
+            longitud = self._obtener_texto(self.raiz, './/uo:datos_etapa/uo:longitud_etapa')
+            if longitud:
+                puntos_ruta.append((float(longitud), coords))
             else:
                 puntos_ruta.append((float('inf'), coords))
 
@@ -127,22 +141,34 @@ class GeneradorKML:
         self.kml_contenido.append('    <name>Planimetría (Ruta completa)</name>')
         self.kml_contenido.append('    <styleUrl>#linea</styleUrl>')
         self.kml_contenido.append('    <LineString>')
+        self.kml_contenido.append('      <extrude>1</extrude>')
         self.kml_contenido.append('      <tessellate>1</tessellate>')
+        self.kml_contenido.append('      <altitudeMode>clampToGround</altitudeMode>')
         self.kml_contenido.append(f'      <coordinates>{cadena_coordenadas}</coordinates>')
         self.kml_contenido.append('    </LineString>')
         self.kml_contenido.append('  </Placemark>')
 
     def generar(self, nombre_salida):
         """Método orquestador para llamar a las partes y escribir el archivo."""
+        if self.raiz is None:
+            return False
+
+        self.kml_contenido = []
         self.escribir_prologo()
         self.procesar_coordenadas_y_marcadores()
         self.escribir_epilogo()
         
-        with open(nombre_salida, 'w', encoding='utf-8') as archivo:
-            archivo.write('\n'.join(self.kml_contenido))
-        print(f"El archivo '{nombre_salida}' se ha generado correctamente.")
+        try:
+            with open(nombre_salida, 'w', encoding='utf-8') as archivo:
+                archivo.write('\n'.join(self.kml_contenido))
+            print(f"El archivo '{nombre_salida}' se ha generado correctamente.")
+            return True
+        except OSError as error:
+            print(f"Error al escribir '{nombre_salida}': {error}", file=sys.stderr)
+            return False
 
 if __name__ == "__main__":
     # Se instancia la clase y se ejecuta la creación del KML
     generador = GeneradorKML("etapaEsquema.xml")
-    generador.generar("etapa.kml")
+    if not generador.generar("etapa.kml"):
+        sys.exit(1)

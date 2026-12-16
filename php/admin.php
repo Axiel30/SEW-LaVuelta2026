@@ -57,7 +57,7 @@ $contenidoMain = $controlador->obtenerContenidoMain();
 <nav aria-label="migas">
     <ol>
         <li><a href="../index.html" title="Página principal de inicio">Inicio</a></li>
-        <li>>></li>
+        <li aria-hidden="true">&gt;&gt;</li>
         <li>Admin</li>
     </ol>
 </nav>

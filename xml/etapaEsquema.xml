@@ -24,7 +24,7 @@
             <georreferenciacion>
                 <longitud unidades="grados decimales">-6.837</longitud>
                 <latitud unidades="grados decimales">37.915</latitud>
-                <altitud unidades="metros">612.0</altitud>
+                <altitud unidades="m">612.0</altitud>
             </georreferenciacion>
         </lugar_salida>
         <lugar_meta>
@@ -32,7 +32,7 @@
             <georreferenciacion>
                 <longitud unidades="grados decimales">-6.903</longitud>
                 <latitud unidades="grados decimales">37.195</latitud>
-                <altitud unidades="metros">8.0</altitud>
+                <altitud unidades="m">8.0</altitud>
             </georreferenciacion>
         </lugar_meta>
     </recorrido>
@@ -44,7 +44,7 @@
             <georreferenciacion>
                 <longitud unidades="grados decimales">-6.606</longitud>
                 <latitud unidades="grados decimales">37.388</latitud>
-                <altitud unidades="metros">73.0</altitud>
+                <altitud unidades="m">73.0</altitud>
             </georreferenciacion>
             <distancia_salida unidades="km">114.5</distancia_salida>
         </hito>
@@ -58,7 +58,7 @@
             <georreferenciacion>
                 <longitud unidades="grados decimales">-6.662</longitud>
                 <latitud unidades="grados decimales">37.904</latitud>
-                <altitud unidades="metros">733.0</altitud>
+                <altitud unidades="m">733.0</altitud>
             </georreferenciacion>
             <distancia_salida unidades="km">21.9</distancia_salida>
         </punto_anonimo>
@@ -67,7 +67,7 @@
             <georreferenciacion>
                 <longitud unidades="grados decimales">-6.561</longitud>
                 <latitud unidades="grados decimales">37.891</latitud>
-                <altitud unidades="metros">714.0</altitud>
+                <altitud unidades="m">714.0</altitud>
             </georreferenciacion>
             <distancia_salida unidades="km">31.4</distancia_salida>
         </punto_anonimo>
@@ -76,7 +76,7 @@
             <georreferenciacion>
                 <longitud unidades="grados decimales">-6.594</longitud>
                 <latitud unidades="grados decimales">37.694</latitud>
-                <altitud unidades="metros">422.0</altitud>
+                <altitud unidades="m">422.0</altitud>
             </georreferenciacion>
             <distancia_salida unidades="km">63.1</distancia_salida>
         </punto_anonimo>
@@ -85,7 +85,7 @@
             <georreferenciacion>
                 <longitud unidades="grados decimales">-6.552</longitud>
                 <latitud unidades="grados decimales">37.386</latitud>
-                <altitud unidades="metros">81.0</altitud>
+                <altitud unidades="m">81.0</altitud>
             </georreferenciacion>
             <distancia_salida unidades="km">111.0</distancia_salida>
         </punto_anonimo>
@@ -94,7 +94,7 @@
             <georreferenciacion>
                 <longitud unidades="grados decimales">-6.729</longitud>
                 <latitud unidades="grados decimales">37.304</latitud>
-                <altitud unidades="metros">89.0</altitud>
+                <altitud unidades="m">89.0</altitud>
             </georreferenciacion>
             <distancia_salida unidades="km">136.0</distancia_salida>
         </punto_anonimo>
@@ -103,7 +103,7 @@
             <georreferenciacion>
                 <longitud unidades="grados decimales">-6.838</longitud>
                 <latitud unidades="grados decimales">37.274</latitud>
-                <altitud unidades="metros">56.0</altitud>
+                <altitud unidades="m">56.0</altitud>
             </georreferenciacion>
             <distancia_salida unidades="km">147.2</distancia_salida>
         </punto_anonimo>
@@ -112,7 +112,7 @@
             <georreferenciacion>
                 <longitud unidades="grados decimales">-6.893</longitud>
                 <latitud unidades="grados decimales">37.228</latitud>
-                <altitud unidades="metros">10.0</altitud>
+                <altitud unidades="m">10.0</altitud>
             </georreferenciacion>
             <distancia_salida unidades="km">155.4</distancia_salida>
         </punto_anonimo>
@@ -121,7 +121,7 @@
             <georreferenciacion>
                 <longitud unidades="grados decimales">-6.800</longitud>
                 <latitud unidades="grados decimales">37.910</latitud>
-                <altitud unidades="metros">530.0</altitud>
+                <altitud unidades="m">530.0</altitud>
             </georreferenciacion>
             <distancia_salida unidades="km">7.0</distancia_salida>
         </punto_anonimo>
@@ -129,7 +129,7 @@
             <georreferenciacion>
                 <longitud unidades="grados decimales">-6.705</longitud>
                 <latitud unidades="grados decimales">37.904</latitud>
-                <altitud unidades="metros">800.0</altitud>
+                <altitud unidades="m">800.0</altitud>
             </georreferenciacion>
             <distancia_salida unidades="km">19.0</distancia_salida>
         </punto_anonimo>
@@ -139,7 +139,7 @@
             <georreferenciacion>
                 <longitud unidades="grados decimales">-6.650</longitud>
                 <latitud unidades="grados decimales">37.895</latitud>
-                <altitud unidades="metros">700.0</altitud>
+                <altitud unidades="m">700.0</altitud>
             </georreferenciacion>
             <distancia_salida unidades="km">28.0</distancia_salida>
         </punto_anonimo>
@@ -147,7 +147,7 @@
             <georreferenciacion>
                 <longitud unidades="grados decimales">-6.500</longitud>
                 <latitud unidades="grados decimales">37.850</latitud>
-                <altitud unidades="metros">550.0</altitud>
+                <altitud unidades="m">550.0</altitud>
             </georreferenciacion>
             <distancia_salida unidades="km">40.0</distancia_salida>
         </punto_anonimo>
@@ -155,7 +155,7 @@
             <georreferenciacion>
                 <longitud unidades="grados decimales">-6.480</longitud>
                 <latitud unidades="grados decimales">37.820</latitud>
-                <altitud unidades="metros">320.0</altitud>
+                <altitud unidades="m">320.0</altitud>
             </georreferenciacion>
             <distancia_salida unidades="km">47.0</distancia_salida>
         </punto_anonimo>
@@ -163,7 +163,7 @@
             <georreferenciacion>
                 <longitud unidades="grados decimales">-6.520</longitud>
                 <latitud unidades="grados decimales">37.780</latitud>
-                <altitud unidades="metros">550.0</altitud>
+                <altitud unidades="m">550.0</altitud>
             </georreferenciacion>
             <distancia_salida unidades="km">53.0</distancia_salida>
         </punto_anonimo>
@@ -171,7 +171,7 @@
             <georreferenciacion>
                 <longitud unidades="grados decimales">-6.550</longitud>
                 <latitud unidades="grados decimales">37.750</latitud>
-                <altitud unidades="metros">380.0</altitud>
+                <altitud unidades="m">380.0</altitud>
             </georreferenciacion>
             <distancia_salida unidades="km">58.0</distancia_salida>
         </punto_anonimo>
@@ -181,7 +181,7 @@
             <georreferenciacion>
                 <longitud unidades="grados decimales">-6.600</longitud>
                 <latitud unidades="grados decimales">37.650</latitud>
-                <altitud unidades="metros">300.0</altitud>
+                <altitud unidades="m">300.0</altitud>
             </georreferenciacion>
             <distancia_salida unidades="km">68.0</distancia_salida>
         </punto_anonimo>
@@ -189,7 +189,7 @@
             <georreferenciacion>
                 <longitud unidades="grados decimales">-6.610</longitud>
                 <latitud unidades="grados decimales">37.600</latitud>
-                <altitud unidades="metros">200.0</altitud>
+                <altitud unidades="m">200.0</altitud>
             </georreferenciacion>
             <distancia_salida unidades="km">74.0</distancia_salida>
         </punto_anonimo>
@@ -197,7 +197,7 @@
             <georreferenciacion>
                 <longitud unidades="grados decimales">-6.620</longitud>
                 <latitud unidades="grados decimales">37.550</latitud>
-                <altitud unidades="metros">350.0</altitud>
+                <altitud unidades="m">350.0</altitud>
             </georreferenciacion>
             <distancia_salida unidades="km">78.0</distancia_salida>
         </punto_anonimo>
@@ -205,7 +205,7 @@
             <georreferenciacion>
                 <longitud unidades="grados decimales">-6.600</longitud>
                 <latitud unidades="grados decimales">37.500</latitud>
-                <altitud unidades="metros">120.0</altitud>
+                <altitud unidades="m">120.0</altitud>
             </georreferenciacion>
             <distancia_salida unidades="km">85.0</distancia_salida>
         </punto_anonimo>
@@ -213,7 +213,7 @@
             <georreferenciacion>
                 <longitud unidades="grados decimales">-6.580</longitud>
                 <latitud unidades="grados decimales">37.450</latitud>
-                <altitud unidades="metros">320.0</altitud>
+                <altitud unidades="m">320.0</altitud>
             </georreferenciacion>
             <distancia_salida unidades="km">92.0</distancia_salida>
         </punto_anonimo>
@@ -221,7 +221,7 @@
             <georreferenciacion>
                 <longitud unidades="grados decimales">-6.560</longitud>
                 <latitud unidades="grados decimales">37.420</latitud>
-                <altitud unidades="metros">110.0</altitud>
+                <altitud unidades="m">110.0</altitud>
             </georreferenciacion>
             <distancia_salida unidades="km">100.0</distancia_salida>
         </punto_anonimo>
@@ -229,7 +229,7 @@
             <georreferenciacion>
                 <longitud unidades="grados decimales">-6.555</longitud>
                 <latitud unidades="grados decimales">37.400</latitud>
-                <altitud unidades="metros">80.0</altitud>
+                <altitud unidades="m">80.0</altitud>
             </georreferenciacion>
             <distancia_salida unidades="km">105.0</distancia_salida>
         </punto_anonimo>
@@ -239,7 +239,7 @@
             <georreferenciacion>
                 <longitud unidades="grados decimales">-6.645</longitud>
                 <latitud unidades="grados decimales">37.365</latitud>
-                <altitud unidades="metros">50.0</altitud>
+                <altitud unidades="m">50.0</altitud>
             </georreferenciacion>
             <distancia_salida unidades="km">120.0</distancia_salida>
         </punto_anonimo>
@@ -247,7 +247,7 @@
             <georreferenciacion>
                 <longitud unidades="grados decimales">-6.695</longitud>
                 <latitud unidades="grados decimales">37.328</latitud>
-                <altitud unidades="metros">125.0</altitud>
+                <altitud unidades="m">125.0</altitud>
             </georreferenciacion>
             <distancia_salida unidades="km">128.0</distancia_salida>
         </punto_anonimo>
@@ -255,7 +255,7 @@
             <georreferenciacion>
                 <longitud unidades="grados decimales">-6.780</longitud>
                 <latitud unidades="grados decimales">37.300</latitud>
-                <altitud unidades="metros">10.0</altitud>
+                <altitud unidades="m">10.0</altitud>
             </georreferenciacion>
             <distancia_salida unidades="km">142.0</distancia_salida>
         </punto_anonimo>
@@ -263,7 +263,7 @@
             <georreferenciacion>
                 <longitud unidades="grados decimales">-6.860</longitud>
                 <latitud unidades="grados decimales">37.250</latitud>
-                <altitud unidades="metros">15.0</altitud>
+                <altitud unidades="m">15.0</altitud>
             </georreferenciacion>
             <distancia_salida unidades="km">153.0</distancia_salida>
         </punto_anonimo>
@@ -271,7 +271,7 @@
             <georreferenciacion>
                 <longitud unidades="grados decimales">-6.900</longitud>
                 <latitud unidades="grados decimales">37.210</latitud>
-                <altitud unidades="metros">35.0</altitud>
+                <altitud unidades="m">35.0</altitud>
             </georreferenciacion>
             <distancia_salida unidades="km">165.0</distancia_salida>
         </punto_anonimo>
@@ -279,7 +279,7 @@
             <georreferenciacion>
                 <longitud unidades="grados decimales">-6.901</longitud>
                 <latitud unidades="grados decimales">37.205</latitud>
-                <altitud unidades="metros">10.0</altitud>
+                <altitud unidades="m">10.0</altitud>
             </georreferenciacion>
             <distancia_salida unidades="km">175.0</distancia_salida>
         </punto_anonimo>
@@ -287,7 +287,7 @@
             <georreferenciacion>
                 <longitud unidades="grados decimales">-6.902</longitud>
                 <latitud unidades="grados decimales">37.200</latitud>
-                <altitud unidades="metros">20.0</altitud>
+                <altitud unidades="m">20.0</altitud>
             </georreferenciacion>
             <distancia_salida unidades="km">178.0</distancia_salida>
         </punto_anonimo>

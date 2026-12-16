@@ -12,6 +12,7 @@
     <description>Salida de la etapa</description>
     <styleUrl>#rojo</styleUrl>
     <Point>
+      <altitudeMode>clampToGround</altitudeMode>
       <coordinates>-6.837,37.915,612.0</coordinates>
     </Point>
   </Placemark>
@@ -20,6 +21,7 @@
     <description>Sprint intermedio bonificado</description>
     <styleUrl>#azul</styleUrl>
     <Point>
+      <altitudeMode>clampToGround</altitudeMode>
       <coordinates>-6.606,37.388,73.0</coordinates>
     </Point>
   </Placemark>
@@ -28,6 +30,7 @@
     <description>Trayecto de etapa</description>
     <styleUrl>#amarillo</styleUrl>
     <Point>
+      <altitudeMode>clampToGround</altitudeMode>
       <coordinates>-6.662,37.904,733.0</coordinates>
     </Point>
   </Placemark>
@@ -36,6 +39,7 @@
     <description>Trayecto de etapa</description>
     <styleUrl>#amarillo</styleUrl>
     <Point>
+      <altitudeMode>clampToGround</altitudeMode>
       <coordinates>-6.561,37.891,714.0</coordinates>
     </Point>
   </Placemark>
@@ -44,6 +48,7 @@
     <description>Trayecto de etapa</description>
     <styleUrl>#amarillo</styleUrl>
     <Point>
+      <altitudeMode>clampToGround</altitudeMode>
       <coordinates>-6.594,37.694,422.0</coordinates>
     </Point>
   </Placemark>
@@ -52,6 +57,7 @@
     <description>Trayecto de etapa</description>
     <styleUrl>#amarillo</styleUrl>
     <Point>
+      <altitudeMode>clampToGround</altitudeMode>
       <coordinates>-6.552,37.386,81.0</coordinates>
     </Point>
   </Placemark>
@@ -60,6 +66,7 @@
     <description>Trayecto de etapa</description>
     <styleUrl>#amarillo</styleUrl>
     <Point>
+      <altitudeMode>clampToGround</altitudeMode>
       <coordinates>-6.729,37.304,89.0</coordinates>
     </Point>
   </Placemark>
@@ -68,6 +75,7 @@
     <description>Trayecto de etapa</description>
     <styleUrl>#amarillo</styleUrl>
     <Point>
+      <altitudeMode>clampToGround</altitudeMode>
       <coordinates>-6.838,37.274,56.0</coordinates>
     </Point>
   </Placemark>
@@ -76,6 +84,7 @@
     <description>Trayecto de etapa</description>
     <styleUrl>#amarillo</styleUrl>
     <Point>
+      <altitudeMode>clampToGround</altitudeMode>
       <coordinates>-6.893,37.228,10.0</coordinates>
     </Point>
   </Placemark>
@@ -83,6 +92,7 @@
     <description>Trayecto de etapa</description>
     <styleUrl>#amarillo</styleUrl>
     <Point>
+      <altitudeMode>clampToGround</altitudeMode>
       <coordinates>-6.800,37.910,530.0</coordinates>
     </Point>
   </Placemark>
@@ -90,6 +100,7 @@
     <description>Trayecto de etapa</description>
     <styleUrl>#amarillo</styleUrl>
     <Point>
+      <altitudeMode>clampToGround</altitudeMode>
       <coordinates>-6.705,37.904,800.0</coordinates>
     </Point>
   </Placemark>
@@ -97,6 +108,7 @@
     <description>Trayecto de etapa</description>
     <styleUrl>#amarillo</styleUrl>
     <Point>
+      <altitudeMode>clampToGround</altitudeMode>
       <coordinates>-6.650,37.895,700.0</coordinates>
     </Point>
   </Placemark>
@@ -104,6 +116,7 @@
     <description>Trayecto de etapa</description>
     <styleUrl>#amarillo</styleUrl>
     <Point>
+      <altitudeMode>clampToGround</altitudeMode>
       <coordinates>-6.500,37.850,550.0</coordinates>
     </Point>
   </Placemark>
@@ -111,6 +124,7 @@
     <description>Trayecto de etapa</description>
     <styleUrl>#amarillo</styleUrl>
     <Point>
+      <altitudeMode>clampToGround</altitudeMode>
       <coordinates>-6.480,37.820,320.0</coordinates>
     </Point>
   </Placemark>
@@ -118,6 +132,7 @@
     <description>Trayecto de etapa</description>
     <styleUrl>#amarillo</styleUrl>
     <Point>
+      <altitudeMode>clampToGround</altitudeMode>
       <coordinates>-6.520,37.780,550.0</coordinates>
     </Point>
   </Placemark>
@@ -125,6 +140,7 @@
     <description>Trayecto de etapa</description>
     <styleUrl>#amarillo</styleUrl>
     <Point>
+      <altitudeMode>clampToGround</altitudeMode>
       <coordinates>-6.550,37.750,380.0</coordinates>
     </Point>
   </Placemark>
@@ -132,6 +148,7 @@
     <description>Trayecto de etapa</description>
     <styleUrl>#amarillo</styleUrl>
     <Point>
+      <altitudeMode>clampToGround</altitudeMode>
       <coordinates>-6.600,37.650,300.0</coordinates>
     </Point>
   </Placemark>
@@ -139,6 +156,7 @@
     <description>Trayecto de etapa</description>
     <styleUrl>#amarillo</styleUrl>
     <Point>
+      <altitudeMode>clampToGround</altitudeMode>
       <coordinates>-6.610,37.600,200.0</coordinates>
     </Point>
   </Placemark>
@@ -146,6 +164,7 @@
     <description>Trayecto de etapa</description>
     <styleUrl>#amarillo</styleUrl>
     <Point>
+      <altitudeMode>clampToGround</altitudeMode>
       <coordinates>-6.620,37.550,350.0</coordinates>
     </Point>
   </Placemark>
@@ -153,6 +172,7 @@
     <description>Trayecto de etapa</description>
     <styleUrl>#amarillo</styleUrl>
     <Point>
+      <altitudeMode>clampToGround</altitudeMode>
       <coordinates>-6.600,37.500,120.0</coordinates>
     </Point>
   </Placemark>
@@ -160,6 +180,7 @@
     <description>Trayecto de etapa</description>
     <styleUrl>#amarillo</styleUrl>
     <Point>
+      <altitudeMode>clampToGround</altitudeMode>
       <coordinates>-6.580,37.450,320.0</coordinates>
     </Point>
   </Placemark>
@@ -167,6 +188,7 @@
     <description>Trayecto de etapa</description>
     <styleUrl>#amarillo</styleUrl>
     <Point>
+      <altitudeMode>clampToGround</altitudeMode>
       <coordinates>-6.560,37.420,110.0</coordinates>
     </Point>
   </Placemark>
@@ -174,6 +196,7 @@
     <description>Trayecto de etapa</description>
     <styleUrl>#amarillo</styleUrl>
     <Point>
+      <altitudeMode>clampToGround</altitudeMode>
       <coordinates>-6.555,37.400,80.0</coordinates>
     </Point>
   </Placemark>
@@ -181,6 +204,7 @@
     <description>Trayecto de etapa</description>
     <styleUrl>#amarillo</styleUrl>
     <Point>
+      <altitudeMode>clampToGround</altitudeMode>
       <coordinates>-6.645,37.365,50.0</coordinates>
     </Point>
   </Placemark>
@@ -188,6 +212,7 @@
     <description>Trayecto de etapa</description>
     <styleUrl>#amarillo</styleUrl>
     <Point>
+      <altitudeMode>clampToGround</altitudeMode>
       <coordinates>-6.695,37.328,125.0</coordinates>
     </Point>
   </Placemark>
@@ -195,6 +220,7 @@
     <description>Trayecto de etapa</description>
     <styleUrl>#amarillo</styleUrl>
     <Point>
+      <altitudeMode>clampToGround</altitudeMode>
       <coordinates>-6.780,37.300,10.0</coordinates>
     </Point>
   </Placemark>
@@ -202,6 +228,7 @@
     <description>Trayecto de etapa</description>
     <styleUrl>#amarillo</styleUrl>
     <Point>
+      <altitudeMode>clampToGround</altitudeMode>
       <coordinates>-6.860,37.250,15.0</coordinates>
     </Point>
   </Placemark>
@@ -209,6 +236,7 @@
     <description>Trayecto de etapa</description>
     <styleUrl>#amarillo</styleUrl>
     <Point>
+      <altitudeMode>clampToGround</altitudeMode>
       <coordinates>-6.900,37.210,35.0</coordinates>
     </Point>
   </Placemark>
@@ -216,6 +244,7 @@
     <description>Trayecto de etapa</description>
     <styleUrl>#amarillo</styleUrl>
     <Point>
+      <altitudeMode>clampToGround</altitudeMode>
       <coordinates>-6.901,37.205,10.0</coordinates>
     </Point>
   </Placemark>
@@ -223,6 +252,7 @@
     <description>Trayecto de etapa</description>
     <styleUrl>#amarillo</styleUrl>
     <Point>
+      <altitudeMode>clampToGround</altitudeMode>
       <coordinates>-6.902,37.200,20.0</coordinates>
     </Point>
   </Placemark>
@@ -231,6 +261,7 @@
     <description>Meta de la etapa</description>
     <styleUrl>#rojo</styleUrl>
     <Point>
+      <altitudeMode>clampToGround</altitudeMode>
       <coordinates>-6.903,37.195,8.0</coordinates>
     </Point>
   </Placemark>
@@ -238,7 +269,9 @@
     <name>Planimetría (Ruta completa)</name>
     <styleUrl>#linea</styleUrl>
     <LineString>
+      <extrude>1</extrude>
       <tessellate>1</tessellate>
+      <altitudeMode>clampToGround</altitudeMode>
       <coordinates>-6.837,37.915,612.0 -6.800,37.910,530.0 -6.705,37.904,800.0 -6.662,37.904,733.0 -6.650,37.895,700.0 -6.561,37.891,714.0 -6.500,37.850,550.0 -6.480,37.820,320.0 -6.520,37.780,550.0 -6.550,37.750,380.0 -6.594,37.694,422.0 -6.600,37.650,300.0 -6.610,37.600,200.0 -6.620,37.550,350.0 -6.600,37.500,120.0 -6.580,37.450,320.0 -6.560,37.420,110.0 -6.555,37.400,80.0 -6.552,37.386,81.0 -6.606,37.388,73.0 -6.645,37.365,50.0 -6.695,37.328,125.0 -6.729,37.304,89.0 -6.780,37.300,10.0 -6.838,37.274,56.0 -6.860,37.250,15.0 -6.893,37.228,10.0 -6.900,37.210,35.0 -6.901,37.205,10.0 -6.902,37.200,20.0 -6.903,37.195,8.0</coordinates>
     </LineString>
   </Placemark>

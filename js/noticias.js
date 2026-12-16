@@ -1,3 +1,5 @@
+"use strict";
+
 /**
  * Clase Noticias
  * Gestiona el consumo del servicio web de noticias TheNewsApi mediante fetch()
@@ -9,7 +11,7 @@ class Noticias {
      * - busqueda: término de búsqueda en la llamada a TheNewsAPI
      * - url: parte fija de la URL de la API de TheNewsApi
      */
-    constructor(busqueda = "Soudal Quick-Step") {
+    constructor(busqueda = '"La Vuelta" | "Soudal Quick-Step"') {
         this.busqueda = busqueda;
         this.url = "https://api.thenewsapi.com/v1/news/all";
         // Clave de API de TheNewsApi
@@ -131,5 +133,5 @@ class Noticias {
 }
 
 // Instanciación y ejecución de la búsqueda de noticias al cargar el script
-const noticias = new Noticias("Soudal Quick-Step");
+const noticias = new Noticias('"La Vuelta" | "Soudal Quick-Step"');
 noticias.buscar();

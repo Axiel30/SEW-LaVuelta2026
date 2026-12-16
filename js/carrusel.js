@@ -1,3 +1,5 @@
+"use strict";
+
 /**
  * Clase Carrusel
  * Permite obtener y rotar fotografías de la API de Flickr sobre La Vuelta Ciclista a España 2026.
@@ -8,7 +10,6 @@ class Carrusel {
         this.actual = 0;
         this.maximo = 4;
         this.fotografias = [];
-        this.fotos = [];
         this.datosJSON = null;
         this.intervalo = null;
     }
@@ -32,26 +33,56 @@ class Carrusel {
         })
         .fail((jqxhr, textStatus, error) => {
             console.error("Error al obtener las fotografías de Flickr:", textStatus, error);
+            this.mostrarError("No se pudieron cargar las fotografías de Flickr en este momento.");
         });
     }
 
     /**
+     * Muestra un mensaje de error en el contenedor del carrusel si falla la petición a Flickr.
+     */
+    mostrarError(mensaje) {
+        $("main > article:has(h2:contains('Instantáneas de LaVuelta'))").remove();
+        const $articulo = $("<article></article>");
+        const $h2 = $("<h2></h2>").text("Instantáneas de LaVuelta");
+        const $p = $("<p></p>").text(mensaje);
+        $articulo.append($h2, $p);
+
+        const $h2Inicio = $("main > h2:first-of-type");
+        if ($h2Inicio.length > 0) {
+            $h2Inicio.after($articulo);
+        } else {
+            $("main").prepend($articulo);
+        }
+    }
+
+    /**
      * Extrae la información de 5 fotografías diferentes del objeto JSON obtenido.
-     * Convierte las URLs de las imágenes para que tengan un tamaño de 640 en el borde más grande (sufijo _z.jpg).
+     * Convierte las URLs de las imágenes para que tengan un tamaño de 640 en el borde más grande (sufijo _z).
      */
     procesarJSONFotografias(datos) {
         const respuesta = datos || this.datosJSON;
-        if (!respuesta || !respuesta.items) {
+        if (!respuesta || !Array.isArray(respuesta.items)) {
             return;
         }
 
         this.datosJSON = respuesta;
         this.fotografias = [];
+        const urlsVistas = new Set();
+        const maximoFotos = this.maximo + 1;
 
-        const total = Math.min(this.maximo + 1, respuesta.items.length);
-        for (let i = 0; i < total; i++) {
+        for (let i = 0; i < respuesta.items.length && this.fotografias.length < maximoFotos; i++) {
             const item = respuesta.items[i];
-            const url640 = item.media.m.replace("_m.jpg", "_z.jpg");
+            const mediaUrl = item?.media?.m;
+            if (!mediaUrl || typeof mediaUrl !== "string") {
+                continue;
+            }
+
+            const url640 = mediaUrl.replace(/_m(\.\w+)$/, "_z$1");
+            if (urlsVistas.has(url640)) {
+                continue;
+            }
+            urlsVistas.add(url640);
+
             const titulo = item.title && item.title.trim() !== "" ? item.title.trim() : "Instantánea de LaVuelta";
 
             this.fotografias.push({
@@ -59,7 +90,6 @@ class Carrusel {
                 titulo: titulo
             });
         }
-        this.fotos = this.fotografias;
     }
 
     /**
@@ -69,9 +99,11 @@ class Carrusel {
      */
     mostrarFotografias() {
         if (!this.fotografias || this.fotografias.length === 0) {
+            this.mostrarError("No se encontraron fotografías disponibles.");
             return;
         }
 
+        this.actual = 0;
         $("main > article:has(h2:contains('Instantáneas de LaVuelta'))").remove();
 
         const primeraFoto = this.fotografias[this.actual];
@@ -94,17 +126,25 @@ class Carrusel {
 
         if (this.intervalo) {
             clearInterval(this.intervalo);
+            this.intervalo = null;
         }
-        this.intervalo = setInterval(this.cambiarFotografia.bind(this), 3000);
+        if (this.fotografias.length > 1) {
+            this.intervalo = setInterval(this.cambiarFotografia.bind(this), 3000);
+        }
     }
 
     /**
-     * Modifica la fotografía mostrada avanzando por las 5 fotos obtenidas.
-     * Al alcanzar la quinta foto vuelve a empezar por la primera.
+     * Modifica la fotografía mostrada avanzando por las fotos obtenidas.
+     * Al alcanzar la última foto vuelve a empezar por la primera.
      */
     cambiarFotografia() {
+        if (this.fotografias.length === 0) {
+            return;
+        }
+
+        const limite = Math.min(this.maximo, this.fotografias.length - 1);
         this.actual++;
-        if (this.actual > this.maximo) {
+        if (this.actual > limite) {
             this.actual = 0;
         }
 
@@ -116,3 +156,6 @@ class Carrusel {
         }
     }
 }
+
+const carrusel = new Carrusel();
+carrusel.getFotografias();

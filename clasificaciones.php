@@ -27,7 +27,7 @@ $contenidoMain = $controlador->obtenerContenidoMain();
     <script src="js/buscador.js" defer></script>
 </head>
 
-<body>
+<body id="top">
     <header>
         <h1><a href="index.html" title="Página principal de inicio">LaVuelta2026</a></h1>
         <button type="button" aria-label="Abrir menú de navegación" aria-expanded="false">☰</button>
@@ -58,7 +58,7 @@ $contenidoMain = $controlador->obtenerContenidoMain();
     <nav aria-label="migas">
         <ol>
             <li><a href="index.html" title="Página principal de inicio">Inicio</a></li>
-            <li>>></li>
+            <li aria-hidden="true">&gt;&gt;</li>
             <li>Clasificaciones</li>
         </ol>
     </nav>

@@ -10,24 +10,24 @@
 /* ***************************************/
 
 /* Gama cromática
-Color principal (#684B41)
- - Contraste de 7.86:1 con color blanco (AAA)
- - Contraste de 7.04:1 con color secundario (AAA)
-Color secundario (#F9F0F5)
- - Contraste de 18.81:1 con color negro (AAA)
- - Contraste de 7.04:1 con color principal (AAA)
+Color principal (#8A151B)
+ - Contraste de 9.52:1 con color blanco (AAA)
+ - Contraste de 8.13:1 con color secundario (AAA)
+Color secundario (#FBE9E9)
+ - Contraste de 17.93:1 con color negro (AAA)
+ - Contraste de 8.13:1 con color principal (AAA)
 Color Blanco (#FFFFFF)
  - Contraste de 21:1 con color negro (AAA)
- - Contraste de 7.86:1 con color principal (AAA)
+ - Contraste de 9.52:1 con color principal (AAA)
 Color Negro (#000000)
  - Contraste de 21:1 con color blanco (AAA)
- - Contraste de 18.81:1 con color secundario (AAA)
+ - Contraste de 17.93:1 con color secundario (AAA)
 */
 
 /* Especificidad: 010 */
 :root {
-    --color-principal: #684B41;
-    --color-secundario: #F9F0F5;
+    --color-principal: #8A151B;
+    --color-secundario: #FBE9E9;
     --color-blanco: #FFFFFF;
     --color-negro: #000000;
 }
@@ -65,6 +65,11 @@ h2, h3, h4, h5, h6 {
     color: var(--color-principal); /*ADVERTENCIA: color de fondo heredado de body --color-blanco */
 }
 
+/* Especificidad: 002,002 */
+main p, main li {
+    line-height: 1.5;
+}
+
 /* Especificidad: 012,013 */
 nav a[aria-current="page"],
 div:has(search) > a[aria-current="page"] {
@@ -72,23 +77,20 @@ div:has(search) > a[aria-current="page"] {
     text-decoration: underline;
 }
 
-/* Especificidad: 004,012 */
-div:has(search) + nav > ol,
-nav[aria-label="migas"] > ol {
+/* Especificidad: 005 */
+header + div:has(search) + nav > ol {
     list-style: none;
     font-size: 0.8em;
 }
 
-/* Especificidad: 005,013 */
-div:has(search) + nav > ol > li,
-nav[aria-label="migas"] > ol > li {
-    display: inline;
+/* Especificidad: 016 */
+header + div:has(search) + nav > ol > li:last-child {
+    font-weight: bold;
 }
 
-/* Especificidad: 015,023 */
-div:has(search) + nav > ol > li:last-child,
-nav[aria-label="migas"] > ol > li:last-child {
-    font-weight: bold;
+/* Especificidad: 003 */
+section:has(picture) ul {
+    list-style: none;
 }
 
 /* Especificidad: 014 */
@@ -107,36 +109,68 @@ section:has(picture) ul li:nth-child(4) {
     font-weight: bold;
 }
 
-/* Especificidad: 003 */
-section:has(article) article {
-    border: 3px solid var(--color-negro);
+/* Especificidad: 004 */
+section:has(article img) article {
+    border: 0.1875em solid var(--color-negro);
 }
 
 /* Especificidad: 001 */
 table {
     border-collapse: collapse;
-    width: 100%;
-    max-width: 25em;
-    margin: 1em 0;
 }
 
 /* Especificidad: 001 */
 caption {
     font-weight: bold;
-    margin-bottom: 0.5em;
     text-align: left;
 }
 
 /* Especificidad: 001,001 */
 th, td {
-    border: 1px solid var(--color-principal);
-    padding: 0.5em;
+    border: 0.0625em solid var(--color-principal);
     text-align: left;
 }
 
 /* Especificidad: 001 */
 th {
     background-color: var(--color-secundario); /*ADVERTENCIA: color de primer plano heredado de body --color-negro */
+}
+
+/* Especificidad: 001 */
+pre {
+    background-color: var(--color-secundario); /*ADVERTENCIA: color de primer plano heredado de body --color-negro */
+    border: 0.0625em solid var(--color-principal);
+    line-height: 1.4;
+}
+
+/* Especificidad: 003 */
+form > fieldset > fieldset {
+    border: none;
+}
+
+/* Especificidad: 011 */
+button[type="submit"] {
+    background-color: var(--color-principal);
+    color: var(--color-blanco);
+    border: 0.125em solid var(--color-principal);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Especificidad: 012 */
+section > img[src*="openweathermap"] {
+    background-color: var(--color-principal);
+    color: var(--color-blanco);
+}
+
+/* Especificidad: 001 */
+search {
+    border: 0.125em solid var(--color-principal);
+}
+
+/* Especificidad: 002 */
+search label {
+    cursor: pointer;
 }
 
 /* Especificidad: 011 */

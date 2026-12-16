@@ -2,6 +2,7 @@
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
 	targetNamespace="http://www.uniovi.es"
 	xmlns="http://www.uniovi.es"
+	xmlns:tns="http://www.uniovi.es"
 	elementFormDefault="qualified">
 	
 	<!-- Tipos de datos simples personalizados con restricciones -->
@@ -19,6 +20,38 @@
 		</xs:restriction>
 	</xs:simpleType>
 
+	<xs:simpleType name="tipoAltitud">
+		<xs:restriction base="xs:float">
+			<xs:minInclusive value="-500.0"/>
+			<xs:maxInclusive value="9000.0"/>
+		</xs:restriction>
+	</xs:simpleType>
+
+	<xs:simpleType name="tipoFloatPositivo">
+		<xs:restriction base="xs:float">
+			<xs:minExclusive value="0.0"/>
+		</xs:restriction>
+	</xs:simpleType>
+
+	<xs:simpleType name="tipoFloatNoNegativo">
+		<xs:restriction base="xs:float">
+			<xs:minInclusive value="0.0"/>
+		</xs:restriction>
+	</xs:simpleType>
+
+	<xs:simpleType name="tipoPosicionPodio">
+		<xs:restriction base="xs:positiveInteger">
+			<xs:minInclusive value="1"/>
+			<xs:maxInclusive value="3"/>
+		</xs:restriction>
+	</xs:simpleType>
+
+	<xs:simpleType name="tipoDuracionNoNegativa">
+		<xs:restriction base="xs:duration">
+			<xs:pattern value="PT([0-9]+H)?([0-9]+M)?([0-9]+(\.[0-9]+)?S)?"/>
+		</xs:restriction>
+	</xs:simpleType>
+
 	<!-- Renombrado a tipoNumeroEtapa -->
 	<xs:simpleType name="tipoNumeroEtapa">
 		<xs:restriction base="xs:integer">
@@ -27,12 +60,26 @@
 		</xs:restriction>
 	</xs:simpleType>
 
-	<xs:simpleType name="tipoOpcionesUnidades">
+	<xs:simpleType name="tipoUnidadKilometros">
 		<xs:restriction base="xs:string">
 			<xs:enumeration value="km"/>
+		</xs:restriction>
+	</xs:simpleType>
+
+	<xs:simpleType name="tipoUnidadVelocidad">
+		<xs:restriction base="xs:string">
 			<xs:enumeration value="km/h"/>
+		</xs:restriction>
+	</xs:simpleType>
+
+	<xs:simpleType name="tipoUnidadMetros">
+		<xs:restriction base="xs:string">
 			<xs:enumeration value="m"/>
-			<xs:enumeration value="metros"/>
+		</xs:restriction>
+	</xs:simpleType>
+
+	<xs:simpleType name="tipoUnidadCoordenadas">
+		<xs:restriction base="xs:string">
 			<xs:enumeration value="grados decimales"/>
 		</xs:restriction>
 	</xs:simpleType>
@@ -104,8 +151,8 @@
 	<xs:element name="longitud_etapa">
 		<xs:complexType>
 			<xs:simpleContent>
-				<xs:extension base="xs:float">
-					<xs:attribute name="unidades" type="tipoOpcionesUnidades" use="required" />
+				<xs:extension base="tipoFloatPositivo">
+					<xs:attribute name="unidades" type="tipoUnidadKilometros" use="required" />
 				</xs:extension>
 			</xs:simpleContent>
 		</xs:complexType>
@@ -115,19 +162,19 @@
 		<xs:complexType>
 			<xs:simpleContent>
 				<xs:extension base="tipoLongitud">
-					<xs:attribute name="unidades" type="tipoOpcionesUnidades" use="required" />
+					<xs:attribute name="unidades" type="tipoUnidadCoordenadas" use="required" />
 				</xs:extension>
 			</xs:simpleContent>
 		</xs:complexType>
 	</xs:element>
 	
-	<xs:element name="tiempo_ganador" type="xs:duration" />
+	<xs:element name="tiempo_ganador" type="tipoDuracionNoNegativa" />
 	
 	<xs:element name="velocidad_media">
 		<xs:complexType>
 			<xs:simpleContent>
-				<xs:extension base="xs:float">
-					<xs:attribute name="unidades" type="tipoOpcionesUnidades" use="required" />
+				<xs:extension base="tipoFloatPositivo">
+					<xs:attribute name="unidades" type="tipoUnidadVelocidad" use="required" />
 				</xs:extension>
 			</xs:simpleContent>
 		</xs:complexType>
@@ -136,8 +183,8 @@
 	<xs:element name="desnivel_acumulado">
 		<xs:complexType>
 			<xs:simpleContent>
-				<xs:extension base="xs:integer">
-					<xs:attribute name="unidades" type="tipoOpcionesUnidades" use="required" />
+				<xs:extension base="xs:nonNegativeInteger">
+					<xs:attribute name="unidades" type="tipoUnidadMetros" use="required" />
 				</xs:extension>
 			</xs:simpleContent>
 		</xs:complexType>
@@ -189,7 +236,7 @@
 		<xs:complexType>
 			<xs:simpleContent>
 				<xs:extension base="tipoLatitud">
-					<xs:attribute name="unidades" type="tipoOpcionesUnidades" use="required" />
+					<xs:attribute name="unidades" type="tipoUnidadCoordenadas" use="required" />
 				</xs:extension>
 			</xs:simpleContent>
 		</xs:complexType>
@@ -198,8 +245,8 @@
 	<xs:element name="altitud">
 		<xs:complexType>
 			<xs:simpleContent>
-				<xs:extension base="xs:float">
-					<xs:attribute name="unidades" type="tipoOpcionesUnidades" use="required" />
+				<xs:extension base="tipoAltitud">
+					<xs:attribute name="unidades" type="tipoUnidadMetros" use="required" />
 				</xs:extension>
 			</xs:simpleContent>
 		</xs:complexType>
@@ -227,8 +274,8 @@
 	<xs:element name="distancia_salida">
 		<xs:complexType>
 			<xs:simpleContent>
-				<xs:extension base="xs:float">
-					<xs:attribute name="unidades" type="tipoOpcionesUnidades" use="required" />
+				<xs:extension base="tipoFloatNoNegativo">
+					<xs:attribute name="unidades" type="tipoUnidadKilometros" use="required" />
 				</xs:extension>
 			</xs:simpleContent>
 		</xs:complexType>
@@ -263,40 +310,53 @@
 		</xs:complexType>
 	</xs:element>
 	
+	<xs:complexType name="tipoCiclistaEtapa">
+		<xs:sequence>
+			<xs:element ref="nombre" />
+			<xs:element ref="equipo" />
+			<xs:element ref="tiempo_etapa" />
+			<xs:element minOccurs="0" maxOccurs="1" ref="diferencia" />
+		</xs:sequence>
+		<xs:attribute name="posicion" type="tipoPosicionPodio" use="required" />
+	</xs:complexType>
+
+	<xs:complexType name="tipoCiclistaGeneral">
+		<xs:sequence>
+			<xs:element ref="nombre" />
+			<xs:element ref="equipo" />
+			<xs:element ref="tiempo_general" />
+			<xs:element minOccurs="0" maxOccurs="1" ref="diferencia" />
+		</xs:sequence>
+		<xs:attribute name="posicion" type="tipoPosicionPodio" use="required" />
+	</xs:complexType>
+
 	<xs:element name="clasificacion_individual_etapa">
 		<xs:complexType>
 			<xs:sequence>
-				<xs:element minOccurs="3" maxOccurs="3" ref="ciclista" />
+				<xs:element name="ciclista" type="tipoCiclistaEtapa" minOccurs="3" maxOccurs="3" />
 			</xs:sequence>
 		</xs:complexType>
+		<xs:unique name="posicionUnicaEtapa">
+			<xs:selector xpath="tns:ciclista" />
+			<xs:field xpath="@posicion" />
+		</xs:unique>
 	</xs:element>
 	
 	<xs:element name="clasificacion_general">
 		<xs:complexType>
 			<xs:sequence>
-				<xs:element minOccurs="3" maxOccurs="3" ref="ciclista" />
+				<xs:element name="ciclista" type="tipoCiclistaGeneral" minOccurs="3" maxOccurs="3" />
 			</xs:sequence>
 		</xs:complexType>
+		<xs:unique name="posicionUnicaGeneral">
+			<xs:selector xpath="tns:ciclista" />
+			<xs:field xpath="@posicion" />
+		</xs:unique>
 	</xs:element>
 	
-	<xs:element name="ciclista">
-		<xs:complexType>
-			<xs:sequence>
-				<xs:element ref="nombre" />
-				<xs:element ref="equipo" />
-				<xs:choice>
-					<xs:element ref="tiempo_etapa" />
-					<xs:element ref="tiempo_general" />
-				</xs:choice>
-				<xs:element minOccurs="0" maxOccurs="1" ref="diferencia" />
-			</xs:sequence>
-			<xs:attribute name="posicion" type="xs:positiveInteger" use="required" />
-		</xs:complexType>
-	</xs:element>
-	
-	<xs:element name="tiempo_etapa" type="xs:duration" />
-	<xs:element name="tiempo_general" type="xs:duration" />
-	<xs:element name="diferencia" type="xs:duration" />
+	<xs:element name="tiempo_etapa" type="tipoDuracionNoNegativa" />
+	<xs:element name="tiempo_general" type="tipoDuracionNoNegativa" />
+	<xs:element name="diferencia" type="tipoDuracionNoNegativa" />
 	
 	<xs:element name="clasificacion_equipos">
 		<xs:complexType>
@@ -304,6 +364,10 @@
 				<xs:element minOccurs="3" maxOccurs="3" ref="equipo" />
 			</xs:sequence>
 		</xs:complexType>
+		<xs:unique name="posicionUnicaEquipos">
+			<xs:selector xpath="tns:equipo" />
+			<xs:field xpath="@posicion" />
+		</xs:unique>
 	</xs:element>
 	
 	<xs:element name="equipo">
@@ -313,11 +377,11 @@
 				<xs:element ref="tiempo_equipos" />
 				<xs:element ref="diferencia" />
 			</xs:choice>
-			<xs:attribute name="posicion" type="xs:positiveInteger" />
+			<xs:attribute name="posicion" type="tipoPosicionPodio" />
 		</xs:complexType>
 	</xs:element>
 	
-	<xs:element name="tiempo_equipos" type="xs:duration" />
+	<xs:element name="tiempo_equipos" type="tipoDuracionNoNegativa" />
 	
 	<!-- Referencias -->
 	<xs:element name="referencias_bibliograficas">

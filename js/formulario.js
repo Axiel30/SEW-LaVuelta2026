@@ -1,3 +1,5 @@
+"use strict";
+
 /**
  * Clase Formulario
  * Gestiona la exclusión mutua de los checkbox y evalúa las respuestas del cuestionario en juegos.html.
@@ -24,6 +26,15 @@ class Formulario {
             });
         });
 
+        const rangoDureza = document.querySelector('form input[type="range"][name="dureza"]');
+        const salidaDureza = document.querySelector('form output[for="dificultadEtapa"]');
+        if (rangoDureza && salidaDureza) {
+            salidaDureza.textContent = rangoDureza.value;
+            rangoDureza.addEventListener("input", () => {
+                salidaDureza.textContent = rangoDureza.value;
+            });
+        }
+
         const botonSubmit = document.querySelector('form button[type="submit"]');
         if (botonSubmit) {
             botonSubmit.addEventListener("click", (event) => this.analizar(event));
@@ -35,7 +46,7 @@ class Formulario {
         this.puntuacion = 0;
 
         const form = event.target.closest("form");
-        if (!form) {
+        if (!form || !form.reportValidity()) {
             return;
         }
         this.form = form;
@@ -82,7 +93,7 @@ class Formulario {
         }
 
         this.dureza = form.querySelector('input[name="dureza"]')?.value ?? "";
-        this.descripcion = form.querySelector('textarea[name="descripcion"]')?.value.trim() ?? "";
+        this.descripcion = form.querySelector('textarea[name="descripcion"]')?.value.trim() || "Sin descripción";
         this.usuario = form.querySelector('input[name="usuario"]')?.value.trim() || "Anónimo";
 
         this.calificar();
@@ -98,7 +109,7 @@ class Formulario {
         }
 
         const parrafo = document.createElement("p");
-        parrafo.textContent = `${this.usuario} has obtenido ${this.puntuacion} puntos, la dureza que has asignado a la etapa es ${this.dureza} y tu descripción ${this.descripcion}`;
+        parrafo.textContent = `${this.usuario} has obtenido ${this.puntuacion} de 8 puntos, la dureza que has asignado a la etapa es ${this.dureza} y tu descripción ${this.descripcion}`;
 
         this.form.insertAdjacentElement("afterend", parrafo);
         this.parrafoResultado = parrafo;
