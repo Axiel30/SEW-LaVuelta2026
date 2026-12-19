@@ -11,11 +11,17 @@ class Buscador {
             imagenLupa.addEventListener("click", this.buscar.bind(this));
         }
 
-        const inputBusqueda = document.querySelector("search input");
+                const inputBusqueda = document.querySelector("search input");
         if (inputBusqueda) {
-            inputBusqueda.addEventListener("keypress", (event) => {
+            inputBusqueda.addEventListener("keydown", (event) => {
                 if (event.key === "Enter") {
                     this.buscar();
+                }
+            });
+
+            inputBusqueda.addEventListener("search", () => {
+                if (inputBusqueda.value.trim() === "") {
+                    this.limpiar_busqueda();
                 }
             });
         }

@@ -74,13 +74,12 @@ main p, main li {
 nav a[aria-current="page"],
 div:has(search) > a[aria-current="page"] {
     font-weight: bold;
-    text-decoration: underline;
 }
 
 /* Especificidad: 005 */
 header + div:has(search) + nav > ol {
     list-style: none;
-    font-size: 0.8em;
+    font-size: 0.95em;
 }
 
 /* Especificidad: 016 */
@@ -157,12 +156,6 @@ button[type="submit"] {
     cursor: pointer;
 }
 
-/* Especificidad: 012 */
-section > img[src*="openweathermap"] {
-    background-color: var(--color-principal);
-    color: var(--color-blanco);
-}
-
 /* Especificidad: 001 */
 search {
     border: 0.125em solid var(--color-principal);
@@ -189,4 +182,8 @@ mark {
 header mark, footer mark {
     background-color: var(--color-secundario);
     color: var(--color-negro);
+}
+
+section > img[src*="openweathermap"] {
+    background-color: var(--color-principal);
 }

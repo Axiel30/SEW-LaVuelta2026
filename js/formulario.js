@@ -72,7 +72,7 @@ class Formulario {
         }
 
         const tipoEtapa = form.querySelector('input[name="tipoEtapa"]:checked')?.value;
-        if (tipoEtapa === "Ondulada") {
+        if (tipoEtapa === "Media montaña") {
             this.puntuacion++;
         }
 

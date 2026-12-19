@@ -2,13 +2,15 @@
 
 /**
  * Clase CargadorKML
- * Carga un archivo KML mediante fetch(), procesa sus coordenadas y lo representa en un mapa dinámico con Leaflet.
+ * Carga el archivo etapa.kml mediante fetch(), procesa sus coordenadas y chinchetas
+ * y los representa en un mapa dinámico con Leaflet.
  */
 class CargadorKML {
     #ruta_kml;
     #xml;
     #puntos_kml;
     #salida;
+    #indicadores;
     #mapa;
 
     constructor(ruta_kml = "xml/etapa.kml") {
@@ -16,15 +18,16 @@ class CargadorKML {
         this.#xml = null;
         this.#puntos_kml = [];
         this.#salida = null;
+        this.#indicadores = [];
         this.#mapa = null;
     }
 
     /**
-     * Lee el archivo KML desde el servidor/máquina cliente utilizando fetch().
-     * Almacena el contenido en el atributo privado #xml e invoca procesarArchivoKML() e insertarCapaKML().
+     * Lee el archivo KML utilizando fetch() sin usar caché obsoleta,
+     * almacena el contenido en #xml e invoca procesarArchivoKML() e insertarCapaKML().
      */
     leerArchivoKML() {
-        return fetch(this.#ruta_kml)
+        return fetch(this.#ruta_kml, { cache: "no-cache" })
             .then((response) => {
                 if (!response.ok) {
                     throw new Error(`Error al cargar el archivo KML: ${response.status} ${response.statusText}`);
@@ -55,8 +58,9 @@ class CargadorKML {
     }
 
     /**
-     * Procesa el contenido XML del archivo KML utilizando DOMParser.
-     * Almacena todos los puntos en #puntos_kml y el punto de salida en #salida.
+     * Procesa el archivo KML con DOMParser.
+     * Guarda los puntos de la ruta en #puntos_kml, el punto de salida en #salida
+     * y todos los marcadores (con nombre si lo tienen, o vacíos si son anónimos) en #indicadores.
      */
     procesarArchivoKML() {
         if (!this.#xml) {
@@ -68,6 +72,7 @@ class CargadorKML {
 
         this.#puntos_kml = [];
         this.#salida = null;
+        this.#indicadores = [];
 
         if (kmlDoc.querySelector("parsererror")) {
             console.error("Error al analizar el archivo KML.");
@@ -75,30 +80,51 @@ class CargadorKML {
             return;
         }
 
-        // Extraer el punto de salida del primer Placemark con Point
         const placemarks = kmlDoc.getElementsByTagName("Placemark");
         for (let i = 0; i < placemarks.length; i++) {
             const point = placemarks[i].getElementsByTagName("Point")[0];
-            if (point) {
-                const coordElem = point.getElementsByTagName("coordinates")[0];
-                if (coordElem && coordElem.textContent) {
-                    const partes = coordElem.textContent.trim().split(",");
-                    const lon = parseFloat(partes[0]);
-                    const lat = parseFloat(partes[1]);
-                    if (!Number.isNaN(lat) && !Number.isNaN(lon)) {
-                        const nombreElem = placemarks[i].getElementsByTagName("name")[0];
-                        this.#salida = {
-                            lat: lat,
-                            lon: lon,
-                            nombre: nombreElem ? nombreElem.textContent.trim() : "Salida de la etapa"
-                        };
-                        break;
-                    }
-                }
+            if (!point) {
+                continue;
             }
+
+            const coordElem = point.getElementsByTagName("coordinates")[0];
+            if (!coordElem || !coordElem.textContent) {
+                continue;
+            }
+
+            const partes = coordElem.textContent.trim().split(",");
+            const lon = parseFloat(partes[0]);
+            const lat = parseFloat(partes[1]);
+            if (Number.isNaN(lat) || Number.isNaN(lon)) {
+                continue;
+            }
+
+            const nombreElem = placemarks[i].getElementsByTagName("name")[0];
+            const descElem = placemarks[i].getElementsByTagName("description")[0];
+            const styleElem = placemarks[i].getElementsByTagName("styleUrl")[0];
+
+            const nombre = nombreElem ? nombreElem.textContent.trim() : "";
+            const descripcion = descElem ? descElem.textContent.trim() : "";
+            const estilo = styleElem ? styleElem.textContent.trim().toLowerCase() : "#amarillo";
+            const descLower = descripcion.toLowerCase();
+
+            if (!this.#salida && (descLower.includes("salida") || estilo === "#rojo")) {
+                this.#salida = {
+                    lat: lat,
+                    lon: lon,
+                    nombre: nombre || "Salida"
+                };
+            }
+
+            this.#indicadores.push({
+                lat: lat,
+                lon: lon,
+                nombre: nombre,
+                descripcion: descripcion,
+                estilo: estilo
+            });
         }
 
-        // Extraer los puntos de la ruta completa desde LineString si existe; si no, desde los Point
         const lineStringCoords = kmlDoc.querySelector("LineString > coordinates");
         if (lineStringCoords && lineStringCoords.textContent) {
             const tuplas = lineStringCoords.textContent.trim().split(/\s+/);
@@ -111,14 +137,8 @@ class CargadorKML {
                 }
             });
         } else {
-            const coordsPuntos = kmlDoc.querySelectorAll("Point > coordinates");
-            coordsPuntos.forEach((coordElem) => {
-                const partes = coordElem.textContent.trim().split(",");
-                const lon = parseFloat(partes[0]);
-                const lat = parseFloat(partes[1]);
-                if (!Number.isNaN(lat) && !Number.isNaN(lon)) {
-                    this.#puntos_kml.push([lat, lon]);
-                }
+            this.#indicadores.forEach((ind) => {
+                this.#puntos_kml.push([ind.lat, ind.lon]);
             });
         }
 
@@ -132,8 +152,22 @@ class CargadorKML {
     }
 
     /**
-     * Inserta una sección con el encabezado "Mapa dinámico" y un <div> en etapa.html
-     * y dibuja sobre Leaflet el marcador de salida y la línea con el recorrido completo.
+     * Crea el icono de chincheta del color indicado.
+     */
+    #crearIconoChincheta(urlIcono) {
+        return L.icon({
+            iconUrl: urlIcono,
+            iconSize: [32, 32],
+            iconAnchor: [10, 31],
+            popupAnchor: [6, -28],
+            tooltipAnchor: [14, -18]
+        });
+    }
+
+    /**
+     * Inserta la sección "Mapa dinámico" y el <div> en etapa.html,
+     * dibuja la línea del recorrido y coloca las chinchetas mostrando el nombre
+     * en salida, meta, hitos y puntos con nombre (y sin nombre en los anónimos).
      */
     insertarCapaKML() {
         if (!this.#salida || this.#puntos_kml.length === 0) {
@@ -146,20 +180,16 @@ class CargadorKML {
             return;
         }
 
-        // Eliminar mapa previo si existiera para evitar duplicados
         $("main > section:has(h3:contains('Mapa dinámico'))").remove();
 
         const $seccionMapa = $("<section></section>");
         const $h3 = $("<h3></h3>").text("Mapa dinámico");
         const contenedorMapa = document.createElement("div");
 
-        $seccionMapa.append($h3);
-        $seccionMapa.append(contenedorMapa);
-
+        $seccionMapa.append($h3, contenedorMapa);
         $("main").append($seccionMapa);
 
-        // Inicializar mapa centrado en el punto de salida con zoom adecuado para ver el recorrido
-        const mapa = L.map(contenedorMapa).setView([this.#salida.lat, this.#salida.lon], 8);
+        const mapa = L.map(contenedorMapa).setView([this.#salida.lat, this.#salida.lon], 9);
         this.#mapa = mapa;
 
         L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -167,18 +197,44 @@ class CargadorKML {
             attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
         }).addTo(mapa);
 
-        // Marcador del punto de salida (contenido DOM seguro frente a inyección HTML)
-        const popupContenido = document.createElement("span");
-        popupContenido.textContent = `${this.#salida.nombre} (Salida)`;
-        L.marker([this.#salida.lat, this.#salida.lon])
-            .addTo(mapa)
-            .bindPopup(popupContenido);
-
-        // Línea visible conectando todos los puntos del archivo KML
+        // Línea de la ruta completa
         L.polyline(this.#puntos_kml, {
-            color: "#8A151B",
+            color: "#ff0000",
             weight: 4
         }).addTo(mapa);
+
+        // Chinchetas según los estilos del KML
+        const iconos = {
+            "#rojo":     this.#crearIconoChincheta("https://maps.google.com/mapfiles/kml/pushpin/red-pushpin.png"),
+            "#verde":    this.#crearIconoChincheta("https://maps.google.com/mapfiles/kml/pushpin/grn-pushpin.png"),
+            "#azul":     this.#crearIconoChincheta("https://maps.google.com/mapfiles/kml/pushpin/blue-pushpin.png"),
+            "#amarillo": this.#crearIconoChincheta("https://maps.google.com/mapfiles/kml/pushpin/ylw-pushpin.png")
+        };
+
+        this.#indicadores.forEach((punto) => {
+            const icono = iconos[punto.estilo] || iconos["#amarillo"];
+            const marcador = L.marker([punto.lat, punto.lon], {
+                icon: icono,
+                alt: punto.nombre || "Punto anónimo del recorrido"
+            }).addTo(mapa);
+
+            // Si el punto tiene nombre (salida, meta, hitos o localidades con nombre), mostrarlo
+            if (punto.nombre) {
+                marcador.bindTooltip(punto.nombre, {
+                    permanent: true,
+                    direction: "right"
+                });
+
+                const textoPopup = punto.descripcion
+                    ? `${punto.nombre} (${punto.descripcion})`
+                    : punto.nombre;
+                const popupSpan = document.createElement("span");
+                popupSpan.textContent = textoPopup;
+                marcador.bindPopup(popupSpan);
+            }
+        });
+
+        setTimeout(() => mapa.invalidateSize(), 0);
     }
 }
 

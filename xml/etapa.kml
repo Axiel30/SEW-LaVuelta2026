@@ -1,279 +1,345 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <kml xmlns="http://www.opengis.net/kml/2.2">
-<Document>
-  <name>Planimetría de la Etapa</name>
-  <Style id="rojo"><IconStyle><color>ff0000ff</color><Icon><href>http://maps.google.com/mapfiles/kml/shapes/placemark_circle.png</href></Icon></IconStyle></Style>
-  <Style id="verde"><IconStyle><color>ff00ff00</color><Icon><href>http://maps.google.com/mapfiles/kml/shapes/placemark_circle.png</href></Icon></IconStyle></Style>
-  <Style id="azul"><IconStyle><color>ffff0000</color><Icon><href>http://maps.google.com/mapfiles/kml/shapes/placemark_circle.png</href></Icon></IconStyle></Style>
-  <Style id="amarillo"><IconStyle><color>ff00ffff</color><Icon><href>http://maps.google.com/mapfiles/kml/shapes/placemark_circle.png</href></Icon></IconStyle></Style>
-  <Style id="linea"><LineStyle><color>ff0000ff</color><width>4</width></LineStyle></Style>
-  <Placemark>
-    <name>Cortegana</name>
-    <description>Salida de la etapa</description>
-    <styleUrl>#rojo</styleUrl>
-    <Point>
-      <altitudeMode>clampToGround</altitudeMode>
-      <coordinates>-6.837,37.915,612.0</coordinates>
-    </Point>
-  </Placemark>
-  <Placemark>
-    <name>Villarrasa</name>
-    <description>Sprint intermedio bonificado</description>
-    <styleUrl>#azul</styleUrl>
-    <Point>
-      <altitudeMode>clampToGround</altitudeMode>
-      <coordinates>-6.606,37.388,73.0</coordinates>
-    </Point>
-  </Placemark>
-  <Placemark>
-    <name>Fuenteheridos</name>
-    <description>Trayecto de etapa</description>
-    <styleUrl>#amarillo</styleUrl>
-    <Point>
-      <altitudeMode>clampToGround</altitudeMode>
-      <coordinates>-6.662,37.904,733.0</coordinates>
-    </Point>
-  </Placemark>
-  <Placemark>
-    <name>Aracena</name>
-    <description>Trayecto de etapa</description>
-    <styleUrl>#amarillo</styleUrl>
-    <Point>
-      <altitudeMode>clampToGround</altitudeMode>
-      <coordinates>-6.561,37.891,714.0</coordinates>
-    </Point>
-  </Placemark>
-  <Placemark>
-    <name>Minas de Riotinto</name>
-    <description>Trayecto de etapa</description>
-    <styleUrl>#amarillo</styleUrl>
-    <Point>
-      <altitudeMode>clampToGround</altitudeMode>
-      <coordinates>-6.594,37.694,422.0</coordinates>
-    </Point>
-  </Placemark>
-  <Placemark>
-    <name>La Palma del Condado</name>
-    <description>Trayecto de etapa</description>
-    <styleUrl>#amarillo</styleUrl>
-    <Point>
-      <altitudeMode>clampToGround</altitudeMode>
-      <coordinates>-6.552,37.386,81.0</coordinates>
-    </Point>
-  </Placemark>
-  <Placemark>
-    <name>Lucena del Puerto</name>
-    <description>Trayecto de etapa</description>
-    <styleUrl>#amarillo</styleUrl>
-    <Point>
-      <altitudeMode>clampToGround</altitudeMode>
-      <coordinates>-6.729,37.304,89.0</coordinates>
-    </Point>
-  </Placemark>
-  <Placemark>
-    <name>Moguer</name>
-    <description>Trayecto de etapa</description>
-    <styleUrl>#amarillo</styleUrl>
-    <Point>
-      <altitudeMode>clampToGround</altitudeMode>
-      <coordinates>-6.838,37.274,56.0</coordinates>
-    </Point>
-  </Placemark>
-  <Placemark>
-    <name>Palos de la Frontera</name>
-    <description>Trayecto de etapa</description>
-    <styleUrl>#amarillo</styleUrl>
-    <Point>
-      <altitudeMode>clampToGround</altitudeMode>
-      <coordinates>-6.893,37.228,10.0</coordinates>
-    </Point>
-  </Placemark>
-  <Placemark>
-    <description>Trayecto de etapa</description>
-    <styleUrl>#amarillo</styleUrl>
-    <Point>
-      <altitudeMode>clampToGround</altitudeMode>
-      <coordinates>-6.800,37.910,530.0</coordinates>
-    </Point>
-  </Placemark>
-  <Placemark>
-    <description>Trayecto de etapa</description>
-    <styleUrl>#amarillo</styleUrl>
-    <Point>
-      <altitudeMode>clampToGround</altitudeMode>
-      <coordinates>-6.705,37.904,800.0</coordinates>
-    </Point>
-  </Placemark>
-  <Placemark>
-    <description>Trayecto de etapa</description>
-    <styleUrl>#amarillo</styleUrl>
-    <Point>
-      <altitudeMode>clampToGround</altitudeMode>
-      <coordinates>-6.650,37.895,700.0</coordinates>
-    </Point>
-  </Placemark>
-  <Placemark>
-    <description>Trayecto de etapa</description>
-    <styleUrl>#amarillo</styleUrl>
-    <Point>
-      <altitudeMode>clampToGround</altitudeMode>
-      <coordinates>-6.500,37.850,550.0</coordinates>
-    </Point>
-  </Placemark>
-  <Placemark>
-    <description>Trayecto de etapa</description>
-    <styleUrl>#amarillo</styleUrl>
-    <Point>
-      <altitudeMode>clampToGround</altitudeMode>
-      <coordinates>-6.480,37.820,320.0</coordinates>
-    </Point>
-  </Placemark>
-  <Placemark>
-    <description>Trayecto de etapa</description>
-    <styleUrl>#amarillo</styleUrl>
-    <Point>
-      <altitudeMode>clampToGround</altitudeMode>
-      <coordinates>-6.520,37.780,550.0</coordinates>
-    </Point>
-  </Placemark>
-  <Placemark>
-    <description>Trayecto de etapa</description>
-    <styleUrl>#amarillo</styleUrl>
-    <Point>
-      <altitudeMode>clampToGround</altitudeMode>
-      <coordinates>-6.550,37.750,380.0</coordinates>
-    </Point>
-  </Placemark>
-  <Placemark>
-    <description>Trayecto de etapa</description>
-    <styleUrl>#amarillo</styleUrl>
-    <Point>
-      <altitudeMode>clampToGround</altitudeMode>
-      <coordinates>-6.600,37.650,300.0</coordinates>
-    </Point>
-  </Placemark>
-  <Placemark>
-    <description>Trayecto de etapa</description>
-    <styleUrl>#amarillo</styleUrl>
-    <Point>
-      <altitudeMode>clampToGround</altitudeMode>
-      <coordinates>-6.610,37.600,200.0</coordinates>
-    </Point>
-  </Placemark>
-  <Placemark>
-    <description>Trayecto de etapa</description>
-    <styleUrl>#amarillo</styleUrl>
-    <Point>
-      <altitudeMode>clampToGround</altitudeMode>
-      <coordinates>-6.620,37.550,350.0</coordinates>
-    </Point>
-  </Placemark>
-  <Placemark>
-    <description>Trayecto de etapa</description>
-    <styleUrl>#amarillo</styleUrl>
-    <Point>
-      <altitudeMode>clampToGround</altitudeMode>
-      <coordinates>-6.600,37.500,120.0</coordinates>
-    </Point>
-  </Placemark>
-  <Placemark>
-    <description>Trayecto de etapa</description>
-    <styleUrl>#amarillo</styleUrl>
-    <Point>
-      <altitudeMode>clampToGround</altitudeMode>
-      <coordinates>-6.580,37.450,320.0</coordinates>
-    </Point>
-  </Placemark>
-  <Placemark>
-    <description>Trayecto de etapa</description>
-    <styleUrl>#amarillo</styleUrl>
-    <Point>
-      <altitudeMode>clampToGround</altitudeMode>
-      <coordinates>-6.560,37.420,110.0</coordinates>
-    </Point>
-  </Placemark>
-  <Placemark>
-    <description>Trayecto de etapa</description>
-    <styleUrl>#amarillo</styleUrl>
-    <Point>
-      <altitudeMode>clampToGround</altitudeMode>
-      <coordinates>-6.555,37.400,80.0</coordinates>
-    </Point>
-  </Placemark>
-  <Placemark>
-    <description>Trayecto de etapa</description>
-    <styleUrl>#amarillo</styleUrl>
-    <Point>
-      <altitudeMode>clampToGround</altitudeMode>
-      <coordinates>-6.645,37.365,50.0</coordinates>
-    </Point>
-  </Placemark>
-  <Placemark>
-    <description>Trayecto de etapa</description>
-    <styleUrl>#amarillo</styleUrl>
-    <Point>
-      <altitudeMode>clampToGround</altitudeMode>
-      <coordinates>-6.695,37.328,125.0</coordinates>
-    </Point>
-  </Placemark>
-  <Placemark>
-    <description>Trayecto de etapa</description>
-    <styleUrl>#amarillo</styleUrl>
-    <Point>
-      <altitudeMode>clampToGround</altitudeMode>
-      <coordinates>-6.780,37.300,10.0</coordinates>
-    </Point>
-  </Placemark>
-  <Placemark>
-    <description>Trayecto de etapa</description>
-    <styleUrl>#amarillo</styleUrl>
-    <Point>
-      <altitudeMode>clampToGround</altitudeMode>
-      <coordinates>-6.860,37.250,15.0</coordinates>
-    </Point>
-  </Placemark>
-  <Placemark>
-    <description>Trayecto de etapa</description>
-    <styleUrl>#amarillo</styleUrl>
-    <Point>
-      <altitudeMode>clampToGround</altitudeMode>
-      <coordinates>-6.900,37.210,35.0</coordinates>
-    </Point>
-  </Placemark>
-  <Placemark>
-    <description>Trayecto de etapa</description>
-    <styleUrl>#amarillo</styleUrl>
-    <Point>
-      <altitudeMode>clampToGround</altitudeMode>
-      <coordinates>-6.901,37.205,10.0</coordinates>
-    </Point>
-  </Placemark>
-  <Placemark>
-    <description>Trayecto de etapa</description>
-    <styleUrl>#amarillo</styleUrl>
-    <Point>
-      <altitudeMode>clampToGround</altitudeMode>
-      <coordinates>-6.902,37.200,20.0</coordinates>
-    </Point>
-  </Placemark>
-  <Placemark>
-    <name>La Rábida. Palos de la Frontera</name>
-    <description>Meta de la etapa</description>
-    <styleUrl>#rojo</styleUrl>
-    <Point>
-      <altitudeMode>clampToGround</altitudeMode>
-      <coordinates>-6.903,37.195,8.0</coordinates>
-    </Point>
-  </Placemark>
-  <Placemark>
-    <name>Planimetría (Ruta completa)</name>
-    <styleUrl>#linea</styleUrl>
-    <LineString>
-      <extrude>1</extrude>
-      <tessellate>1</tessellate>
-      <altitudeMode>clampToGround</altitudeMode>
-      <coordinates>-6.837,37.915,612.0 -6.800,37.910,530.0 -6.705,37.904,800.0 -6.662,37.904,733.0 -6.650,37.895,700.0 -6.561,37.891,714.0 -6.500,37.850,550.0 -6.480,37.820,320.0 -6.520,37.780,550.0 -6.550,37.750,380.0 -6.594,37.694,422.0 -6.600,37.650,300.0 -6.610,37.600,200.0 -6.620,37.550,350.0 -6.600,37.500,120.0 -6.580,37.450,320.0 -6.560,37.420,110.0 -6.555,37.400,80.0 -6.552,37.386,81.0 -6.606,37.388,73.0 -6.645,37.365,50.0 -6.695,37.328,125.0 -6.729,37.304,89.0 -6.780,37.300,10.0 -6.838,37.274,56.0 -6.860,37.250,15.0 -6.893,37.228,10.0 -6.900,37.210,35.0 -6.901,37.205,10.0 -6.902,37.200,20.0 -6.903,37.195,8.0</coordinates>
-    </LineString>
-  </Placemark>
-</Document>
+  <Document>
+    <name>Planimetría de la Etapa</name>
+    <Style id="rojo">
+      <IconStyle>
+        <scale>1.1</scale>
+        <Icon>
+          <href>http://maps.google.com/mapfiles/kml/pushpin/red-pushpin.png</href>
+        </Icon>
+        <hotSpot x="20" y="2" xunits="pixels" yunits="pixels" />
+      </IconStyle>
+    </Style>
+    <Style id="verde">
+      <IconStyle>
+        <scale>1.1</scale>
+        <Icon>
+          <href>http://maps.google.com/mapfiles/kml/pushpin/grn-pushpin.png</href>
+        </Icon>
+        <hotSpot x="20" y="2" xunits="pixels" yunits="pixels" />
+      </IconStyle>
+    </Style>
+    <Style id="azul">
+      <IconStyle>
+        <scale>1.1</scale>
+        <Icon>
+          <href>http://maps.google.com/mapfiles/kml/pushpin/blue-pushpin.png</href>
+        </Icon>
+        <hotSpot x="20" y="2" xunits="pixels" yunits="pixels" />
+      </IconStyle>
+    </Style>
+    <Style id="amarillo">
+      <IconStyle>
+        <scale>1.1</scale>
+        <Icon>
+          <href>http://maps.google.com/mapfiles/kml/pushpin/ylw-pushpin.png</href>
+        </Icon>
+        <hotSpot x="20" y="2" xunits="pixels" yunits="pixels" />
+      </IconStyle>
+    </Style>
+    <Placemark>
+      <name>Cortegana</name>
+      <description>Salida de la etapa</description>
+      <styleUrl>#rojo</styleUrl>
+      <Point>
+        <coordinates>-6.837,37.915,612.0</coordinates>
+        <altitudeMode>clampToGround</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Villarrasa</name>
+      <description>Sprint intermedio bonificado</description>
+      <styleUrl>#azul</styleUrl>
+      <Point>
+        <coordinates>-6.606,37.388,73.0</coordinates>
+        <altitudeMode>clampToGround</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Fuenteheridos</name>
+      <description>Localidad de paso</description>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <coordinates>-6.662,37.904,733.0</coordinates>
+        <altitudeMode>clampToGround</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Aracena</name>
+      <description>Localidad de paso</description>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <coordinates>-6.561,37.891,714.0</coordinates>
+        <altitudeMode>clampToGround</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Minas de Riotinto</name>
+      <description>Localidad de paso</description>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <coordinates>-6.594,37.694,422.0</coordinates>
+        <altitudeMode>clampToGround</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>La Palma del Condado</name>
+      <description>Localidad de paso</description>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <coordinates>-6.552,37.386,81.0</coordinates>
+        <altitudeMode>clampToGround</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Lucena del Puerto</name>
+      <description>Localidad de paso</description>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <coordinates>-6.729,37.304,89.0</coordinates>
+        <altitudeMode>clampToGround</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Moguer</name>
+      <description>Localidad de paso</description>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <coordinates>-6.838,37.274,56.0</coordinates>
+        <altitudeMode>clampToGround</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Palos de la Frontera</name>
+      <description>Localidad de paso</description>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <coordinates>-6.893,37.228,10.0</coordinates>
+        <altitudeMode>clampToGround</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <description>Punto anónimo</description>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <coordinates>-6.800,37.910,530.0</coordinates>
+        <altitudeMode>clampToGround</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <description>Punto anónimo</description>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <coordinates>-6.705,37.904,800.0</coordinates>
+        <altitudeMode>clampToGround</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <description>Punto anónimo</description>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <coordinates>-6.650,37.895,700.0</coordinates>
+        <altitudeMode>clampToGround</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <description>Punto anónimo</description>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <coordinates>-6.500,37.850,550.0</coordinates>
+        <altitudeMode>clampToGround</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <description>Punto anónimo</description>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <coordinates>-6.480,37.820,320.0</coordinates>
+        <altitudeMode>clampToGround</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <description>Punto anónimo</description>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <coordinates>-6.520,37.780,550.0</coordinates>
+        <altitudeMode>clampToGround</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <description>Punto anónimo</description>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <coordinates>-6.550,37.750,380.0</coordinates>
+        <altitudeMode>clampToGround</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <description>Punto anónimo</description>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <coordinates>-6.600,37.650,300.0</coordinates>
+        <altitudeMode>clampToGround</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <description>Punto anónimo</description>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <coordinates>-6.610,37.600,200.0</coordinates>
+        <altitudeMode>clampToGround</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <description>Punto anónimo</description>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <coordinates>-6.620,37.550,350.0</coordinates>
+        <altitudeMode>clampToGround</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <description>Punto anónimo</description>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <coordinates>-6.600,37.500,120.0</coordinates>
+        <altitudeMode>clampToGround</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <description>Punto anónimo</description>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <coordinates>-6.580,37.450,320.0</coordinates>
+        <altitudeMode>clampToGround</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <description>Punto anónimo</description>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <coordinates>-6.560,37.420,110.0</coordinates>
+        <altitudeMode>clampToGround</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <description>Punto anónimo</description>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <coordinates>-6.555,37.400,80.0</coordinates>
+        <altitudeMode>clampToGround</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <description>Punto anónimo</description>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <coordinates>-6.645,37.365,50.0</coordinates>
+        <altitudeMode>clampToGround</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <description>Punto anónimo</description>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <coordinates>-6.695,37.328,125.0</coordinates>
+        <altitudeMode>clampToGround</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <description>Punto anónimo</description>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <coordinates>-6.780,37.300,10.0</coordinates>
+        <altitudeMode>clampToGround</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <description>Punto anónimo</description>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <coordinates>-6.860,37.250,15.0</coordinates>
+        <altitudeMode>clampToGround</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <description>Punto anónimo</description>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <coordinates>-6.900,37.210,35.0</coordinates>
+        <altitudeMode>clampToGround</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <description>Punto anónimo</description>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <coordinates>-6.901,37.205,10.0</coordinates>
+        <altitudeMode>clampToGround</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <description>Punto anónimo</description>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <coordinates>-6.902,37.200,20.0</coordinates>
+        <altitudeMode>clampToGround</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>La Rábida. Palos de la Frontera</name>
+      <description>Meta de la etapa</description>
+      <styleUrl>#rojo</styleUrl>
+      <Point>
+        <coordinates>-6.903,37.195,8.0</coordinates>
+        <altitudeMode>clampToGround</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Planimetría (Ruta completa)</name>
+      <LineString>
+        <extrude>1</extrude>
+        <tessellate>1</tessellate>
+        <coordinates>-6.837,37.915,612.0
+-6.800,37.910,530.0
+-6.705,37.904,800.0
+-6.662,37.904,733.0
+-6.650,37.895,700.0
+-6.561,37.891,714.0
+-6.500,37.850,550.0
+-6.480,37.820,320.0
+-6.520,37.780,550.0
+-6.550,37.750,380.0
+-6.594,37.694,422.0
+-6.600,37.650,300.0
+-6.610,37.600,200.0
+-6.620,37.550,350.0
+-6.600,37.500,120.0
+-6.580,37.450,320.0
+-6.560,37.420,110.0
+-6.555,37.400,80.0
+-6.552,37.386,81.0
+-6.606,37.388,73.0
+-6.645,37.365,50.0
+-6.695,37.328,125.0
+-6.729,37.304,89.0
+-6.780,37.300,10.0
+-6.838,37.274,56.0
+-6.860,37.250,15.0
+-6.893,37.228,10.0
+-6.900,37.210,35.0
+-6.901,37.205,10.0
+-6.902,37.200,20.0
+-6.903,37.195,8.0</coordinates>
+        <altitudeMode>clampToGround</altitudeMode>
+      </LineString>
+      <Style>
+        <LineStyle>
+          <color>ff0000ff</color>
+          <width>4</width>
+        </LineStyle>
+      </Style>
+    </Placemark>
+  </Document>
 </kml>

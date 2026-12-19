@@ -24,6 +24,10 @@ class Menu {
 
         this.boton.textContent = estaAbierto ? "x" : "☰";
         this.boton.setAttribute("aria-expanded", estaAbierto ? "true" : "false");
+        this.boton.setAttribute(
+            "aria-label",
+            estaAbierto ? "Cerrar menú de navegación" : "Abrir menú de navegación"
+        );
     }
 }
 

@@ -12,7 +12,7 @@
         <tiempo_ganador>3:56:33</tiempo_ganador>
         <velocidad_media unidades="km/h">45.935</velocidad_media>
         <desnivel_acumulado unidades="m">2256</desnivel_acumulado>
-        <tipo_etapa>Ondulada</tipo_etapa>
+        <tipo_etapa>Media Montaña</tipo_etapa>
     </datos_etapa>
 
     <!-- Trayecto y Localizaciones Geográficas (Puntos de Salida y Meta) -->
@@ -48,7 +48,7 @@
         </hito>
     </hitos_etapa>
 
-    <!-- Puntos anónimos para mejorar la precisión del trayecto (incluyendo localidades de paso con nombre) -->
+    <!-- Puntos anónimos para mejorar la precisión del trayecto -->
     <puntos_trayecto_anonimos>
         <!-- Localidades de paso con nombre -->
         <punto_anonimo>
@@ -60,6 +60,7 @@
             </georreferenciacion>
             <distancia_salida unidades="km">21.9</distancia_salida>
         </punto_anonimo>
+
         <punto_anonimo>
             <nombre>Aracena</nombre>
             <georreferenciacion>
@@ -69,6 +70,7 @@
             </georreferenciacion>
             <distancia_salida unidades="km">31.4</distancia_salida>
         </punto_anonimo>
+
         <punto_anonimo>
             <nombre>Minas de Riotinto</nombre>
             <georreferenciacion>
@@ -78,6 +80,7 @@
             </georreferenciacion>
             <distancia_salida unidades="km">63.1</distancia_salida>
         </punto_anonimo>
+
         <punto_anonimo>
             <nombre>La Palma del Condado</nombre>
             <georreferenciacion>
@@ -87,6 +90,7 @@
             </georreferenciacion>
             <distancia_salida unidades="km">111.0</distancia_salida>
         </punto_anonimo>
+
         <punto_anonimo>
             <nombre>Lucena del Puerto</nombre>
             <georreferenciacion>
@@ -96,6 +100,7 @@
             </georreferenciacion>
             <distancia_salida unidades="km">136.0</distancia_salida>
         </punto_anonimo>
+
         <punto_anonimo>
             <nombre>Moguer</nombre>
             <georreferenciacion>
@@ -105,6 +110,7 @@
             </georreferenciacion>
             <distancia_salida unidades="km">147.2</distancia_salida>
         </punto_anonimo>
+
         <punto_anonimo>
             <nombre>Palos de la Frontera</nombre>
             <georreferenciacion>
@@ -114,7 +120,7 @@
             </georreferenciacion>
             <distancia_salida unidades="km">155.4</distancia_salida>
         </punto_anonimo>
-        <!-- Tramo hasta Fuenteheridos -->
+
         <punto_anonimo>
             <georreferenciacion>
                 <longitud unidades="grados decimales">-6.800</longitud>
@@ -123,6 +129,7 @@
             </georreferenciacion>
             <distancia_salida unidades="km">7.0</distancia_salida>
         </punto_anonimo>
+
         <punto_anonimo>
             <georreferenciacion>
                 <longitud unidades="grados decimales">-6.705</longitud>
@@ -132,7 +139,6 @@
             <distancia_salida unidades="km">19.0</distancia_salida>
         </punto_anonimo>
 
-        <!-- Tramo Aracena y Minas de Riotinto -->
         <punto_anonimo>
             <georreferenciacion>
                 <longitud unidades="grados decimales">-6.650</longitud>
@@ -141,6 +147,7 @@
             </georreferenciacion>
             <distancia_salida unidades="km">28.0</distancia_salida>
         </punto_anonimo>
+
         <punto_anonimo>
             <georreferenciacion>
                 <longitud unidades="grados decimales">-6.500</longitud>
@@ -149,6 +156,7 @@
             </georreferenciacion>
             <distancia_salida unidades="km">40.0</distancia_salida>
         </punto_anonimo>
+
         <punto_anonimo>
             <georreferenciacion>
                 <longitud unidades="grados decimales">-6.480</longitud>
@@ -157,6 +165,7 @@
             </georreferenciacion>
             <distancia_salida unidades="km">47.0</distancia_salida>
         </punto_anonimo>
+
         <punto_anonimo>
             <georreferenciacion>
                 <longitud unidades="grados decimales">-6.520</longitud>
@@ -165,6 +174,7 @@
             </georreferenciacion>
             <distancia_salida unidades="km">53.0</distancia_salida>
         </punto_anonimo>
+
         <punto_anonimo>
             <georreferenciacion>
                 <longitud unidades="grados decimales">-6.550</longitud>
@@ -174,7 +184,6 @@
             <distancia_salida unidades="km">58.0</distancia_salida>
         </punto_anonimo>
 
-        <!-- Caídas abruptas hacia La Palma del Condado -->
         <punto_anonimo>
             <georreferenciacion>
                 <longitud unidades="grados decimales">-6.600</longitud>
@@ -183,6 +192,7 @@
             </georreferenciacion>
             <distancia_salida unidades="km">68.0</distancia_salida>
         </punto_anonimo>
+
         <punto_anonimo>
             <georreferenciacion>
                 <longitud unidades="grados decimales">-6.610</longitud>
@@ -191,6 +201,7 @@
             </georreferenciacion>
             <distancia_salida unidades="km">74.0</distancia_salida>
         </punto_anonimo>
+
         <punto_anonimo>
             <georreferenciacion>
                 <longitud unidades="grados decimales">-6.620</longitud>
@@ -199,6 +210,7 @@
             </georreferenciacion>
             <distancia_salida unidades="km">78.0</distancia_salida>
         </punto_anonimo>
+
         <punto_anonimo>
             <georreferenciacion>
                 <longitud unidades="grados decimales">-6.600</longitud>
@@ -207,6 +219,7 @@
             </georreferenciacion>
             <distancia_salida unidades="km">85.0</distancia_salida>
         </punto_anonimo>
+
         <punto_anonimo>
             <georreferenciacion>
                 <longitud unidades="grados decimales">-6.580</longitud>
@@ -215,6 +228,7 @@
             </georreferenciacion>
             <distancia_salida unidades="km">92.0</distancia_salida>
         </punto_anonimo>
+
         <punto_anonimo>
             <georreferenciacion>
                 <longitud unidades="grados decimales">-6.560</longitud>
@@ -223,6 +237,7 @@
             </georreferenciacion>
             <distancia_salida unidades="km">100.0</distancia_salida>
         </punto_anonimo>
+
         <punto_anonimo>
             <georreferenciacion>
                 <longitud unidades="grados decimales">-6.555</longitud>
@@ -232,7 +247,6 @@
             <distancia_salida unidades="km">105.0</distancia_salida>
         </punto_anonimo>
 
-        <!-- Tramos llanos y repechos finales hacia la meta -->
         <punto_anonimo>
             <georreferenciacion>
                 <longitud unidades="grados decimales">-6.645</longitud>
@@ -241,6 +255,7 @@
             </georreferenciacion>
             <distancia_salida unidades="km">120.0</distancia_salida>
         </punto_anonimo>
+
         <punto_anonimo>
             <georreferenciacion>
                 <longitud unidades="grados decimales">-6.695</longitud>
@@ -249,6 +264,7 @@
             </georreferenciacion>
             <distancia_salida unidades="km">128.0</distancia_salida>
         </punto_anonimo>
+
         <punto_anonimo>
             <georreferenciacion>
                 <longitud unidades="grados decimales">-6.780</longitud>
@@ -257,6 +273,7 @@
             </georreferenciacion>
             <distancia_salida unidades="km">142.0</distancia_salida>
         </punto_anonimo>
+
         <punto_anonimo>
             <georreferenciacion>
                 <longitud unidades="grados decimales">-6.860</longitud>
@@ -265,6 +282,7 @@
             </georreferenciacion>
             <distancia_salida unidades="km">153.0</distancia_salida>
         </punto_anonimo>
+
         <punto_anonimo>
             <georreferenciacion>
                 <longitud unidades="grados decimales">-6.900</longitud>
@@ -273,6 +291,7 @@
             </georreferenciacion>
             <distancia_salida unidades="km">165.0</distancia_salida>
         </punto_anonimo>
+
         <punto_anonimo>
             <georreferenciacion>
                 <longitud unidades="grados decimales">-6.901</longitud>
@@ -281,6 +300,7 @@
             </georreferenciacion>
             <distancia_salida unidades="km">175.0</distancia_salida>
         </punto_anonimo>
+
         <punto_anonimo>
             <georreferenciacion>
                 <longitud unidades="grados decimales">-6.902</longitud>

@@ -51,7 +51,7 @@ class Ciudad {
     }
 
     /**
-     * Tarea 3: Obtener los datos meteorológicos del punto de salida para el día actual.
+     * Obtener los datos meteorológicos del punto de salida para el día actual.
      * Realiza una llamada AJAX a través de jQuery al servicio web OpenWeatherMap
      * para obtener una respuesta en formato XML con el tiempo actual en la ciudad de salida.
      */
@@ -75,36 +75,16 @@ class Ciudad {
             error: (jqXHR, textStatus, errorThrown) => {
                 console.error("Error al obtener datos meteorológicos de OpenWeatherMap:", textStatus, errorThrown);
 
-                // XML de respaldo para garantizar la visualización y validación si la clave no está activa o se prueba sin red
-                const fallbackXMLString = `<?xml version="1.0" encoding="UTF-8"?>
-<current>
-  <city id="2519216" name="${this.nombre}">
-    <coord lon="${this.coordenadas.lon}" lat="${this.coordenadas.lat}"/>
-    <country>${codigoPais}</country>
-    <sun rise="2026-11-19T07:45:00" set="2026-11-19T18:15:00"/>
-  </city>
-  <temperature value="18.5" min="12.0" max="21.0" unit="celsius"/>
-  <feels_like value="17.8" unit="celsius"/>
-  <humidity value="65" unit="%"/>
-  <pressure value="1018" unit="hPa"/>
-  <wind>
-    <speed value="3.6" unit="m/s" name="Brisa suave"/>
-    <direction value="210" code="SO" name="Suroeste"/>
-  </wind>
-  <clouds value="20" name="pocas nubes"/>
-  <weather number="801" value="algo de nubes" icon="02d"/>
-  <lastupdate value="2026-11-19T11:00:00"/>
-</current>`;
-                const parser = new DOMParser();
-                const fallbackXML = parser.parseFromString(fallbackXMLString, "application/xml");
-                this.datosXML = fallbackXML;
-                this.procesarXML(fallbackXML);
+                const $seccionError = $("<section></section>")
+                    .append($("<h3></h3>").text("El tiempo meteorológico hoy"))
+                    .append($("<p></p>").text("No se han podido obtener los datos meteorológicos en este momento."));
+                $("main").append($seccionError);
             }
         });
     }
 
     /**
-     * Tareas 4 y 5: Procesar la información del objeto XML y añadirla al documento meteorologia.html
+     * Procesar la información del objeto XML y añadirla al documento meteorologia.html
      * Extrae: temperatura actual, sensación térmica, humedad, presión atmosférica,
      * velocidad y dirección del viento, horas de salida y puesta del sol, e icono del tiempo.
      * Crea un elemento <section> con <h3>, <img> y <ul>.
@@ -206,10 +186,6 @@ class Ciudad {
     }
 }
 
-// =======================================================================
-// TAREA 5 (Práctica anterior) y llamada meteorología:
-// =======================================================================
-
 // 1. Crear el objeto de la clase Ciudad (Datos basados en el XML)
 const ciudadSalida = new Ciudad("Cortegana", "España", "Corteganés");
 
@@ -256,5 +232,5 @@ if (h2Meteorologia) {
 // 8. Invocar al método para añadir las coordenadas
 ciudadSalida.escribeCoordenadas();
 
-// 9. Ejercicio 2: Invocar al método para obtener y mostrar la información meteorológica
+// 9. Invocar al método para obtener y mostrar la información meteorológica
 ciudadSalida.getMeteorologia();

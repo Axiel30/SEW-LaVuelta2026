@@ -7,7 +7,7 @@
  */
 class Noticias {
     /**
-     * Tarea 3: El constructor debe inicializar los siguientes atributos:
+     * El constructor debe inicializar los siguientes atributos:
      * - busqueda: término de búsqueda en la llamada a TheNewsAPI
      * - url: parte fija de la URL de la API de TheNewsApi
      */
@@ -20,7 +20,7 @@ class Noticias {
     }
 
     /**
-     * Tarea 4: Realiza una llamada al servicio web de noticias utilizando fetch().
+     * Realiza una llamada al servicio web de noticias utilizando fetch().
      * Devuelve un objeto Promise del que se obtiene la información en formato JSON.
      */
     buscar() {
@@ -39,16 +39,23 @@ class Noticias {
             })
             .catch((error) => {
                 console.error("Error al obtener las noticias de TheNewsApi:", error);
-                // Si la clave no está configurada, se sobrepasa el límite gratuito o falla la red,
-                // se proporcionan datos representativos de contingencia para garantizar la visualización
-                const fallbackJSON = this.obtenerNoticiasFallback();
-                this.procesarInformacion(fallbackJSON);
-                return fallbackJSON;
+
+                $("main > section:has(h3:contains('Noticias'))").remove();
+                const $seccionError = $("<section></section>")
+                    .append($("<h3></h3>").text("Noticias"))
+                    .append($("<p></p>").text("No se han podido obtener las noticias en este momento."));
+
+                const $carrusel = $("main > article:has(h2:contains('Instantáneas de LaVuelta'))");
+                if ($carrusel.length > 0) {
+                    $carrusel.after($seccionError);
+                } else {
+                    $("main").append($seccionError);
+                }
             });
     }
 
     /**
-     * Tarea 5 y 6: Procesa la información del objeto JSON y añade los elementos HTML a index.html.
+     * Procesa la información del objeto JSON y añade los elementos HTML a index.html.
      * Crea una sección con título "Noticias" después del carrusel de imágenes,
      * incorporando para cada noticia: titular (h4), entradilla (p) y enlace a la fuente (a).
      */
@@ -100,35 +107,6 @@ class Noticias {
         } else {
             $("main").append($seccion);
         }
-    }
-
-    /**
-     * Datos de contingencia sobre Soudal Quick-Step y La Vuelta 2026
-     * para entornos de pruebas o cuando no se dispone de una API Key activa.
-     */
-    obtenerNoticiasFallback() {
-        return {
-            data: [
-                {
-                    title: "Soudal Quick-Step confirma su alineación para La Vuelta Ciclista a España 2026",
-                    description: "El equipo belga Soudal Quick-Step presenta una potente escuadra liderada por jóvenes talentos como Gianmarco Garofoli, con el objetivo de disputar las etapas clave y la clasificación general.",
-                    url: "https://www.lavuelta.es/es/equipo/SOQ/soudal-quick-step",
-                    source: "lavuelta.es"
-                },
-                {
-                    title: "Gran rendimiento del Soudal Quick-Step en las etapas de montaña",
-                    description: "Los corredores del Soudal Quick-Step demostraron una sólida estrategia de equipo en los puertos de montaña de la presente edición, manteniéndose en los puestos de privilegio del pelotón.",
-                    url: "https://www.lavuelta.es/es/",
-                    source: "ciclismoafondo.es"
-                },
-                {
-                    title: "Gianmarco Garofoli brilla con el maillot de Soudal Quick-Step",
-                    description: "El corredor italiano de 23 años protagonizó la escapada del día y sumó valiosos puntos para el equipo en la clasificación por escuadras de la ronda española.",
-                    url: "https://www.soudal-quickstepteam.com/",
-                    source: "soudal-quickstepteam.com"
-                }
-            ]
-        };
     }
 }
 
