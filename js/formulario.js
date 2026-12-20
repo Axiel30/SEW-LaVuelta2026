@@ -2,7 +2,7 @@
 
 /**
  * Clase Formulario
- * Gestiona la exclusión mutua de los checkbox y evalúa las respuestas del cuestionario en juegos.html.
+ * Evalúa las respuestas del cuestionario en juegos.html.
  */
 class Formulario {
     constructor() {
@@ -12,19 +12,6 @@ class Formulario {
         this.usuario = "";
         this.form = null;
         this.parrafoResultado = null;
-
-        const checkboxesHitos = document.querySelectorAll('form input[type="checkbox"][name="hitos"]');
-        checkboxesHitos.forEach((checkbox) => {
-            checkbox.addEventListener("change", () => {
-                if (checkbox.checked) {
-                    checkboxesHitos.forEach((otro) => {
-                        if (otro !== checkbox) {
-                            otro.checked = false;
-                        }
-                    });
-                }
-            });
-        });
 
         const rangoDureza = document.querySelector('form input[type="range"][name="dureza"]');
         const salidaDureza = document.querySelector('form output[for="dificultadEtapa"]');
@@ -78,7 +65,7 @@ class Formulario {
 
         const hitosChecked = Array.from(form.querySelectorAll('input[name="hitos"]:checked')).map(cb => cb.value);
         const hitosValidos = ["Sprint intermedio", "Sprint bonificado"];
-        if (hitosChecked.length === 1 && hitosValidos.includes(hitosChecked[0])) {
+        if (hitosChecked.length === hitosValidos.length && hitosValidos.every(h => hitosChecked.includes(h))) {
             this.puntuacion++;
         }
 

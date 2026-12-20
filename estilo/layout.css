@@ -292,8 +292,10 @@ main > input {
 
 /* Especificidad: 003 */
 main > section > img {
+    display: block;
     max-width: 100%;
     height: auto;
+    margin: 1em 0;
 }
 
 /* Especificidad: 003 */
@@ -397,6 +399,39 @@ pre {
     /* Especificidad: 003 */
     section:has(article img) {
         grid-template-columns: 1fr; /*ADVERTENCIA: redefinición de la propiedad con valor original repeat(2, 1fr) */
+    }
+
+    /* Especificidad: 002 */
+    main > form {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    /* Especificidad: 002 */
+    form fieldset {
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    /* Especificidad: 002,002,002 */
+    form select,
+    form textarea,
+    form input:not([type="radio"], [type="checkbox"]) {
+        width: 100%;
+        font-size: 1rem;
+    }
+
+    /* Especificidad: 003 */
+    form > fieldset > fieldset > label {
+        display: flex;
+        align-items: center;
+        gap: 0.5em;
+        padding: 0.4em 0;
+    }
+
+    /* Especificidad: 003 */
+    form > fieldset > button {
+        width: 100%;
     }
 
     /* Especificidad: 003 */

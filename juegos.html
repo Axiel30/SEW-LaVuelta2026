@@ -26,7 +26,7 @@
     <header>
         <h1><a href="index.html" title="Página principal de inicio">LaVuelta2026</a></h1>
         <button type="button" aria-label="Abrir menú de navegación" aria-expanded="false">☰</button>
-        <nav>
+        <nav aria-label="principal">
             <a href="index.html" title="Página principal de inicio">Inicio</a>
             <a href="ciclista.html" title="Información sobre los ciclistas">Ciclista</a>
             <a href="equipo.html" title="Información de los equipos participantes">Equipo</a>
@@ -128,29 +128,29 @@
 
                 <fieldset>
                     <legend>Selecciona el tipo de etapa:</legend>
-                    <label for="tipoLlana"><input type="radio" id="tipoLlana" name="tipoEtapa" value="Llana" required />
+                    <label><input type="radio" id="tipoLlana" name="tipoEtapa" value="Llana" required />
                         Llana</label>
-                    <label for="tipoMediaMontana"><input type="radio" id="tipoMediaMontana" name="tipoEtapa"
+                    <label><input type="radio" id="tipoMediaMontana" name="tipoEtapa"
                             value="Media montaña" /> Media montaña</label>
-                    <label for="tipoMontana"><input type="radio" id="tipoMontana" name="tipoEtapa" value="Montaña" />
+                    <label><input type="radio" id="tipoMontana" name="tipoEtapa" value="Montaña" />
                         Montaña</label>
-                    <label for="tipoCRI"><input type="radio" id="tipoCRI" name="tipoEtapa"
+                    <label><input type="radio" id="tipoCRI" name="tipoEtapa"
                             value="Contrarreloj individual" /> Contrarreloj individual</label>
-                    <label for="tipoCRE"><input type="radio" id="tipoCRE" name="tipoEtapa"
+                    <label><input type="radio" id="tipoCRE" name="tipoEtapa"
                             value="Contrarreloj por equipos" /> Contrarreloj por equipos</label>
                 </fieldset>
 
                 <fieldset>
-                    <legend>Indica el hito presente en la etapa (selección única):</legend>
-                    <label for="hitoMontana"><input type="checkbox" id="hitoMontana" name="hitos"
+                    <legend>Indica los hitos presentes en la etapa (selección múltiple):</legend>
+                    <label><input type="checkbox" id="hitoMontana" name="hitos"
                             value="Puerto de montaña" /> Puerto de montaña</label>
-                    <label for="hitoEspecial"><input type="checkbox" id="hitoEspecial" name="hitos"
+                    <label><input type="checkbox" id="hitoEspecial" name="hitos"
                             value="Puerto categoría especial" /> Puerto categoría especial</label>
-                    <label for="hitoSprintInt"><input type="checkbox" id="hitoSprintInt" name="hitos"
+                    <label><input type="checkbox" id="hitoSprintInt" name="hitos"
                             value="Sprint intermedio" /> Sprint intermedio</label>
-                    <label for="hitoSprintBon"><input type="checkbox" id="hitoSprintBon" name="hitos"
+                    <label><input type="checkbox" id="hitoSprintBon" name="hitos"
                             value="Sprint bonificado" /> Sprint bonificado</label>
-                    <label for="hitoSin"><input type="checkbox" id="hitoSin" name="hitos" value="Sin hitos" /> Sin
+                    <label><input type="checkbox" id="hitoSin" name="hitos" value="Sin hitos" /> Sin
                         hitos</label>
                 </fieldset>
 
